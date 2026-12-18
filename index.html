@@ -3149,6 +3149,16 @@
             sendRecord({ type: 'register', name: name, userId: getUserId() });
         }
 
+        function recordVisit() {
+            sendRecord({
+                type: 'visit',
+                name: getUserName(),
+                userId: getUserId(),
+                visitedAt: new Date().toISOString(),
+                referrer: document.referrer || ''
+            });
+        }
+
         function refreshUserBar() {
             const el = document.getElementById('current-user-name');
             if (el) el.textContent = getUserName();
@@ -3224,6 +3234,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             updateHomeStats();
+            recordVisit();
             initNameGate();
         });
     </script>
