@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3級造園技能検定（後期）全37樹種 実写真 要素試験クイズ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Wikimedia API & 画像CDNへの事前接続（初回接続の遅延短縮） -->
+    <link rel="preconnect" href="https://commons.wikimedia.org" crossorigin>
+    <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+    <link rel="dns-prefetch" href="https://commons.wikimedia.org">
+    <link rel="dns-prefetch" href="https://upload.wikimedia.org">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wa-dark': '#1f402e',   // 深緑
+                        'wa-moss': '#4a6f4b',   // 苔色
+                        'wa-cream': '#f7f5ee',  // 生成り色
+                        'wa-ink': '#1f2421',    // 墨色
+                        'wa-rust': '#a34a28',   // 落ち着いた朱・茶
+                        'wa-amber': '#8c6a43',  // 落ち着いた茶
+                    },
+                    fontFamily: {
+                        'sans': ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f7f5ee;
+            background-image: radial-gradient(#dbd4c3 0.75px, transparent 0.75px);
+            background-size: 22px 22px;
+            color: #1f2421;
+        }
+        .wa-card {
+            background-color: #ffffff;
+            border: 1px solid #dfd8c8;
+            box-shadow: 0 2px 10px rgba(31, 64, 46, 0.05);
+        }
+        .photo-frame {
+            background: linear-gradient(160deg, #f2eee4 0%, #e5dfd1 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.24s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid rgba(31, 64, 46, 0.16);
+            border-top-color: #1f402e;
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+    <!-- 名前登録ゲート -->
+    <div id="name-gate" class="fixed inset-0 z-[100] flex items-center justify-center bg-wa-dark/80 backdrop-blur-sm px-4">
+        <div class="wa-card rounded-2xl p-6 sm:p-8 w-full max-w-md text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-dark via-wa-moss to-wa-amber"></div>
+            <h2 class="text-xl sm:text-2xl font-bold text-wa-dark mb-2">ニックネームを登録してください</h2>
+            
+            <form id="name-form" class="space-y-3">
+                <input type="text" id="name-input" maxlength="50" autocomplete="name" placeholder="ニックネーム（例：やまだ）" class="w-full px-4 py-3 rounded-xl border-2 border-stone-200 focus:border-wa-moss focus:ring-2 focus:ring-wa-moss/20 outline-none text-base bg-wa-cream/50 text-center">
+                <button type="submit" class="w-full bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">登録してクイズを始める</button>
+            </form>
+            <p id="name-error" class="hidden text-sm font-bold text-wa-rust mt-3">ニックネームを入力してください。</p>
+        </div>
+    </div>
+
+
+    <!-- ヘッダー -->
+    <header class="bg-wa-dark text-wa-cream shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('quiz-home')">
+                <div class="w-9 h-9 rounded-full bg-wa-moss flex items-center justify-center border border-white/25 shrink-0">
+                    <span class="font-bold text-sm text-wa-cream">緑</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg tracking-wide leading-tight">3級造園技能検定（後期）</h1>
+                    <p class="text-[11px] text-wa-cream/80 tracking-wider">全37樹種 実写真 要素試験対策（厳密版）</p>
+                </div>
+            </div>
+            <!-- ナビゲーション -->
+            <nav class="flex flex-wrap items-center gap-1 sm:gap-2">
+                <button id="tab-home" onclick="switchTab('quiz-home')" class="inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                    </svg>
+                    <span>ホーム</span>
+                </button>
+                <button id="tab-quiz" onclick="handleQuizTabClick()" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    クイズ
+                </button>
+                <button id="tab-tree-list" onclick="switchTab('tree-list')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    樹木一覧
+                </button>
+                <button id="tab-encyclopedia" onclick="switchTab('encyclopedia')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    写真図鑑（全37種）
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. クイズ設定（ホーム） -->
+        <section id="view-quiz-home" class="fade-in space-y-6">
+            <div class="wa-card rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="text-sm text-wa-ink">利用者：<strong id="current-user-name" class="text-wa-dark"></strong></div>
+                <button type="button" onclick="changeUserName()" class="text-xs font-bold text-wa-moss hover:text-wa-dark underline">ニックネームを変更</button>
+            </div>
+
+            <div class="wa-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-dark via-wa-moss to-wa-amber"></div>
+                <span class="inline-block px-3 py-1 bg-wa-cream text-wa-dark text-xs font-bold rounded-full mb-3 border border-wa-moss/25">指定全37樹種のみ厳選収録</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-wa-dark mb-2">実写真で葉と枝を見分ける</h2>
+                <p class="text-sm sm:text-base text-wa-ink/75 max-w-xl mx-auto leading-relaxed">
+                    Wikimedia Commons API から葉・茎・枝を主体とした実写真で出題します（花・名札・顕微鏡写真等は除外）。<br class="hidden sm:inline">
+                    ひらがな・カタカナ・漢字・全角半角・空白の表記揺れを自動正規化して判定します。
+                </p>
+            </div>
+
+            <!-- 学習サマリー -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">収録樹種</div>
+                    <div class="text-2xl font-bold text-wa-dark" id="stat-total">37</div>
+                </div>
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">学習済み</div>
+                    <div class="text-2xl font-bold text-wa-moss" id="stat-learned">0</div>
+                </div>
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">要復習（苦手）</div>
+                    <div class="text-2xl font-bold text-wa-rust" id="stat-weak">0</div>
+                </div>
+            </div>
+
+            <!-- 樹木検索（クイック検索） -->
+            <div class="wa-card rounded-2xl p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-base sm:text-lg text-wa-dark flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-amber rounded-full mr-2.5"></span>
+                        樹木検索（クイック検索）
+                    </h3>
+                    <button type="button" onclick="switchTab('tree-list')" class="text-xs font-bold text-wa-moss hover:text-wa-dark underline transition-colors">
+                        収録樹木一覧を見る（全37種）→
+                    </button>
+                </div>
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="home-search"
+                        oninput="renderHomeSearch()"
+                        placeholder="樹木名・別名（例：ヒマラヤシーダ, 沈丁花）・学名・特徴で検索..."
+                        class="w-full pl-4 pr-10 py-3 rounded-xl border-2 border-stone-200 focus:border-wa-moss focus:ring-2 focus:ring-wa-moss/20 outline-none text-sm bg-wa-cream/50 transition-all"
+                    >
+                    <button
+                        type="button"
+                        id="home-search-clear"
+                        onclick="clearHomeSearch()"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-600 text-xs font-bold flex items-center justify-center"
+                        aria-label="検索をクリア"
+                    >×</button>
+                </div>
+                <div id="home-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-h-80 overflow-y-auto"></div>
+            </div>
+
+            <!-- コース＆オプション -->
+            <div class="wa-card rounded-2xl p-6 space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
+                        出題コースを選択
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="all" checked class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-wa-ink">全37種</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">指定された全樹種から出題</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full">37種</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="conifer" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-wa-ink">針葉樹</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">アカマツ・ヒノキ・コウヤマキ等</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full" id="cnt-conifer">13種</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="broadleaf_tree" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-wa-ink">常緑広葉 高木・中木</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">クスノキ・ガジュマル・フクギ等</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full" id="cnt-tree">13種</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="shrub" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-wa-ink">常緑広葉 低木・生垣・花木</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">アオキ・センリョウ・沈丁花等</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full" id="cnt-shrub">11種</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer sm:col-span-2">
+                            <input type="radio" name="course" value="weak" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-rust peer-checked:bg-wa-rust/5 transition-all flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-wa-rust">苦手復習（間違えた問題のみ）</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">過去の履歴で不正解・ギブアップだった樹種を集中特訓</div>
+                                </div>
+                                <span class="text-xs font-bold bg-orange-50 text-wa-rust px-2.5 py-1 rounded-full" id="cnt-weak">0種</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 出題形式・問題数＆シャッフル -->
+                <div class="space-y-4 pt-4 border-t border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-bold text-wa-dark">出題形式:</span>
+                            <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="qmode" value="text" checked class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">記述式（本番形式）</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qmode" value="choice" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-moss peer-checked:text-white transition-colors">4択式</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-bold text-wa-dark">問題数:</span>
+                            <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="qcount" value="10" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">10問</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qcount" value="20" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">20問</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qcount" value="all" checked class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">全問</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <label class="inline-flex items-center space-x-2 cursor-pointer select-none">
+                            <input type="checkbox" id="opt-shuffle" checked class="w-4 h-4 accent-wa-dark rounded">
+                            <span class="text-sm font-medium text-wa-ink">シャッフル出題</span>
+                        </label>
+                        <span class="text-[11px] text-stone-500">※4択式では同分類から優先的に選択肢を作成します</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                    <button onclick="startQuizFromHome()" class="w-full sm:flex-1 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">
+                        クイズを開始する →
+                    </button>
+                    <button onclick="switchTab('tree-list')" class="w-full sm:w-auto bg-white hover:bg-stone-100 text-wa-dark font-medium py-3.5 px-5 rounded-xl border border-stone-300 transition-colors">
+                        樹木一覧
+                    </button>
+                    <button onclick="switchTab('encyclopedia')" class="w-full sm:w-auto bg-wa-cream hover:bg-stone-200 text-wa-dark font-medium py-3.5 px-5 rounded-xl border border-stone-300 transition-colors">
+                        写真図鑑で予習
+                    </button>
+                </div>
+
+                <div class="text-right">
+                    <button onclick="confirmResetHistory()" class="text-xs text-stone-400 hover:text-wa-rust underline transition-colors">
+                        学習履歴をリセットする
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. クイズ出題画面 -->
+        <section id="view-quiz-play" class="hidden fade-in space-y-4">
+            <!-- 進捗バー -->
+            <div class="wa-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                    <button type="button" onclick="switchTab('quiz-home')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-wa-cream hover:bg-stone-200 border border-stone-300 text-wa-dark text-xs font-bold transition-colors" title="ホーム画面に戻る">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                        </svg>
+                        <span>ホーム</span>
+                    </button>
+                    <span id="quiz-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-wa-moss/15 text-wa-dark border border-wa-moss/30">記述式</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-wa-dark text-wa-cream" id="quiz-progress-text">1 / 37</span>
+                    <div class="w-20 sm:w-40 h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-wa-moss transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 text-sm font-medium">
+                    <span class="text-stone-600">正解: <strong id="quiz-score" class="text-wa-moss text-base">0</strong></span>
+                    <span class="text-stone-600">正答率: <strong id="quiz-acc" class="text-wa-dark text-base">0%</strong></span>
+                </div>
+            </div>
+
+            <!-- 問題カード -->
+            <div class="wa-card rounded-2xl overflow-hidden">
+                <div class="photo-frame relative border-b border-stone-200">
+                    <div class="w-full h-72 sm:h-96 flex items-center justify-center relative overflow-hidden">
+                        <!-- ローディング -->
+                        <div id="photo-loading" class="flex flex-col items-center justify-center space-y-3 text-wa-dark/70">
+                            <div class="spinner"></div>
+                            <span class="text-xs font-medium tracking-wider">写真を読み込み中...</span>
+                        </div>
+
+                        <!-- 実写真（ネタバレ防止のためalt固定） -->
+                        <img
+                            id="quiz-photo"
+                            src=""
+                            alt="樹木の問題画像"
+                            decoding="async"
+                            fetchpriority="high"
+                            onclick="openLightbox(this.src)"
+                            class="hidden w-full h-full object-contain cursor-zoom-in transition-opacity duration-300"
+                        >
+
+                        <!-- 読み込み失敗フォールバック -->
+                        <div id="photo-error" class="hidden flex-col items-center justify-center text-center p-6 space-y-3">
+                            <p class="text-sm font-medium text-wa-ink/80">写真の取得または読み込みに失敗しました。</p>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <button type="button" onclick="retryCurrentPhoto()" class="px-4 py-2 rounded-lg bg-wa-dark text-white text-xs font-bold hover:bg-wa-moss transition-colors">
+                                    再試行
+                                </button>
+                                <a id="quiz-commons-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg bg-white border border-stone-300 text-wa-dark text-xs font-medium hover:bg-stone-50 transition-colors">
+                                    Wikimedia検索を開く ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <span id="zoom-badge" class="hidden absolute bottom-3 right-3 bg-black/60 text-white text-[11px] px-2.5 py-1 rounded-full pointer-events-none">
+                            クリックで拡大表示
+                        </span>
+                    </div>
+
+                    <!-- 写真操作バー -->
+                    <div class="bg-wa-cream/85 border-t border-stone-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-medium text-stone-600" id="photo-counter">写真候補: -</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="switchNextPhotoCandidate()" class="px-3.5 py-1.5 rounded-lg bg-wa-dark hover:bg-wa-moss text-white font-bold transition-colors">
+                                別の写真に切替
+                            </button>
+                            <button type="button" onclick="excludeCurrentQuizPhoto()" class="px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-wa-rust font-medium transition-colors" title="名札・顕微鏡・花など不適切な画像を今後表示しない">
+                                名札・顕微鏡等を除外
+                            </button>
+                            <button type="button" onclick="retryCurrentPhoto()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-600 font-medium transition-colors" title="キャッシュを破棄して再取得">
+                                画像を再取得
+                            </button>
+                            <button type="button" onclick="openQuizLightbox()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-wa-dark font-medium transition-colors">
+                                拡大表示
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 回答・ヒント・解説 -->
+                <div class="p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-bold text-lg text-wa-dark">この樹木は何でしょう？</h3>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" id="btn-hint" onclick="revealNextHint()" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-300/70 hover:bg-amber-100 transition-colors">
+                                ヒント (<span id="hint-count">0</span>/4)
+                            </button>
+                            <button type="button" id="btn-giveup" onclick="handleGiveUp()" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-stone-100 text-stone-600 border border-stone-300 hover:bg-stone-200 transition-colors">
+                                ギブアップ（答えを見る）
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4段階ヒント -->
+                    <div id="hints-box" class="hidden space-y-1.5 bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-sm text-wa-ink"></div>
+
+                    <!-- 記述フォーム -->
+                    <form id="answer-form" onsubmit="handleAnswerSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input
+                            type="text"
+                            id="answer-input"
+                            autocomplete="off"
+                            placeholder="樹木名を入力（例：くろまつ / クロマツ / 黒松）"
+                            class="flex-1 px-4 py-3 rounded-xl border-2 border-stone-300 focus:border-wa-moss focus:ring-2 focus:ring-wa-moss/20 outline-none text-base bg-white transition-all"
+                        >
+                        <button type="submit" id="btn-submit" class="bg-wa-dark hover:bg-wa-moss text-white font-bold px-8 py-3 rounded-xl shadow transition-colors whitespace-nowrap">
+                            回答する
+                        </button>
+                    </form>
+
+                    <!-- 4択ボタン群 -->
+                    <div id="choice-container" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <!-- 解説パネル -->
+                    <div id="feedback-box" class="hidden pt-2 fade-in">
+                        <div id="feedback-panel" class="rounded-xl p-4 sm:p-5 border-2 mb-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <div id="feedback-status" class="font-bold text-lg mb-1"></div>
+                                    <div class="text-xs text-stone-600 mb-2">あなたの回答: <span id="feedback-user-ans" class="font-bold text-wa-ink"></span></div>
+                                    <div class="text-xs text-stone-500">正解</div>
+                                    <div class="text-xl sm:text-2xl font-bold text-wa-dark">
+                                        <span id="feedback-name"></span>
+                                        <span class="text-sm font-normal text-stone-500 ml-1">（<span id="feedback-kana"></span>）</span>
+                                    </div>
+                                    <div class="text-xs italic text-stone-500 mt-0.5" id="feedback-sci"></div>
+                                </div>
+                                <div id="feedback-cat-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-dark text-white shrink-0"></div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-black/10 text-sm text-wa-ink leading-relaxed space-y-1.5">
+                                <p><strong>【分類・葉序】</strong><span id="feedback-phyllo"></span></p>
+                                <p><strong>【見分け方のポイント】</strong><span id="feedback-desc"></span></p>
+                                <p><strong>【写真で確認すべき特徴】</strong><span id="feedback-photo-hint"></span></p>
+                                <div class="pt-1">
+                                    <a id="feedback-commons-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-wa-dark underline hover:text-wa-moss">
+                                        Wikimedia Commonsでこの樹木の写真をさらに確認する ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-next" onclick="nextQuestion()" class="w-full bg-wa-moss hover:bg-wa-dark text-white font-bold py-3.5 rounded-xl shadow transition-colors">
+                            次の問題へ <span class="text-xs font-normal opacity-80">(Enter)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 結果画面 -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            <div class="wa-card rounded-2xl p-6 sm:p-8 text-center">
+                <span class="text-xs font-bold tracking-widest text-wa-moss uppercase">Result</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-wa-dark mt-1 mb-4">お疲れさまでした！</h2>
+
+                <div class="flex items-center justify-center space-x-8 sm:space-x-12 my-6">
+                    <div>
+                        <div class="text-xs text-stone-500 mb-1">正答数</div>
+                        <div class="text-3xl sm:text-4xl font-bold text-wa-dark">
+                            <span id="res-correct">0</span><span class="text-lg text-stone-400 font-normal"> / <span id="res-total">0</span></span>
+                        </div>
+                    </div>
+                    <div class="w-px h-12 bg-stone-200"></div>
+                    <div>
+                        <div class="text-xs text-stone-500 mb-1">正答率</div>
+                        <div class="text-3xl sm:text-4xl font-bold text-wa-moss" id="res-acc">0%</div>
+                    </div>
+                </div>
+
+                <p id="res-comment" class="text-sm sm:text-base text-wa-ink/80 font-medium mb-6"></p>
+
+                <!-- アクション＆共有ボタン -->
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
+                    <button type="button" onclick="shareQuizResult()" class="inline-flex items-center justify-center gap-2 bg-wa-moss hover:bg-wa-dark text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                        </svg>
+                        <span>結果を共有</span>
+                    </button>
+                    <a id="btn-share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-700 text-white font-bold py-3 px-5 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>X(Twitter)で共有</span>
+                    </a>
+                    <button id="btn-retry-wrong" onclick="retryWrongOnly()" class="hidden bg-wa-rust hover:bg-orange-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        間違えた問題だけ復習する
+                    </button>
+                    <button onclick="switchTab('quiz-home')" class="inline-flex items-center justify-center gap-1.5 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                        </svg>
+                        <span>ホームに戻る</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="wa-card rounded-2xl p-6">
+                <h3 class="font-bold text-lg text-wa-dark mb-4">今回の振り返り</h3>
+                <div id="res-list" class="divide-y divide-stone-200"></div>
+            </div>
+        </section>
+
+        <!-- 4. 樹木一覧（コンパクト表ビュー・全37種） -->
+        <section id="view-tree-list" class="hidden fade-in space-y-5">
+            <div class="wa-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-wa-dark">樹木一覧（全37種）</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">画像を読み込まずに全37樹種の分類・葉序・学名・学習状況を素早く確認できます。</p>
+                    </div>
+                    <input type="text" id="list-search" oninput="renderTreeList()" placeholder="和名・よみがな・別名・学名・特徴で検索..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-stone-300 focus:border-wa-moss outline-none text-sm bg-wa-cream/50">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setListFilter('all')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white" data-filter="all">すべて (37)</button>
+                    <button onclick="setListFilter('conifer')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="conifer">針葉樹 (13)</button>
+                    <button onclick="setListFilter('broadleaf_tree')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="broadleaf_tree">常緑広葉 高木・中木 (13)</button>
+                    <button onclick="setListFilter('shrub')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="shrub">常緑広葉 低木・生垣・花木 (11)</button>
+                    <button onclick="setListFilter('weak')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100" data-filter="weak">苦手のみ</button>
+                </div>
+            </div>
+
+            <div class="wa-card rounded-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-wa-cream/70 border-b border-stone-200 flex items-center justify-between text-xs text-stone-600">
+                    <span id="list-count-label">表示中: 37種</span>
+                    <span>タップ・クリックで1問出題や写真確認</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-wa-cream/40 border-b border-stone-200 text-[11px] sm:text-xs font-bold text-stone-600">
+                                <th class="py-3 px-2.5 sm:px-3 w-10 text-center">#</th>
+                                <th class="py-3 px-3 sm:px-4">樹木名（よみがな・学名）</th>
+                                <th class="py-3 px-3 hidden sm:table-cell">分類</th>
+                                <th class="py-3 px-3 hidden md:table-cell">葉序</th>
+                                <th class="py-3 px-3 whitespace-nowrap">状況</th>
+                                <th class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tree-list-body" class="divide-y divide-stone-200 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 写真図鑑モード（全37種） -->
+        <section id="view-encyclopedia" class="hidden fade-in space-y-5">
+            <div class="wa-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-wa-dark">写真図鑑（全37種）</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">葉・茎・枝を主体とした写真を収録。カードをクリックすると大きな写真・候補切替・詳細解説を表示します。</p>
+                    </div>
+                    <input type="text" id="enc-search" oninput="renderEncyclopedia()" placeholder="和名・よみがな・学名・特徴で検索..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-stone-300 focus:border-wa-moss outline-none text-sm bg-wa-cream/50">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setEncFilter('all')" class="enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white" data-filter="all">すべて (37)</button>
+                    <button onclick="setEncFilter('conifer')" class="enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="conifer">針葉樹 (13)</button>
+                    <button onclick="setEncFilter('broadleaf_tree')" class="enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="broadleaf_tree">常緑広葉 高木・中木 (13)</button>
+                    <button onclick="setEncFilter('shrub')" class="enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="shrub">常緑広葉 低木・生垣・花木 (11)</button>
+                    <button onclick="setEncFilter('weak')" class="enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100" data-filter="weak">苦手のみ</button>
+                </div>
+            </div>
+
+            <div id="enc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- 図鑑詳細モーダル -->
+    <div id="detail-modal" onclick="closeDetailModal()" class="hidden fixed inset-0 bg-black/70 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl fade-in" onclick="event.stopPropagation()">
+            <div class="photo-frame relative h-64 sm:h-80 flex items-center justify-center border-b border-stone-200 overflow-hidden">
+                <button type="button" onclick="closeDetailModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white text-lg font-bold flex items-center justify-center">×</button>
+                <div id="detail-loading" class="spinner"></div>
+                <img id="detail-img" src="" alt="" decoding="async" onclick="openLightbox(this.src)" class="hidden w-full h-full object-contain cursor-zoom-in">
+                <div class="absolute bottom-3 right-3 flex flex-wrap items-center justify-end gap-1.5">
+                    <span id="detail-photo-counter" class="bg-black/65 text-white text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+                    <button type="button" onclick="switchDetailPhoto()" class="bg-wa-dark/95 hover:bg-wa-moss text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">別の写真に切替</button>
+                    <button type="button" onclick="excludeCurrentDetailPhoto()" class="bg-orange-50/95 hover:bg-orange-100 text-wa-rust text-[11px] font-bold px-2.5 py-1.5 rounded-full shadow border border-orange-200" title="名札・顕微鏡・花など不適切な画像を今後表示しない">名札・顕微鏡等を除外</button>
+                    <button type="button" onclick="refreshDetailPhoto()" class="bg-white/95 hover:bg-white text-stone-700 text-[11px] font-medium px-2.5 py-1.5 rounded-full shadow border border-stone-300" title="キャッシュを破棄して再取得">画像を再取得</button>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-3 text-sm text-wa-ink">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-wa-dark" id="detail-name"></h3>
+                        <p class="text-xs text-stone-500" id="detail-kana"></p>
+                        <p class="text-xs italic text-stone-500 mt-0.5" id="detail-sci"></p>
+                    </div>
+                    <span id="detail-cat" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-dark text-white shrink-0"></span>
+                </div>
+                <p class="font-bold text-wa-moss">葉序：<span id="detail-phyllo"></span></p>
+                <p class="leading-relaxed"><strong>【見分け方・似た樹種との違い】</strong><span id="detail-desc"></span></p>
+                <p class="leading-relaxed bg-wa-cream p-3 rounded-xl border border-stone-200"><strong>【写真で確認すべき注目ポイント】</strong><span id="detail-photo-hint"></span></p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-stone-500">
+                    <span id="detail-stats"></span>
+                    <a id="detail-commons-link" href="#" target="_blank" rel="noopener noreferrer" class="text-wa-dark underline hover:text-wa-moss font-medium">Wikimedia Commonsで検索 ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 拡大ライトボックス -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-zoom-out">
+        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl font-bold flex items-center justify-center">×</button>
+        <img id="lightbox-img" src="" alt="拡大写真" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- カスタム確認モーダル -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+            <h3 id="modal-title" class="font-bold text-lg text-wa-dark mb-2">確認</h3>
+            <p id="modal-msg" class="text-sm text-stone-600 mb-6"></p>
+            <div class="flex justify-end space-x-2">
+                <button id="modal-cancel" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100">キャンセル</button>
+                <button id="modal-ok" class="px-4 py-2 rounded-lg text-sm font-bold text-white bg-wa-rust hover:bg-orange-800">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-wa-dark text-wa-cream text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg border border-white/15 fade-in whitespace-nowrap"></div>
+
+    <footer class="bg-wa-cream border-t border-stone-300/70 py-4 text-center text-xs text-stone-500 mt-auto">
+        <p>3級造園技能検定（後期）要素試験対策 ／ 全37樹種（厳密版） ／ 写真提供: Wikimedia Commons</p>
+    </footer>
+
+    <script>
+        /**
+         * 指定された全37樹種データのみ厳密に収録
+         * - 針葉樹 (conifer): 13種
+         * - 常緑広葉樹 高木・中木 (broadleaf_tree): 13種
+         * - 常緑広葉樹 低木・生垣・花木 (shrub): 11種
+         */
+        const TREES = [
+            // === 1. 針葉樹（13種） ===
+            {
+                id: 'akamatsu', name: 'アカマツ', kana: 'あかまつ',
+                acceptedAnswers: ['アカマツ', 'あかまつ', '赤松', 'メマツ', 'めまつ', '雌松'],
+                category: 'conifer', sciName: 'Pinus densiflora', fallbackQuery: 'Pinus densiflora leaves',
+                commonsCategories: ['Category:Pinus densiflora (cultivated)', 'Category:Pinus densiflora'],
+                leafArrangement: '束生（2本が対）',
+                hints: ['針葉樹です。', '束生（2本が対）で、細く柔らかい針葉です。', '枝や樹皮・冬芽が赤褐色を帯びます。', '頭文字：あ'],
+                description: '葉は2本ずつ束生し、クロマツより細く柔らかいです。幹の上部や枝・冬芽が赤褐色をしているのが最大の特徴です。',
+                photoHint: '2本束生の細い葉と、枝・冬芽の赤褐色に注目してください。'
+            },
+            {
+                id: 'inumaki', name: 'イヌマキ', kana: 'いぬまき',
+                acceptedAnswers: ['イヌマキ', 'いぬまき', '犬槙', 'マキ', 'まき', '槙'],
+                category: 'conifer', sciName: 'Podocarpus macrophyllus', fallbackQuery: 'Podocarpus macrophyllus leaves',
+                commonsCategories: ['Category:Podocarpus macrophyllus', 'Category:Podocarpus macrophyllus (cultivated)'],
+                verifiedCommonsFiles: [
+                    'File:Podocarpus macrophyllus (leaf).jpg',
+                    'File:Podocarpus macrophyllus (leaf young).jpg',
+                    'File:Podocarpus macrophyllus leaves in Bangka Island.jpg'
+                ],
+                leafArrangement: '螺旋状に互生',
+                hints: ['針葉樹（常緑高木〜生垣）です。', '螺旋状に互生する細長く分厚い帯状の葉です。', '葉の中央脈が太く隆起しています。', '頭文字：い'],
+                description: '長さ8〜12cmの帯状の葉が厚く革質で、中脈がはっきり隆起します。生け垣や玉仕立てにも多用されます。',
+                photoHint: 'やや幅広で厚みのある帯状の葉と、はっきりした中央脈を確認してください。'
+            },
+            {
+                id: 'kaizukaibuki', name: 'カイズカイブキ', kana: 'かいずかいぶき',
+                acceptedAnswers: ['カイズカイブキ', 'かいずかいぶき', 'カイヅカイブキ', 'かいづかいぶき', '貝塚伊吹', 'カイズカ', 'かいずか'],
+                category: 'conifer', sciName: "Juniperus chinensis 'Kaizuka'", fallbackQuery: 'Juniperus chinensis Kaizuka foliage',
+                commonsCategories: ["Category:Juniperus chinensis 'Kaizuka'"],
+                verifiedCommonsFiles: [
+                    "File:Juniperus chinensis 'Kaizuka' kz01.jpg",
+                    'File:Juniperus chinensis Kaizuka1.jpg',
+                    'File:Juniperus chinensis Kaizuka2.jpg',
+                    'File:Juniperus chinensis Kaizuka3.jpg'
+                ],
+                leafArrangement: '鱗片葉主体（針状葉が混生）',
+                hints: ['針葉樹（生垣・庭木）です。', '丸みのあるひも状の枝葉が炎状にねじれて立ち上がります。', '鱗片葉が主体ですが、一部に尖った針状葉が混じります。', '頭文字：か'],
+                description: 'ヒノキのように平らではなく、立体的にねじれながら炎状に枝葉が茂ります。剪定箇所に針状葉が出ることがあります。',
+                photoHint: 'ねじれた立体的な鱗片葉の塊と、時に混じる尖った針状葉を確認してください。'
+            },
+            {
+                id: 'kyaraboku', name: 'キャラボク', kana: 'きゃらぼく',
+                acceptedAnswers: ['キャラボク', 'きゃらぼく', '伽羅木'],
+                category: 'conifer', sciName: 'Taxus cuspidata var. nana', fallbackQuery: 'Taxus cuspidata Nana',
+                commonsCategories: ["Category:Taxus cuspidata 'Nana'", 'Category:Taxus cuspidata'],
+                verifiedCommonsFiles: [
+                    'File:Dwarf Japanese Yew (Taxus cuspidata) Nana (3576915119).jpg',
+                    'File:Taxus cuspidata Nana 2018-07-09 4659.jpg',
+                    'File:Taxus cuspidata Nana 2018-07-09 4661.jpg',
+                    'File:Taxus cuspidata Nana 2018-07-09 4658.jpg',
+                    'File:Taxus cuspidata Nana 2018-07-09 4656.jpg'
+                ],
+                customQueries: [
+                    'Taxus cuspidata Nana',
+                    'Taxus cuspidata var nana'
+                ],
+                leafArrangement: '螺旋状配列（立体的に密生）',
+                hints: ['針葉樹（イチイの変種・低木）です。', '短い扁平な線形葉が枝に立体的に（螺旋状に）密生します。', '和風庭園の玉仕立てや刈り込みに多用されます。', '頭文字：き'],
+                description: 'イチイの変種で、葉が2列にならず枝の周囲に立体的に密生します。',
+                photoHint: '短い平たい葉が2列ではなく、立体的に四方へ密生している点に注目してください。'
+            },
+            {
+                id: 'kuromatsu', name: 'クロマツ', kana: 'くろまつ',
+                acceptedAnswers: ['クロマツ', 'くろまつ', '黒松', 'オマツ', 'おまつ', '雄松'],
+                category: 'conifer', sciName: 'Pinus thunbergii', fallbackQuery: 'Pinus thunbergii leaves',
+                commonsCategories: ['Category:Pinus thunbergii (cultivated)', 'Category:Pinus thunbergii'],
+                verifiedCommonsFiles: [
+                    "File:Pinus thunbergii's foliage and cones.JPG"
+                ],
+                leafArrangement: '束生（2本が対）',
+                hints: ['針葉樹です。', '束生（2本が対）で、太くて硬く触ると痛いです。', '灰黒色の樹皮と「白い冬芽（新芽）」が特徴です。', '頭文字：く'],
+                description: '葉は2本ずつ束生し、太く硬く尖っています。冬芽が白い点でアカマツと明確に区別できます。',
+                photoHint: '枝先の白い冬芽と、ピンと張った太く硬い2本束の葉を確認してください。'
+            },
+            {
+                id: 'kouyamaki', name: 'コウヤマキ', kana: 'こうやまき',
+                acceptedAnswers: ['コウヤマキ', 'こうやまき', '高野槙'],
+                category: 'conifer', sciName: 'Sciadopitys verticillata', fallbackQuery: 'Sciadopitys verticillata leaves',
+                commonsCategories: ['Category:Sciadopitys verticillata', 'Category:Sciadopitys verticillata (cultivated)'],
+                verifiedCommonsFiles: [
+                    'File:Sciadopitys verticillata (leaf).jpg',
+                    'File:Sciadopitys verticillata (leaf s2).jpg',
+                    'File:Sciadopitys verticillata (leaf s3).jpg',
+                    'File:Sciadopitys verticillata foliage 1.JPG'
+                ],
+                leafArrangement: '輪生状（2本が合着した葉）',
+                hints: ['針葉樹（日本固有種・世界三大美樹）です。', '光沢のある太く長い線形葉が「傘状・輪生状」に広がります。', '葉の表裏に縦の溝（2枚が合着した跡）があります。', '頭文字：こ'],
+                description: '肉厚で長い線形の葉が放射状・輪生状に付き、表裏に縦の溝があります。イヌマキは互生なので見分けられます。',
+                photoHint: '枝先に傘の骨のように放射状・輪生状に広がる厚い葉に注目してください。'
+            },
+            {
+                id: 'sawara', name: 'サワラ', kana: 'さわら',
+                acceptedAnswers: ['サワラ', 'さわら', '椹'],
+                category: 'conifer', sciName: 'Chamaecyparis pisifera', fallbackQuery: 'Chamaecyparis pisifera leaves',
+                commonsCategories: ['Category:Chamaecyparis pisifera (cultivated)', 'Category:Chamaecyparis pisifera'],
+                leafArrangement: '十字対生（鱗片葉）',
+                hints: ['針葉樹です。', '十字対生の鱗片葉で、先端が鋭く尖ります。', '葉裏に白い「X字・蝶型」の気孔帯が見えます。', '頭文字：さ'],
+                description: 'ヒノキに似ますが、葉先が尖ってチクチクし、葉裏の白い気孔帯が「X字・蝶型」に見えます。',
+                photoHint: 'やや尖った鱗片葉の形と、葉裏があれば白いX字・蝶型の気孔帯を確認してください。'
+            },
+            {
+                id: 'sugi', name: 'スギ', kana: 'すぎ',
+                acceptedAnswers: ['スギ', 'すぎ', '杉'],
+                category: 'conifer', sciName: 'Cryptomeria japonica', fallbackQuery: 'Cryptomeria japonica leaves',
+                commonsCategories: ['Category:Cryptomeria japonica (cultivated)', 'Category:Cryptomeria japonica'],
+                verifiedCommonsFiles: [
+                    'File:Cryptomeria japonica - foliage (31180139201).jpg'
+                ],
+                leafArrangement: '螺旋状（鎌状の針葉）',
+                hints: ['針葉樹です。', '短い鎌状の針葉が枝に螺旋状・立体的に密生します。', '握るとチクチクと痛いです。', '頭文字：す'],
+                description: '鎌状に内側に曲がった短い針葉が枝の周囲に密生し、表裏の区別がありません。',
+                photoHint: '立体的に螺旋状につく短い鎌状の針葉を確認してください。'
+            },
+            {
+                id: 'hinoki', name: 'ヒノキ', kana: 'ひのき',
+                acceptedAnswers: ['ヒノキ', 'ひのき', '檜', '桧'],
+                category: 'conifer', sciName: 'Chamaecyparis obtusa', fallbackQuery: 'Chamaecyparis obtusa leaves',
+                commonsCategories: ['Category:Chamaecyparis obtusa (cultivated)', 'Category:Chamaecyparis obtusa'],
+                leafArrangement: '十字対生（鱗片葉）',
+                hints: ['針葉樹です。', '十字対生の鱗片葉が平らに広がり、葉先に丸みがあります。', '葉裏に白い「Y字型」の気孔帯が見えます。', '頭文字：ひ'],
+                description: '鱗片葉の先端が丸く、触っても痛くありません。葉裏の白い気孔帯が「Y字型」になるのがサワラとの決定的違いです。',
+                photoHint: '丸みのある平らな鱗片葉と、葉裏の白いY字気孔帯に注目してください。'
+            },
+            {
+                id: 'himalayasugi', name: 'ヒマラヤスギ（ヒマラヤシーダ）', kana: 'ひまらやすぎ / ひまらやしーだ',
+                acceptedAnswers: ['ヒマラヤスギ', 'ひまらやすぎ', 'ヒマラヤ杉', 'ヒマラヤシーダ', 'ひまらやしーだ'],
+                category: 'conifer', sciName: 'Cedrus deodara', fallbackQuery: 'Cedrus deodara leaves',
+                commonsCategories: ['Category:Cedrus deodara leaves', 'Category:Cedrus deodara'],
+                leafArrangement: '短枝に束生（多数放射状）',
+                hints: ['針葉樹（公園のシンボルツリーに多い高木）です。', '短枝に多数の針葉が「房状・束状」に放射状に付きます。', '葉はやや青緑色で、枝先が優美に垂れ下がります。', '頭文字：ひ'],
+                description: '短枝に20〜30本ほどの針葉が放射状に束生する独特の姿が特徴です。マツ類は2〜5本ずつの束生です。別名ヒマラヤシーダ。',
+                photoHint: '短枝の先に多数の針葉が放射状に束になって付いている様子に注目してください。'
+            },
+            {
+                id: 'todomatsu', name: 'トドマツ', kana: 'とどまつ',
+                acceptedAnswers: ['トドマツ', 'とどまつ', '椴松'],
+                category: 'conifer', sciName: 'Abies sachalinensis', fallbackQuery: 'Abies sachalinensis leaves',
+                commonsCategories: ['Category:Abies sachalinensis', 'Category:Abies sachalinensis (cultivated)'],
+                leafArrangement: '螺旋状〜2列状',
+                hints: ['針葉樹（北海道を代表する常緑高木）です。', '柔らかい扁平な針葉で、葉先が丸くわずかに凹みます。', '葉裏に2本の「はっきりした白い気孔帯」があります。', '頭文字：と'],
+                description: '葉先が丸く（わずかに凹む）、葉裏に2本の白い気孔帯があり、樹皮は灰白色で滑らかです。',
+                photoHint: '扁平な針葉の丸い先端と、葉裏の2本の白い気孔帯を確認してください。'
+            },
+            {
+                id: 'ichii', name: 'イチイ', kana: 'いちい',
+                acceptedAnswers: ['イチイ', 'いちい', '一位', 'オンコ', 'おんこ'],
+                category: 'conifer', sciName: 'Taxus cuspidata', fallbackQuery: 'Taxus cuspidata leaves',
+                commonsCategories: ['Category:Taxus cuspidata (cultivated)', 'Category:Taxus cuspidata'],
+                leafArrangement: '2列羽状配列',
+                hints: ['針葉樹です。', '扁平な短い線形葉が枝の両側に2列に並びます。', '枝は赤褐色で、葉先は触ってもあまり痛くありません。', '頭文字：い'],
+                description: '赤褐色の枝に、長さ1.5〜2.5cmの平たい葉が2列に整然と並びます。キャラボクは立体的です。',
+                photoHint: '赤褐色の細い枝と、両側に2列に整然と並んだ平たい葉に注目してください。'
+            },
+            {
+                id: 'ryukyumatsu', name: 'リュウキュウマツ', kana: 'りゅうきゅうまつ',
+                acceptedAnswers: ['リュウキュウマツ', 'りゅうきゅうまつ', '琉球松'],
+                category: 'conifer', sciName: 'Pinus luchuensis', fallbackQuery: 'Pinus luchuensis leaves',
+                commonsCategories: ['Category:Pinus luchuensis (cultivated)', 'Category:Pinus luchuensis'],
+                verifiedCommonsFiles: [
+                    'File:Pinus luchuensis foliage.jpg',
+                    'File:P. luchuensis(Okinawa pine).jpg'
+                ],
+                leafArrangement: '束生（2本が対）',
+                hints: ['針葉樹（沖縄・南西諸島の代表樹）です。', '束生（2本が対）で、クロマツよりずっと細長くしなやかです。', '長さ15〜20cmほどあり、樹冠が傘状に広がります。', '頭文字：り'],
+                description: '南方系の2葉マツで、葉が細長く（15〜20cm）柔らかいためしなやかに垂れます。',
+                photoHint: '本土のマツよりも細長く、やや柔らかく広がる針葉の長さに注目してください。'
+            },
+
+            // === 2. 常緑広葉樹 高木・中木（13種） ===
+            {
+                id: 'kusunoki', name: 'クスノキ', kana: 'くすのき',
+                acceptedAnswers: ['クスノキ', 'くすのき', '楠', '樟', 'クス', 'くす'],
+                category: 'broadleaf_tree', sciName: 'Cinnamomum camphora', fallbackQuery: 'Cinnamomum camphora leaves',
+                commonsCategories: ['Category:Cinnamomum camphora leaves', 'Category:Cinnamomum camphora'],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '卵状楕円形で全縁、互生し葉柄が長いです。', '基部から3本に分かれる「3行脈」が明瞭で、樟脳の香りがします。', '頭文字：く'],
+                description: '明瞭な3行脈と、葉をちぎった時の防虫剤（樟脳）の香りが特徴です。',
+                photoHint: '葉の付け根付近から3本に大きく分かれる「3行脈」と長い葉柄に注目してください。'
+            },
+            {
+                id: 'shirakashi', name: 'シラカシ', kana: 'しらかし',
+                acceptedAnswers: ['シラカシ', 'しらかし', '白樫'],
+                category: 'broadleaf_tree', sciName: 'Quercus myrsinifolia', fallbackQuery: 'Quercus myrsinifolia leaves',
+                commonsCategories: ['Category:Quercus myrsinifolia'],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '細長い長楕円形（披針形）で互生します。', '葉の上半分に鋭い鋸歯があり、葉裏は灰白色です。', '頭文字：し'],
+                description: '細長い葉の先半分に鋭い鋸歯があり、葉裏は白っぽいです。',
+                photoHint: '細長い葉形と、葉の上半分にある鋭い鋸歯を確認してください。'
+            },
+            {
+                id: 'taisanboku', name: 'タイサンボク', kana: 'たいさんぼく',
+                acceptedAnswers: ['タイサンボク', 'たいさんぼく', '泰山木'],
+                category: 'broadleaf_tree', sciName: 'Magnolia grandiflora', fallbackQuery: 'Magnolia grandiflora leaves',
+                commonsCategories: ['Category:Magnolia grandiflora (leaves)', 'Category:Magnolia grandiflora'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Magnolia grandiflora leaves by Line1.jpg'
+                ],
+                customQueries: [
+                    'Magnolia grandiflora leaves',
+                    'Magnolia grandiflora leaf',
+                    'Magnolia grandiflora foliage',
+                    'Magnolia grandiflora branch'
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '非常に大きく肉厚な長楕円形・全縁で互生します。', '葉の裏側が「茶褐色（サビ色）のフェルト状の毛」で覆われます。', '頭文字：た'],
+                description: '革質で大きな葉の表面は光沢ある濃緑、裏面は茶褐色の密毛があるのが最大の特徴です。',
+                photoHint: '大きく光沢のある革質の全縁葉と、葉裏の茶褐色のフェルト状の色合いに注目してください。'
+            },
+            {
+                id: 'fukugi', name: 'フクギ', kana: 'ふくぎ',
+                acceptedAnswers: ['フクギ', 'ふくぎ', '福木'],
+                category: 'broadleaf_tree', sciName: 'Garcinia subelliptica', fallbackQuery: 'Garcinia subelliptica leaves',
+                commonsCategories: ['Category:Garcinia subelliptica'],
+                verifiedCommonsFiles: [
+                    'File:HK Tree Leaves Garcinia 1a.jpg',
+                    'File:Fukugi Tree (Garcinia subelliptica) 1.jpg',
+                    'File:Fukugi Tree (Garcinia subelliptica) 2.jpg',
+                    'File:Fukugi Tree (Garcinia subelliptica).jpg',
+                    'File:Fukugi Tree (Garcinia subelliptica) 3.jpg',
+                    'File:Garcinia subelliptica (200703).jpg',
+                    'File:Garcinia subelliptica.jpg',
+                    'File:Garcinia subelliptica 427989885.jpg',
+                    'File:Garcinia subelliptica 426112090.jpg'
+                ],
+                customQueries: [
+                    'Garcinia subelliptica leaves',
+                    'Garcinia subelliptica leaf',
+                    'Garcinia subelliptica'
+                ],
+                leafArrangement: '対生',
+                hints: ['常緑広葉樹（高木・中木）です。', '非常に厚く光沢のある楕円形で全縁、対生します。', '枝が四角っぽく太めで、沖縄の防風林・屋敷林に代表されます。', '頭文字：ふ'],
+                description: '分厚く丸みのある楕円形の全縁葉が対生し、葉脈は細かいです。',
+                photoHint: '非常に肉厚で光沢のある丸い楕円形葉が対生している点に注目してください。'
+            },
+            {
+                id: 'mokkoku', name: 'モッコク', kana: 'もっこく',
+                acceptedAnswers: ['モッコク', 'もっこく', '木斛'],
+                category: 'broadleaf_tree', sciName: 'Ternstroemia gymnanthera', fallbackQuery: 'Ternstroemia gymnanthera leaves',
+                commonsCategories: ['Category:Ternstroemia gymnanthera'],
+                leafArrangement: '互生（枝先に輪生状）',
+                hints: ['常緑広葉樹（高木・中木）です。', '厚い革質の倒卵形で全縁、枝先に輪生状に集まります。', '「葉柄が赤みを帯びる」のが特徴で、「庭木の王」と呼ばれます。', '頭文字：も'],
+                description: '赤い葉柄と滑らかな全縁の倒卵形葉が枝先に輪生状に集まります。',
+                photoHint: '葉の付け根（葉柄）の赤みと、枝先に集まる滑らかな全縁葉を確認してください。'
+            },
+            {
+                id: 'yamamomo', name: 'ヤマモモ', kana: 'やまもも',
+                acceptedAnswers: ['ヤマモモ', 'やまもも', '山桃', '楊梅'],
+                category: 'broadleaf_tree', sciName: 'Myrica rubra', fallbackQuery: 'Morella rubra leaves',
+                commonsCategories: ['Category:Myrica rubra', 'Category:Morella rubra'],
+                leafArrangement: '互生（枝先に集まる）',
+                hints: ['常緑広葉樹（高木・中木）です。', '厚い倒卵状長楕円形で、枝先に集まるように互生します。', '全縁または先端部に粗い鋸歯があります。', '頭文字：や'],
+                description: '細長い倒卵形の厚い葉が枝先に集まり、葉裏に細かい腺点があります。',
+                photoHint: '枝先に房状に集まる細長い倒卵形の厚い葉を確認してください。'
+            },
+            {
+                id: 'akagi', name: 'アカギ', kana: 'あかぎ',
+                acceptedAnswers: ['アカギ', 'あかぎ', '赤木'],
+                category: 'broadleaf_tree', sciName: 'Bischofia javanica', fallbackQuery: 'Bischofia javanica leaves',
+                commonsCategories: ['Category:Bischofia javanica'],
+                leafArrangement: '互生（3出複葉）',
+                hints: ['常緑広葉樹（高木・中木）です。', '1枚の葉が3枚の小葉からなる「3出複葉」で互生します。', '小葉の縁には丸みのある鋸歯（鈍鋸歯）があります。', '頭文字：あ'],
+                description: '長い葉柄の先に3枚の小葉が付く3出複葉で、鈍鋸歯があります。',
+                photoHint: '3枚の小葉がセットになって付く「3出複葉」の構造を確認してください。'
+            },
+            {
+                id: 'isunoki', name: 'イスノキ', kana: 'いすのき',
+                acceptedAnswers: ['イスノキ', 'いすのき', '椅子ノ木', 'ヒョンノキ', 'ひょんのき'],
+                category: 'broadleaf_tree', sciName: 'Distylium racemosum', fallbackQuery: 'Distylium racemosum leaves',
+                commonsCategories: ['Category:Distylium racemosum'],
+                verifiedCommonsFiles: [
+                    'File:Distylium racemosum1.jpg',
+                    'File:Distylium racemosum2.jpg',
+                    'File:Distylium racemosum4.jpg',
+                    'File:Distylium racemosum5.jpg'
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '厚い楕円形で全縁、光沢があり互生します。', '葉にアブラムシが作った「虫こぶ（ひょんの実）」が付くことがあります。', '頭文字：い'],
+                description: '光沢ある厚い楕円形の全縁葉が互生し、しばしば中空の虫こぶが付きます。',
+                photoHint: '厚く光沢のある全縁葉と、特徴的な虫こぶ（ある場合）に注目してください。'
+            },
+            {
+                id: 'gajumaru', name: 'ガジュマル', kana: 'がじゅまる',
+                acceptedAnswers: ['ガジュマル', 'がじゅまる'],
+                category: 'broadleaf_tree', sciName: 'Ficus microcarpa', fallbackQuery: 'Ficus microcarpa leaves',
+                commonsCategories: ['Category:Ficus microcarpa leaves', 'Category:Ficus microcarpa'],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', 'やや小ぶりで厚い楕円形〜倒卵形、全縁で互生します。', '幹から多数の気根を垂らし、傷つけると「白い乳液」が出ます。', '頭文字：が'],
+                description: '丸みのある小ぶりで光沢のある全縁葉が互生し、傷口から白い乳液が出ます。',
+                photoHint: '光沢があり丸みのある小ぶりな楕円形葉（および気根）を確認してください。'
+            },
+            {
+                id: 'momotamana', name: 'モモタマナ', kana: 'ももたまな',
+                acceptedAnswers: ['モモタマナ', 'ももたまな', '桃玉菜', 'コバテイシ', 'こばていし'],
+                category: 'broadleaf_tree', sciName: 'Terminalia catappa', fallbackQuery: 'Terminalia catappa leaves',
+                commonsCategories: ['Category:Terminalia catappa'],
+                leafArrangement: '互生（枝先に集まる）',
+                hints: ['常緑広葉樹（高木・中木）枠の出題樹種です。', '非常に大きな「倒卵形」の葉で全縁、枝先に束状に集まります。', '葉の基部付近に一対の腺点があり、沖縄の公園や海岸に多いです。', '頭文字：も'],
+                description: '長さ20〜30cmにもなる大型の倒卵形葉が枝先に集まり、秋〜冬に紅葉します。',
+                photoHint: '非常に大きく平たい倒卵形（しゃもじ型）の葉が枝先に集まる様子に注目してください。'
+            },
+            {
+                id: 'yabutsubaki', name: 'ヤブツバキ', kana: 'やぶつばき',
+                acceptedAnswers: ['ヤブツバキ', 'やぶつばき', '藪椿', 'ツバキ', 'つばき', '椿'],
+                category: 'broadleaf_tree', sciName: 'Camellia japonica', fallbackQuery: 'Camellia japonica leaves',
+                commonsCategories: ['Category:Camellia japonica (leaves)', 'Category:Camellia japonica'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Camellia-japonica-leaves.jpg'
+                ],
+                customQueries: [
+                    'Camellia japonica leaves',
+                    'Camellia japonica leaf',
+                    'Camellia japonica foliage',
+                    'Camellia japonica branch'
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '光沢のある厚い楕円形で細かい鋸歯があり、互生します。', '若い枝や葉柄に「毛がない（無毛）」のが特徴です。', '頭文字：や（または つ）'],
+                description: '強い光沢と細かい鋸歯があり、枝や葉柄は無毛です。サザンカは葉柄や若枝に細かい毛があります。',
+                photoHint: '強い光沢のある厚い葉と、無毛の葉柄・枝に注目してください。'
+            },
+            {
+                id: 'ryukyukokutan', name: 'リュウキュウコクタン', kana: 'りゅうきゅうこくたん',
+                acceptedAnswers: ['リュウキュウコクタン', 'りゅうきゅうこくたん', '琉球黒檀', 'ヤエヤマコクタン', 'やえやまこくたん'],
+                category: 'broadleaf_tree', sciName: 'Diospyros ferrea', fallbackQuery: 'Diospyros egbert-walkeri leaves',
+                commonsCategories: ['Category:Diospyros ferrea'],
+                verifiedCommonsFiles: [
+                    'File:Diospyros ferrea (Willd.)Bakh.var.buxifolia (Rottb.)Bakh..jpg',
+                    'File:象牙柿 Diospyros ferrea 20201024211015 01.jpg',
+                    'File:象牙柿 Diospyros ferrea 20201024211015 02.jpg',
+                    'File:(Diospyros ferrea close-up from Ka‘ūpūlehu, United States) - DPLA - adb85e56e24195e1eb3a7c2371b14a5e.jpg',
+                    'File:Diospyros ferrea.jpg'
+                ],
+                customQueries: [
+                    'Diospyros ferrea leaves',
+                    'Diospyros ferrea leaf',
+                    'Diospyros ferrea'
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（高木・中木）です。', '小さく丸みのある倒卵形で全縁、互生します。', '光沢のある濃緑色で、葉先は丸いかわずかに凹みます。', '頭文字：り'],
+                description: '小ぶりで厚い倒卵形の全縁葉が互生し、美しい光沢があります。イヌツゲは縁に細かい鈍鋸歯があります。',
+                photoHint: '小ぶりで光沢のある濃緑色の丸い倒卵形葉（全縁）を確認してください。'
+            },
+            {
+                id: 'mokumaou', name: 'モクマオウ', kana: 'もくまおう',
+                acceptedAnswers: ['モクマオウ', 'もくまおう', '木麻黄'],
+                category: 'broadleaf_tree', sciName: 'Casuarina equisetifolia', fallbackQuery: 'Casuarina equisetifolia foliage',
+                commonsCategories: ['Category:Casuarina equisetifolia'],
+                verifiedCommonsFiles: [
+                    'File:Branchlets and leaves of C equisetifolia.jpg',
+                    'File:Casuarina equisetifolia leaves.jpg'
+                ],
+                leafArrangement: '節に輪生（退化した鱗片葉）',
+                hints: ['常緑広葉樹（高木・中木）ですが見た目は針葉樹様です。', '緑色の「細い節のある枝」が垂れ下がります。', '本来の葉は節ごとに極小の鱗片状に退化しています。', '頭文字：も'],
+                description: 'トクサやマツの葉のように見える緑色の細い小枝に多数の節があり、つまむと節から折れます。',
+                photoHint: '細い緑色の小枝に等間隔の「節」が入っているか確認してください。'
+            },
+
+            // === 3. 常緑広葉樹 低木・生垣・花木（11種） ===
+            {
+                id: 'aoki', name: 'アオキ（フイリアオキ）', kana: 'あおき',
+                acceptedAnswers: ['アオキ', 'あおき', '青木', 'フイリアオキ', 'ふいりあおき', '斑入り青木'],
+                category: 'shrub', sciName: 'Aucuba japonica', fallbackQuery: 'Aucuba japonica leaves',
+                commonsCategories: ['Category:Aucuba japonica'],
+                leafArrangement: '対生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '大きな楕円形の対生葉で、粗い鋸歯があります。', '太い茎（若い枝）が「鮮やかな緑色」です（斑入り品種も多い）。', '頭文字：あ（または ふ）'],
+                description: '太く緑色の茎と、肉厚で粗い鋸歯のある大きな対生葉（斑入り含む）が特徴です。',
+                photoHint: '太くて緑色の茎と、粗い鋸歯のある大きな対生葉を確認してください。'
+            },
+            {
+                id: 'inutsuge', name: 'イヌツゲ', kana: 'いぬつげ',
+                acceptedAnswers: ['イヌツゲ', 'いぬつげ', '犬黄楊'],
+                category: 'shrub', sciName: 'Ilex crenata', fallbackQuery: 'Ilex crenata leaves',
+                commonsCategories: ['Category:Ilex crenata (leaves)', 'Category:Ilex crenata'],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '小さな楕円形で細かい鋸歯があり、「互生」します。', '葉裏に小さな黒い腺点があり、刈り込み・生垣の定番です。', '頭文字：い'],
+                description: '「互生」で細かい鈍鋸歯のある小葉です。ホンツゲ（ツゲ）は「対生」で全縁です。',
+                photoHint: '小さな楕円形の葉が「互生」に並び、縁に細かい鈍鋸歯があるか確認してください。'
+            },
+            {
+                id: 'kinmokusei', name: 'キンモクセイ', kana: 'きんもくせい',
+                acceptedAnswers: ['キンモクセイ', 'きんもくせい', '金木犀', 'モクセイ', 'もくせい'],
+                category: 'shrub', sciName: 'Osmanthus fragrans var. aurantiacus', fallbackQuery: 'Osmanthus fragrans leaves',
+                commonsCategories: ['Category:Osmanthus fragrans'],
+                strictLeafOnly: true,
+                customQueries: [
+                    'Osmanthus fragrans leaves',
+                    'Osmanthus fragrans leaf',
+                    'Osmanthus fragrans foliage',
+                    'Osmanthus fragrans branch'
+                ],
+                leafArrangement: '対生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '厚い長楕円形の葉が「対生」に付きます。', '全縁または細かい鋸歯があり、秋に香りの強い橙色の花を咲かせます。', '頭文字：き'],
+                description: '厚い革質の長楕円形で対生。葉裏を見ても側脈がはっきり浮き出てこないのが特徴です。',
+                photoHint: '対生する厚い長楕円形の葉に注目してください。'
+            },
+            {
+                id: 'benikanamemochi', name: 'ベニカナメモチ', kana: 'べにかなめもち',
+                acceptedAnswers: ['ベニカナメモチ', 'べにかなめもち', '紅要黐', 'レッドロビン', 'れっどろびん'],
+                category: 'shrub', sciName: 'Photinia × fraseri', fallbackQuery: 'Photinia fraseri leaves',
+                commonsCategories: ['Category:Photinia × fraseri'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Leaves of photinia × fraseri.jpg',
+                    "File:Photinia fraseri 'Red Robin'.jpg"
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '長楕円形で細かい鋸歯があり、互生します。', '新芽や若い葉が「鮮やかな紅色」になるのが最大の特徴です。', '頭文字：べ（または れ）'],
+                description: '春や剪定後に出る鮮やかな紅色の新芽と、細かい鋸歯のある長楕円形葉が特徴です。',
+                photoHint: '枝先の鮮やかな紅色の新芽と、細かい鋸歯のある長楕円形の葉に注目してください。'
+            },
+            {
+                id: 'kuchinashi', name: 'クチナシ', kana: 'くちなし',
+                acceptedAnswers: ['クチナシ', 'くちなし', '梔子'],
+                category: 'shrub', sciName: 'Gardenia jasminoides', fallbackQuery: 'Gardenia jasminoides leaves',
+                commonsCategories: ['Category:Gardenia jasminoides'],
+                strictLeafOnly: true,
+                customQueries: [
+                    'Gardenia jasminoides leaves',
+                    'Gardenia jasminoides leaf',
+                    'Gardenia jasminoides foliage',
+                    'Gardenia jasminoides branch'
+                ],
+                leafArrangement: '対生または3輪生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '光沢のある長楕円形で、縁は全縁です。', '同じ節から2枚（対生）または「3枚（3輪生）」出ます。', '頭文字：く'],
+                description: '光沢ある全縁葉が「対生または3輪生」に付くのが識別ポイントです。',
+                photoHint: '同じ節から2枚または3枚出ている葉序と、光沢ある全縁葉を確認してください。'
+            },
+            {
+                id: 'sazanka', name: 'サザンカ', kana: 'さざんか',
+                acceptedAnswers: ['サザンカ', 'さざんか', '山茶花'],
+                category: 'shrub', sciName: 'Camellia sasanqua', fallbackQuery: 'Camellia sasanqua leaves',
+                commonsCategories: ['Category:Camellia sasanqua'],
+                strictLeafOnly: true,
+                defaultZoom: 1.45,
+                verifiedCommonsFiles: [
+                    'File:2015-08-23 Camellia sasanqua - 2.jpg',
+                    'File:2015-08-23 Camellia sasanqua.jpg',
+                    'File:Camellia sasanqua, September.jpg',
+                    'File:Camellia sasanqua, Hangzhou Botanical Garden 2018.06.03 16-14-09.jpg',
+                    'File:Camellia sasanqua, Hangzhou Botanical Garden 2018.06.03 16-13-59.jpg'
+                ],
+                customQueries: [
+                    'Camellia sasanqua leaves',
+                    'Camellia sasanqua leaf',
+                    'Camellia sasanqua foliage',
+                    'Camellia sasanqua branch'
+                ],
+                leafArrangement: '互生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', 'ヤブツバキより小ぶりの楕円形で細かい鋸歯があり互生します。', '若い枝や葉柄・葉の主脈に「細かい毛」が生えています。', '頭文字：さ'],
+                description: 'ヤブツバキに似ますが、若い枝・葉柄に細かい毛があることが確実な識別点です。',
+                photoHint: 'やや小ぶりな葉と、枝・葉柄に細かい毛があるか確認してください。'
+            },
+            {
+                id: 'satsukitsutsuji', name: 'サツキツツジ', kana: 'さつきつつじ',
+                acceptedAnswers: ['サツキツツジ', 'さつきつつじ', 'サツキ', 'さつき', '皐月'],
+                category: 'shrub', sciName: 'Rhododendron indicum', fallbackQuery: 'Rhododendron indicum leaves',
+                commonsCategories: ['Category:Rhododendron indicum'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Rhododendron indicum leaf.jpg'
+                ],
+                customQueries: [
+                    'Rhododendron indicum leaves -bonsai',
+                    'Rhododendron indicum leaf -bonsai',
+                    'Rhododendron indicum foliage -bonsai',
+                    'Rhododendron indicum branch -bonsai'
+                ],
+                leafArrangement: '互生（枝先に集まる）',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '小さく細長い楕円形〜披針形で全縁、枝先に集まります。', '葉や枝に褐色の伏毛（寝た毛）があります。', '頭文字：さ'],
+                description: 'ツツジ類の中では葉が非常に小さく硬めで細長いです（2〜3cm）。',
+                photoHint: '小さく細長い硬めの全縁葉と、枝先の密集具合を確認してください。'
+            },
+            {
+                id: 'sangoju', name: 'サンゴジュ', kana: 'さんごじゅ',
+                acceptedAnswers: ['サンゴジュ', 'さんごじゅ', '珊瑚樹'],
+                category: 'shrub', sciName: 'Viburnum odoratissimum var. awabuki', fallbackQuery: 'Viburnum odoratissimum leaves',
+                commonsCategories: ['Category:Viburnum odoratissimum'],
+                strictLeafOnly: true,
+                customQueries: [
+                    'Viburnum odoratissimum leaves',
+                    'Viburnum odoratissimum leaf',
+                    'Viburnum odoratissimum foliage',
+                    'Viburnum odoratissimum'
+                ],
+                leafArrangement: '対生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '大型で肉厚、光沢のある楕円形が「対生」に付きます。', '波状の浅い鋸歯があり、葉柄は赤みを帯びます。', '頭文字：さ'],
+                description: '大きな光沢のある対生葉と赤みを帯びた葉柄が特徴です。防火樹・生垣に多用されます。',
+                photoHint: '大型で光沢のある対生葉と、葉の縁の浅い波状鋸歯を確認してください。'
+            },
+            {
+                id: 'jinchoge', name: '沈丁花', kana: 'じんちょうげ',
+                acceptedAnswers: ['沈丁花', 'ジンチョウゲ', 'じんちょうげ'],
+                category: 'shrub', sciName: 'Daphne odora', fallbackQuery: 'Daphne odora leaves',
+                commonsCategories: ['Category:Daphne odora'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Daphne odora 2017-05-23 1238.jpg',
+                    'File:Daphne odora 2017-05-23 1240.jpg',
+                    'File:Daphne odora 2017-05-23 1242.jpg',
+                    'File:Daphne odora 2.JPG'
+                ],
+                customQueries: [
+                    'Daphne odora leaves',
+                    'Daphne odora leaf',
+                    'Daphne odora foliage'
+                ],
+                leafArrangement: '互生（枝先に集まる）',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', 'やや肉厚な長楕円形で全縁・無毛、枝先に集まります。', '葉柄はほとんどなく、早春に芳香のある花を咲かせます。', '頭文字：じ'],
+                description: '厚く滑らかな全縁の長楕円形葉が枝先にロゼット状に集まり、葉柄がごく短いです。',
+                photoHint: '枝先に集まる滑らかな長楕円形の全縁葉を確認してください。'
+            },
+            {
+                id: 'shakunage', name: 'シャクナゲ', kana: 'しゃくなげ',
+                acceptedAnswers: ['シャクナゲ', 'しゃくなげ', '石楠花'],
+                category: 'shrub', sciName: 'Rhododendron', fallbackQuery: 'Rhododendron degronianum leaves',
+                commonsCategories: ['Category:Rhododendron degronianum', 'Category:Rhododendron yakushimanum'],
+                strictLeafOnly: true,
+                verifiedCommonsFiles: [
+                    'File:Rhododendron degronianum ssp heptamerum leaves.jpg'
+                ],
+                customQueries: [
+                    'Rhododendron degronianum leaves',
+                    'Rhododendron metternichii leaves',
+                    'Rhododendron yakushimanum leaves',
+                    'Rhododendron degronianum foliage'
+                ],
+                leafArrangement: '互生（枝先に輪生状）',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '大きく革質の長楕円形・全縁で、縁がやや下に巻きます。', '葉が枝先に輪生状に広がり、葉裏に毛がある品種も多いです。', '頭文字：し'],
+                description: '大型で厚く硬い長楕円形の全縁葉が枝先に放射状（輪生状）に集まります。',
+                photoHint: '大型で硬い長楕円形の葉が枝先に放射状に広がる姿に注目してください。'
+            },
+            {
+                id: 'senryou', name: 'センリョウ', kana: 'せんりょう',
+                acceptedAnswers: ['センリョウ', 'せんりょう', '千両'],
+                category: 'shrub', sciName: 'Sarcandra glabra', fallbackQuery: 'Sarcandra glabra leaves',
+                commonsCategories: ['Category:Sarcandra glabra'],
+                leafArrangement: '対生',
+                hints: ['常緑広葉樹（低木・生垣・花木）です。', '細長い楕円形の「対生」葉で、縁に粗い尖った鋸歯があります。', '茎は緑色で「節が膨らむ」のが特徴。赤い実を葉の上に付けます。', '頭文字：せ'],
+                description: '緑色で節が膨らむ茎、粗い鋸歯のある対生葉、葉の上に実を付けるのが特徴です。',
+                photoHint: '粗く鋭い鋸歯を持つ対生葉と、節の膨らんだ緑色の茎を確認してください。'
+            }
+        ];
+
+        const CAT_LABELS = {
+            conifer: '針葉樹',
+            broadleaf_tree: '常緑広葉 高木・中木',
+            shrub: '常緑広葉 低木・生垣・花木'
+        };
+
+        // 状態管理
+        const HISTORY_KEY = 'zoen_photo_37strict_history_v1';
+        const PHOTO_CACHE_KEY = 'zoen_photo_37strict_cache_v14_all37_fixed';
+        const QUIZ_PHOTO_HISTORY_KEY = 'zoen_photo_37strict_quiz_shown_v1';
+        const EXCLUDED_PHOTO_URLS_KEY = 'zoen_photo_37strict_excluded_urls_v1';
+
+        // 和名自体に「花」を含む樹種名（除外判定の誤検知防止用）
+        const PLANT_NAME_WITH_HANA_RE = /(?:沈丁花|山茶花|石楠花)/g;
+        // 花・開花・蕾・図版・押し葉標本・地図・盆栽等の除外（クライアント側で詳細に判定）
+        const EXCLUDE_FLOWER_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(flower|flowers|flowering|blossom|blossoms|blossoming|bloom|blooms|blooming|petal|petals|hanami|floral|floret|florets|inflorescence|inflorescences|stamen|stamens|pistil|anther|pollen|corolla|calyx|sepal|sepals|fleur|fleurs|floraison|blüte|blüten|blume|blumen|blühend|fiore|fiori|fioritura|flor|flores|floración|bloem|bloemen|bloei|kukka|kwiat|kwiaty|flowerbud|flowerbuds)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:花|はな|ハナ|開花|満開|咲き|咲く|蕾|つぼみ|ツボミ|雄しべ|雌しべ|花弁|花びら|花序|花粉|цветок|цветы|꽃)/i;
+        // 図版・地図・標本・切手・盆栽等の非実写真除外
+        const EXCLUDE_NONPHOTO_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(map|range\s*map|distribution|icon|logo|diagram|herbarium|stamp|coin|flag|painting|drawing|illustration|woodblock|watercolour|watercolor|bonsai|ukiyo-e|coat\s+of\s+arms|emblem)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:押し葉|押葉|さく葉|臘葉|腊葉|分布図|切手|盆栽|絵画|図版|イラスト|木版画)/i;
+        // 名札・看板・ラベル専用除外（検証済みファイル一覧・フォールバックでも常に除外）
+        const LABEL_EXCLUDE_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(label|labels|labeled|labelled|plaque|plaques|sign|signs|signage|signboard|signpost|nameplate|nameplates|name\s*plates?|nametags?|name\s*tags?|plant\s*tags?|tree\s*tags?|id\s*tags?|metal\s*tags?|hanging\s*tags?|price\s*tags?|plant\s*markers?|markers?|accession|info\s*board|information\s*board|noticeboard|placard|plate|plates|schild|schilder|namensschild|pflanzenschild|hinweisschild|beschilderung|etikett|tafel|panneau|panneaux|pancarte|étiquette|cartello|cartellino|targa|targhetta|letrero|etiqueta|tabliczka|etykieta)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:名札|樹名板|樹名|名板|立札|立て札|木札|札(?!幌)|看板|標識|案内板|説明板|表示板|解説板|プレート|ネームプレート|ネームタグ|ラベル|銘牌|铭牌|名牌|標牌|标牌|解說牌|解说牌|說明牌|说明牌|牌子|植物牌|樹牌|树牌|掛牌|挂牌|標籤|标签|명패|이름표|수목표찰|표찰|안내판|표지판)/i;
+        // 名札・樹名板が写り込みやすい施設撮影（植物園・樹木園・温室・鉢植え等）を検出（クリーン写真があれば自動除外）
+        const LABEL_RISK_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(botanical\s+gardens?|botanic\s+gardens?|arboretum|conservatory|greenhouse|horticultural\s+specimen|jardin\s+botanique|botanischer\s+garten|ogród\s+botaniczny|orto\s+botanico|jardín\s+botánico|hortus\s+botanicus|nursery|garden\s+center|potted)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:植物園|植物公園|樹木園|植物园|花市|温室|溫室|鉢植え|都市緑化|香港公園|維園|维园|식물원|수목원)/i;
+        // 名札・プレートが写り込みやすい定番ファイル名パターン
+        const LABEL_RISK_TITLE_RE = /(?:^File:HK\b.*\b(?:Park|Garden|Road|Street|SS2|Px3)\b|\dzz\.jpe?g$)/i;
+        // 植物園の株全体・プレート付き写真が多い定番投稿者（他候補がある場合は自動回避）
+        const LABEL_RISK_ARTIST_RE = /\b(?:Daderot|David\s+J\.?\s*Stang)\b/i;
+        // 葉・枝の接写や自然自生写真（名札が写りにくい）への優先度加点用
+        const CLOSEUP_BONUS_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(close[\s\-]?up|detail|macro|wild|forest|mountain|natural|shoot|twig|needle|foliage)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:拡大|接写|自生|山林|葉裏|葉表)/i;
+        // 顕微鏡写真・組織断面・プレパラート・染色・細胞・X線等を徹底除外
+        const MICRO_EXCLUDE_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(microscope|microscopes|microscopic|microscopy|micrograph|micrographs|photomicrograph|photomicrographs|microphotography|microtome|micromorphology|microstructure|ultrastructure|micro-ct|microct|electron\s+microscop\w*|electron\s+micrograph\w*|scanning\s+electron|transmission\s+electron|light\s+microscop\w*|optical\s+microscop\w*|stereo\s*microscop\w*|compound\s+microscop\w*|confocal|fluorescen\w*|darkfield|dark-field|brightfield|bright-field|phase\s+contrast|phase-contrast|differential\s+interference|histology|histological|histologic|histologie|histologisch|histología|istologia|anatomy|anatomical|anatomie|anatomisch|anatomía|anatomia|cross[\s\-]?sections?|transverse\s+sections?|longitudinal\s+sections?|radial\s+sections?|tangential\s+sections?|thin[\s\-]?sections?|anatomical\s+sections?|histological\s+sections?|paraffin|stained|staining|safranin|hematoxylin|eosin|toluidine|alcian|xylem|phloem|cambium|parenchyma|sclerenchyma|collenchyma|mesophyll|epidermis|epidermal|endodermis|pericycle|meristem|tracheid|tracheids|cuticle|cuticular|pith|vascular\s+bundles?|resin\s+ducts?|resin\s+canals?|sieve\s+tubes?|vessel\s+elements?|guard\s+cells?|cell\s+walls?|plant\s+cells?|cellular|chloroplasts?|mitochondria|chromosomes?|karyotype|mitosis|meiosis|tissue|tissues|prepared\s+slides?|microscope\s+slides?|histological\s+slides?|glass\s+slides?|scale\s*bar|x-ray|xray|radiograph\w*|autoradiograph\w*|magnification|mikroskop|mikroskopie|mikroskopisch|mikrofoto\w*|querschnitt|längsschnitt|dünnschnitt|mikrotom|gewebe|pflanzenzelle\w*|zellen|gefärbt|färbung|microscopie|microscopique|microphotographie|coupe\s+transversale|coupe\s+longitudinale|coupe\s+histologique|coupe\s+anatomique|coloration|tissu|cellule|cellules|microscopio|microscopía|microscopia|micrografía|micrografia|fotomicrografía|fotomicrografia|sección\s+transversal|sección\s+longitudinal|sezione\s+trasversale|sezione\s+longitudinale|tejido|tessuto|célula|células|cellula|doorsnede|dwarsdoorsnede|microscoop|microscopisch|weefsel|celwand|przekrój|tkanka|komórka|komórki|микроскоп|микроскопический|микрофотография|микрофотографии|срез|поперечный\s+срез|гистология|анатомия|клетка|клетки|ткань)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:顕微鏡|電子顕微鏡|光学顕微鏡|実体顕微鏡|蛍光顕微鏡|共焦点|走査電顕|透過電顕|電顕|ミクロトーム|プレパラート|切片|横断面|縦断面|断面|薄片|剥片|微細構造|解剖|細胞|道管|導管|師管|篩管|木部|師部|維管束|形成層|表皮細胞|葉肉|樹脂道|仮道管|柔組織|厚角組織|厚壁組織|植物組織|木部組織|師部組織|葉組織|組織図|組織像|組織標本|組織切片|組織観察|組織学|染色|サフラニン|ヘマトキシリン|レントゲン|X線|显微|顯微|电镜|電鏡|横切|纵切|縱切|细胞|组织图|組織圖|维管束|木质部|木質部|韧皮部|韌皮部|현미경|전자현미경|단면|횡단면|종단면|세포|조직학|관다발|염색|프레파라트)/i;
+        // 大文字小文字を区別して判定する電顕・単位表記
+        const EXCLUDE_SCI_CASE_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(SEM|TEM|FE-SEM|FESEM|ESEM|CLSM|TEM-EDX|SEM-EDX)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:^|[\s_\-\.\(\)\/,:;0-9])(?:µm|μm)(?:$|[\s_\-\.\(\)\/,:;])/;
+        // 葉・茎・枝を優先判定するための正規表現
+        const LEAF_PRIORITY_RE = /(?:^|[\s_\-\.\(\)\/,:;0-9])(leaf|leaves|foliage|branch|branches|branchlets|twig|twigs|stem|stems|shoot|shoots|needle|needles|petiole|blade|blad|blatt|blätter|feuille|feuilles|foglia|foglie|hoja|hojas|zweig|rameau)(?:$|[\s_\-\.\(\)\/,:;0-9])|(?:葉|枝|茎|針葉|鱗片葉|新芽|葉柄|葉裏|葉表)/i;
+        // CirrusSearchの300文字上限に絶対に抵触しない軽量なAPI除外クエリ（詳細フィルタはクライアント側で厳密実行）
+        const SHORT_SEARCH_NEG = '-flower -blossom -herbarium -label -microscope';
+        const FALLBACK_SEARCH_NEG = '-herbarium -label -microscope';
+
+        // 画像高速化用の各種キャッシュ・キュー・制御状態
+        const PHOTO_MAIN_WIDTH = 800; // クイズ・詳細モーダル用
+        const PHOTO_CARD_WIDTH = 330; // 写真図鑑カード一覧用
+        const memoryCache = new Map();
+        const inFlightFast = new Map();       // 進行中の初回取得Promise共有
+        const inFlightFull = new Map();       // 進行中の追加候補拡充Promise共有
+        const treeCacheEpoch = new Map();     // 強制再取得時の古い非同期書き込み防止用世代番号
+        const enrichedTrees = new Set();      // 全候補拡充済みの樹種ID
+        const emptyResultCache = new Set();   // 0件結果のセッション内一時キャッシュ
+        const preloadedImageUrls = new Set(); // ブラウザへ先読み済みの画像URL
+        const prefetchedQuizUrlByTree = new Map(); // クイズ次問用に先読み確定したURL
+        const failedPhotoUrls = new Set();    // セッション内で読込失敗したURLの記録
+
+        let quizList = [];
+        let currentIdx = 0;
+        let quizCandidates = [];
+        let quizCandidateIdx = 0;
+        let quizRenderToken = 0;
+        let score = 0;
+        let sessionResults = [];
+        let hintLevel = 0;
+        let isAnswered = false;
+        let currentCourseLabel = '全37種';
+        let currentQuizMode = 'text'; // 'text' | 'choice'
+        let currentChoices = [];
+        let lastShareText = '';
+
+        let listFilter = 'all';
+        let encFilter = 'all';
+        let encRenderToken = 0;
+        let detailTree = null;
+        let detailCandidates = [];
+        let detailCandidateIdx = 0;
+        let detailRenderToken = 0;
+        let encObserver = null;
+        let toastTimer = null;
+
+        // === 共通ユーティリティ ===
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2600);
+        }
+
+        function bumpTreeEpoch(id) {
+            const next = (treeCacheEpoch.get(id) || 0) + 1;
+            treeCacheEpoch.set(id, next);
+            return next;
+        }
+        function getTreeEpoch(id) {
+            return treeCacheEpoch.get(id) || 0;
+        }
+
+        // === 優先度付き同時実行数制御キュー ===
+        const API_PRIORITY_RANK = { high: 0, normal: 1, low: 2 };
+        const apiTaskQueue = {
+            maxConcurrent: 4,
+            running: 0,
+            queue: [],
+            enqueue(fn, priority = 'normal', isCancelled = null) {
+                return new Promise((resolve, reject) => {
+                    this.queue.push({ fn, priority: API_PRIORITY_RANK[priority] ?? 1, isCancelled, resolve, reject });
+                    this.queue.sort((a, b) => a.priority - b.priority);
+                    this.pump();
+                });
+            },
+            pump() {
+                while (this.running < this.maxConcurrent && this.queue.length > 0) {
+                    const task = this.queue.shift();
+                    if (task.isCancelled && task.isCancelled()) {
+                        task.resolve(null);
+                        continue;
+                    }
+                    this.running++;
+                    Promise.resolve()
+                        .then(() => task.fn())
+                        .then(task.resolve, task.reject)
+                        .finally(() => {
+                            this.running--;
+                            this.pump();
+                        });
+                }
+            }
+        };
+
+        // === タイムアウト＆指数バックオフリトライ付き JSON Fetch ===
+        async function fetchJsonWithRetry(url, retries = 2, timeoutMs = 10000) {
+            for (let attempt = 0; attempt <= retries; attempt++) {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+                try {
+                    const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                    if (timer) clearTimeout(timer);
+                    if (res.ok) {
+                        return await res.json();
+                    }
+                    if ((res.status === 429 || res.status === 502 || res.status === 503 || res.status === 504) && attempt < retries) {
+                        await new Promise(r => setTimeout(r, 450 * Math.pow(2, attempt)));
+                        continue;
+                    }
+                    return null;
+                } catch (e) {
+                    if (timer) clearTimeout(timer);
+                    if (attempt < retries) {
+                        await new Promise(r => setTimeout(r, 350 * Math.pow(2, attempt)));
+                        continue;
+                    }
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        // === サムネイル幅変換 ===
+        function toCardThumbUrl(url, targetWidth = PHOTO_CARD_WIDTH) {
+            if (!url || !url.includes('/thumb/')) return url;
+            return url.replace(/\/(\d+)px-([^\/]+)$/, (match, w, rest) => {
+                const num = parseInt(w, 10);
+                if (!Number.isFinite(num) || num <= targetWidth) return match;
+                return `/${targetWidth}px-${rest}`;
+            });
+        }
+
+        // === 画像バイナリ先読み ===
+        function preloadImageUrl(url) {
+            if (!url || preloadedImageUrls.has(url) || failedPhotoUrls.has(url)) return;
+            preloadedImageUrls.add(url);
+            const preImg = new Image();
+            preImg.decoding = 'async';
+            preImg.onerror = () => {
+                preloadedImageUrls.delete(url);
+            };
+            preImg.src = url;
+        }
+
+        // === 学習履歴 ===
+        function loadHistory() {
+            try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); }
+            catch { return {}; }
+        }
+        function recordHistory(id, isCorrect) {
+            try {
+                const h = loadHistory();
+                const entry = h[id] || { correct: 0, wrong: 0, weak: false, lastAt: '' };
+                if (isCorrect) {
+                    entry.correct += 1;
+                    entry.weak = false;
+                } else {
+                    entry.wrong += 1;
+                    entry.weak = true;
+                }
+                entry.lastAt = new Date().toISOString();
+                h[id] = entry;
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+            } catch {}
+        }
+
+        function loadPhotoCache() {
+            try { return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}'); }
+            catch { return {}; }
+        }
+        function savePhotoCache(id, urls) {
+            try {
+                const c = loadPhotoCache();
+                c[id] = urls;
+                localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(c));
+            } catch {}
+        }
+        function deletePhotoCache(id) {
+            bumpTreeEpoch(id);
+            memoryCache.delete(id);
+            enrichedTrees.delete(id);
+            emptyResultCache.delete(id);
+            prefetchedQuizUrlByTree.delete(id);
+            try {
+                const c = loadPhotoCache();
+                delete c[id];
+                localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(c));
+            } catch {}
+        }
+
+        // === 手動除外した画像URLの永続管理 ===
+        function loadExcludedPhotoUrls() {
+            try {
+                const arr = JSON.parse(localStorage.getItem(EXCLUDED_PHOTO_URLS_KEY) || '[]');
+                return new Set(Array.isArray(arr) ? arr : []);
+            } catch {
+                return new Set();
+            }
+        }
+        function addExcludedPhotoUrl(url) {
+            if (!url) return;
+            for (const [k, v] of prefetchedQuizUrlByTree.entries()) {
+                if (v === url) prefetchedQuizUrlByTree.delete(k);
+            }
+            try {
+                const set = loadExcludedPhotoUrls();
+                set.add(url);
+                localStorage.setItem(EXCLUDED_PHOTO_URLS_KEY, JSON.stringify([...set]));
+            } catch {}
+        }
+
+        // === 出題画像の都度ランダム＆ローテーション管理 ===
+        function loadQuizPhotoHistory() {
+            try { return JSON.parse(localStorage.getItem(QUIZ_PHOTO_HISTORY_KEY) || '{}'); }
+            catch { return {}; }
+        }
+        function saveQuizPhotoHistory(hist) {
+            try { localStorage.setItem(QUIZ_PHOTO_HISTORY_KEY, JSON.stringify(hist)); }
+            catch {}
+        }
+        function markQuizPhotoShown(treeId, url) {
+            if (!treeId || !url) return;
+            const hist = loadQuizPhotoHistory();
+            const entry = hist[treeId] || { shown: [], last: '' };
+            const shown = Array.isArray(entry.shown) ? entry.shown.filter(u => u !== url) : [];
+            shown.push(url);
+            entry.shown = shown.slice(-20);
+            entry.last = url;
+            hist[treeId] = entry;
+            saveQuizPhotoHistory(hist);
+        }
+        function pickNextQuizPhotoIndex(treeId, urls) {
+            if (!urls || urls.length <= 1) {
+                if (urls && urls[0]) markQuizPhotoShown(treeId, urls[0]);
+                return 0;
+            }
+            const hist = loadQuizPhotoHistory();
+            const entry = hist[treeId] || { shown: [], last: '' };
+            const shownSet = new Set(Array.isArray(entry.shown) ? entry.shown : []);
+
+            let candidateIndices = [];
+            for (let i = 0; i < urls.length; i++) {
+                if (!shownSet.has(urls[i])) candidateIndices.push(i);
+            }
+
+            if (candidateIndices.length === 0) {
+                for (let i = 0; i < urls.length; i++) {
+                    if (urls[i] !== entry.last) candidateIndices.push(i);
+                }
+                if (candidateIndices.length === 0) candidateIndices = urls.map((_, i) => i);
+                entry.shown = [];
+                hist[treeId] = entry;
+                saveQuizPhotoHistory(hist);
+            }
+
+            const chosenIdx = candidateIndices[Math.floor(Math.random() * candidateIndices.length)];
+            markQuizPhotoShown(treeId, urls[chosenIdx]);
+            return chosenIdx;
+        }
+
+        function peekNextQuizPhotoIndex(treeId, urls) {
+            if (!urls || urls.length <= 1) return 0;
+            const hist = loadQuizPhotoHistory();
+            const entry = hist[treeId] || { shown: [], last: '' };
+            const shownSet = new Set(Array.isArray(entry.shown) ? entry.shown : []);
+            let candidateIndices = [];
+            for (let i = 0; i < urls.length; i++) {
+                if (!shownSet.has(urls[i]) && !failedPhotoUrls.has(urls[i])) candidateIndices.push(i);
+            }
+            if (candidateIndices.length === 0) {
+                for (let i = 0; i < urls.length; i++) {
+                    if (urls[i] !== entry.last && !failedPhotoUrls.has(urls[i])) candidateIndices.push(i);
+                }
+            }
+            if (candidateIndices.length === 0) return 0;
+            return candidateIndices[Math.floor(Math.random() * candidateIndices.length)];
+        }
+
+        // === Wikimedia Commons API（Category API + 軽量CirrusSearchハイブリッド取得エンジン） ===
+        function getTreeMatchTokens(tree) {
+            const raw = `${tree.sciName || ''} ${tree.fallbackQuery || ''}`;
+            const stopWords = new Set(['var', 'subsp', 'leaf', 'leaves', 'foliage', 'branch', 'twig', 'stem', 'shoot', 'tree']);
+            const tokens = raw
+                .replace(/['’"×]/g, ' ')
+                .split(/[\s\-]+/)
+                .map(w => w.trim().toLowerCase())
+                .filter(w => w.length >= 4 && !stopWords.has(w));
+            return [...new Set(tokens)];
+        }
+
+        function buildTreeSearchQueries(tree) {
+            const cleanSci = tree.sciName.replace(/['’×]/g, ' ').replace(/\s+/g, ' ').trim();
+            const rawQueries = (tree.customQueries && tree.customQueries.length > 0)
+                ? tree.customQueries
+                : [
+                    `${cleanSci} leaves`,
+                    `${cleanSci} foliage`,
+                    `${cleanSci} leaf`,
+                    `${cleanSci} branch`
+                ];
+            return rawQueries.map(q => `${q} ${SHORT_SEARCH_NEG}`.trim());
+        }
+
+        function buildTreeFallbackQueries(tree) {
+            const cleanSci = tree.sciName.replace(/['’×]/g, ' ').replace(/\s+/g, ' ').trim();
+            const fallbackBase = (tree.fallbackQuery || '')
+                .replace(/\b(leaves|leaf|foliage|branch|twig|stem)\b/gi, '')
+                .replace(/['’×]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            const list = [`${cleanSci} ${FALLBACK_SEARCH_NEG}`];
+            if (fallbackBase && fallbackBase.toLowerCase() !== cleanSci.toLowerCase()) {
+                list.push(`${fallbackBase} ${FALLBACK_SEARCH_NEG}`);
+            }
+            return list;
+        }
+
+        function extractValidPhotoUrl(info) {
+            if (!info) return null;
+            if (info.thumburl) return info.thumburl;
+            if (info.url && (!info.size || info.size <= 2500000)) return info.url;
+            return null;
+        }
+
+        function normalizeCommonsTitle(title) {
+            return String(title || '').replace(/_/g, ' ').trim();
+        }
+
+        function isLabelRiskPhoto(title, combinedText, artist) {
+            return LABEL_RISK_RE.test(combinedText) ||
+                LABEL_RISK_TITLE_RE.test(title) ||
+                LABEL_RISK_ARTIST_RE.test(artist || '');
+        }
+
+        function createBucket() {
+            return {
+                cleanLeaf: [],
+                cleanFallback: [],
+                riskLeaf: [],
+                riskFallback: [],
+                relaxedFallback: []
+            };
+        }
+
+        function mergeBuckets(target, source) {
+            if (!source) return;
+            target.cleanLeaf.push(...source.cleanLeaf);
+            target.cleanFallback.push(...source.cleanFallback);
+            target.riskLeaf.push(...source.riskLeaf);
+            target.riskFallback.push(...source.riskFallback);
+            target.relaxedFallback.push(...source.relaxedFallback);
+        }
+
+        function selectBestPhotoItems(bucket) {
+            if (bucket.cleanLeaf.length >= 2) {
+                return bucket.cleanLeaf;
+            }
+            const cleanCombined = [...bucket.cleanLeaf, ...bucket.cleanFallback];
+            if (cleanCombined.length >= 2) {
+                return cleanCombined;
+            }
+            const riskCombined = bucket.riskLeaf.length > 0 ? bucket.riskLeaf : bucket.riskFallback;
+            const withRisk = [...cleanCombined, ...riskCombined];
+            if (withRisk.length > 0) {
+                return withRisk;
+            }
+            // 厳格条件で0件になった場合のみ、タイトル・カテゴリに花/名札/顕微鏡が無い実写真へ安全フォールバック
+            return bucket.relaxedFallback;
+        }
+
+        // Wikimedia APIのpages配列を共通ロジックで厳格評価・分類する
+        function classifyCommonsPages(pages, matchTokens, excludedUrls, options = {}) {
+            const { fromCategory = false } = options;
+            const bucket = createBucket();
+            const seenLocal = new Set();
+
+            for (const p of pages) {
+                const info = p.imageinfo?.[0];
+                if (!info) continue;
+                const mime = info.mime || '';
+                if (!mime.startsWith('image/jpeg') && !mime.startsWith('image/png') && !mime.startsWith('image/webp')) continue;
+
+                const title = p.title || '';
+                const meta = info.extmetadata || {};
+                const desc = (meta.ImageDescription?.value || '').replace(/<[^>]+>/g, ' ');
+                const objName = (meta.ObjectName?.value || '').replace(/<[^>]+>/g, ' ');
+                const cats = (meta.Categories?.value || '').replace(/<[^>]+>/g, ' ');
+                const artist = (meta.Artist?.value || '').replace(/<[^>]+>/g, ' ');
+                const mainText = `${title} ${objName} ${desc}`;
+                const combinedText = `${mainText} ${cats}`;
+
+                // カテゴリ経由で取得した場合はその樹種カテゴリ所属が確定しているためトークン一致チェックを緩和
+                const lowerCombined = combinedText.toLowerCase();
+                const tokenHits = matchTokens.filter(tok => lowerCombined.includes(tok)).length;
+                if (!fromCategory && matchTokens.length > 0 && tokenHits === 0) continue;
+
+                const url = extractValidPhotoUrl(info);
+                if (!url || seenLocal.has(url) || excludedUrls.has(url) || failedPhotoUrls.has(url)) continue;
+
+                const sanitizedAll = combinedText.replace(PLANT_NAME_WITH_HANA_RE, '');
+                const sanitizedTitleCat = `${title} ${cats}`.replace(PLANT_NAME_WITH_HANA_RE, '');
+
+                // 名札・顕微鏡・非実写真（地図・押し葉・図版・盆栽等）は例外なく常に除外
+                if (
+                    LABEL_EXCLUDE_RE.test(sanitizedAll) ||
+                    MICRO_EXCLUDE_RE.test(sanitizedAll) ||
+                    EXCLUDE_SCI_CASE_RE.test(sanitizedAll) ||
+                    EXCLUDE_NONPHOTO_RE.test(sanitizedAll)
+                ) {
+                    continue;
+                }
+
+                seenLocal.add(url);
+
+                const titleHasLeaf = LEAF_PRIORITY_RE.test(title);
+                const metaHasLeaf = LEAF_PRIORITY_RE.test(`${objName} ${desc}`);
+                const catHasLeaf = LEAF_PRIORITY_RE.test(cats);
+                const hasLeaf = titleHasLeaf || metaHasLeaf || catHasLeaf;
+                const hasLabelRisk = isLabelRiskPhoto(title, combinedText, artist);
+
+                let priority = (fromCategory ? 4 : 0) + tokenHits * 2;
+                if (titleHasLeaf) priority += 10;
+                if (metaHasLeaf) priority += 5;
+                if (catHasLeaf) priority += 3;
+                if (CLOSEUP_BONUS_RE.test(mainText)) priority += 4;
+                if (hasLabelRisk) priority -= 50;
+
+                const order = bucket.cleanLeaf.length + bucket.cleanFallback.length + bucket.riskLeaf.length + bucket.riskFallback.length + bucket.relaxedFallback.length;
+                const item = { url, priority, order };
+
+                // 花の厳格チェック：説明文に「花」を含む場合は除外するが、タイトル・カテゴリに花が無ければ0件回避用フォールバックに退避
+                const hasFlowerAnywhere = EXCLUDE_FLOWER_RE.test(sanitizedAll);
+                const hasFlowerInTitleOrCat = EXCLUDE_FLOWER_RE.test(sanitizedTitleCat);
+
+                if (hasFlowerAnywhere) {
+                    if (!hasFlowerInTitleOrCat) {
+                        bucket.relaxedFallback.push({ ...item, priority: priority - 20 });
+                    }
+                    continue;
+                }
+
+                if (hasLeaf) {
+                    if (hasLabelRisk) bucket.riskLeaf.push(item);
+                    else bucket.cleanLeaf.push(item);
+                } else {
+                    if (hasLabelRisk) bucket.riskFallback.push(item);
+                    else bucket.cleanFallback.push(item);
+                }
+            }
+            return bucket;
+        }
+
+        async function fetchVerifiedFilesDirect(tree, excludedUrls) {
+            if (!tree.verifiedCommonsFiles || tree.verifiedCommonsFiles.length === 0) return [];
+            const titlesParam = tree.verifiedCommonsFiles.join('|');
+            const directUrl = `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titlesParam)}&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=${PHOTO_MAIN_WIDTH}&format=json&origin=*`;
+            const data = await fetchJsonWithRetry(directUrl);
+            if (!data) return [];
+
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+            const byTitle = new Map(pages.map(p => [normalizeCommonsTitle(p.title), p]));
+            const results = [];
+            const seen = new Set();
+
+            for (const fileTitle of tree.verifiedCommonsFiles) {
+                const p = byTitle.get(normalizeCommonsTitle(fileTitle));
+                const info = p?.imageinfo?.[0];
+                const url = extractValidPhotoUrl(info);
+                if (!url || seen.has(url) || excludedUrls.has(url) || failedPhotoUrls.has(url)) continue;
+
+                const meta = info.extmetadata || {};
+                const desc = (meta.ImageDescription?.value || '').replace(/<[^>]+>/g, ' ');
+                const objName = (meta.ObjectName?.value || '').replace(/<[^>]+>/g, ' ');
+                const cats = (meta.Categories?.value || '').replace(/<[^>]+>/g, ' ');
+                const checkText = `${fileTitle} ${objName} ${desc} ${cats}`.replace(PLANT_NAME_WITH_HANA_RE, '');
+                if (LABEL_EXCLUDE_RE.test(checkText) || MICRO_EXCLUDE_RE.test(checkText) || EXCLUDE_SCI_CASE_RE.test(checkText)) continue;
+
+                seen.add(url);
+                results.push({ url, priority: 100 - results.length, order: results.length });
+            }
+            return results;
+        }
+
+        // Wikimedia Commons の公式カテゴリから直接ファイル一覧を取得（300文字制限なし・高精度）
+        async function fetchCategoryImages(categoryTitle, matchTokens, excludedUrls) {
+            const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=${encodeURIComponent(categoryTitle)}&gcmtype=file&gcmlimit=25&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=${PHOTO_MAIN_WIDTH}&format=json&origin=*`;
+            const data = await fetchJsonWithRetry(apiUrl);
+            if (!data) return { bucket: createBucket(), ok: false };
+
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+            const bucket = classifyCommonsPages(pages, matchTokens, excludedUrls, { fromCategory: true });
+            return { bucket, ok: true };
+        }
+
+        // 軽量な CirrusSearch 検索（100文字前後に抑制し300文字上限エラーを完全回避）
+        async function runSingleCommonsSearchQuery(query, matchTokens, excludedUrls) {
+            const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(query + ' filetype:bitmap')}&prop=imageinfo&iiprop=url|extmetadata|mime|size&iiurlwidth=${PHOTO_MAIN_WIDTH}&format=json&origin=*`;
+            const data = await fetchJsonWithRetry(apiUrl);
+            if (!data || data.error) return { bucket: createBucket(), ok: false };
+
+            const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+            pages.sort((a, b) => (a.index || 99) - (b.index || 99));
+            const bucket = classifyCommonsPages(pages, matchTokens, excludedUrls, { fromCategory: false });
+            return { bucket, ok: true };
+        }
+
+        function mergeCandidateUrls(existingUrls, newItems, excludedUrls) {
+            const seen = new Set();
+            const merged = [];
+            for (const u of (existingUrls || [])) {
+                if (u && !seen.has(u) && !excludedUrls.has(u) && !failedPhotoUrls.has(u)) {
+                    seen.add(u);
+                    merged.push(u);
+                }
+            }
+            const sortedNew = [...newItems].sort((a, b) => (b.priority - a.priority) || (a.order - b.order));
+            for (const item of sortedNew) {
+                if (item.url && !seen.has(item.url) && !excludedUrls.has(item.url) && !failedPhotoUrls.has(item.url)) {
+                    seen.add(item.url);
+                    merged.push(item.url);
+                }
+            }
+            return merged.slice(0, 14);
+        }
+
+        // バックグラウンドで追加候補が集まった際、現在表示中の画面の候補数もシームレスに更新
+        function notifyCandidatesEnriched(treeId, updatedUrls) {
+            if (!updatedUrls || updatedUrls.length === 0) return;
+
+            const currentQuizTree = quizList[currentIdx];
+            if (currentQuizTree && currentQuizTree.id === treeId && !document.getElementById('view-quiz-play').classList.contains('hidden')) {
+                const currentUrl = quizCandidates[quizCandidateIdx];
+                quizCandidates = updatedUrls;
+                const keptIdx = currentUrl ? quizCandidates.indexOf(currentUrl) : -1;
+                quizCandidateIdx = keptIdx >= 0 ? keptIdx : Math.min(quizCandidateIdx, Math.max(0, quizCandidates.length - 1));
+                const img = document.getElementById('quiz-photo');
+                if (img && !img.classList.contains('hidden')) {
+                    document.getElementById('photo-counter').textContent = `写真候補: ${quizCandidateIdx + 1} / ${quizCandidates.length}`;
+                    if (quizCandidates.length > 1) {
+                        preloadImageUrl(quizCandidates[(quizCandidateIdx + 1) % quizCandidates.length]);
+                    }
+                }
+            }
+
+            if (detailTree && detailTree.id === treeId && !document.getElementById('detail-modal').classList.contains('hidden')) {
+                const currentUrl = detailCandidates[detailCandidateIdx];
+                detailCandidates = updatedUrls;
+                const keptIdx = currentUrl ? detailCandidates.indexOf(currentUrl) : -1;
+                detailCandidateIdx = keptIdx >= 0 ? keptIdx : Math.min(detailCandidateIdx, Math.max(0, detailCandidates.length - 1));
+                const img = document.getElementById('detail-img');
+                if (img && !img.classList.contains('hidden')) {
+                    document.getElementById('detail-photo-counter').textContent = `${detailCandidateIdx + 1} / ${detailCandidates.length}`;
+                    if (detailCandidates.length > 1) {
+                        preloadImageUrl(detailCandidates[(detailCandidateIdx + 1) % detailCandidates.length]);
+                    }
+                }
+            }
+        }
+
+        // 検証済みファイルで即表示した樹種の追加候補を裏で低優先度収集する
+        function scheduleBackgroundEnrich(tree) {
+            if (!tree || enrichedTrees.has(tree.id) || inFlightFull.has(tree.id)) return;
+            const startEpoch = getTreeEpoch(tree.id);
+            const promise = apiTaskQueue.enqueue(async () => {
+                if (getTreeEpoch(tree.id) !== startEpoch) return [];
+                const excludedUrls = loadExcludedPhotoUrls();
+                const matchTokens = getTreeMatchTokens(tree);
+                const queries = buildTreeSearchQueries(tree);
+                const cats = tree.commonsCategories || [];
+
+                const tasks = [];
+                if (cats[0]) tasks.push(fetchCategoryImages(cats[0], matchTokens, excludedUrls));
+                if (queries[0]) tasks.push(runSingleCommonsSearchQuery(queries[0], matchTokens, excludedUrls));
+                if (queries[1]) tasks.push(runSingleCommonsSearchQuery(queries[1], matchTokens, excludedUrls));
+
+                const results = await Promise.all(tasks);
+                if (getTreeEpoch(tree.id) !== startEpoch) return [];
+
+                const totalBucket = createBucket();
+                let anyOk = false;
+                for (const r of results) {
+                    anyOk = anyOk || r.ok;
+                    mergeBuckets(totalBucket, r.bucket);
+                }
+
+                const baseUrls = memoryCache.get(tree.id) || loadPhotoCache()[tree.id] || [];
+                const picked = selectBestPhotoItems(totalBucket);
+                const merged = mergeCandidateUrls(baseUrls, picked, excludedUrls);
+                if (anyOk || merged.length > 0) enrichedTrees.add(tree.id);
+
+                if (merged.length > 0) {
+                    memoryCache.set(tree.id, merged);
+                    savePhotoCache(tree.id, merged);
+                    notifyCandidatesEnriched(tree.id, merged);
+                }
+                return merged;
+            }, 'low').finally(() => {
+                if (inFlightFull.get(tree.id) === promise) {
+                    inFlightFull.delete(tree.id);
+                }
+            });
+
+            inFlightFull.set(tree.id, promise);
+        }
+
+        /**
+         * 樹種の実写真候補を取得（Category API + 軽量並列検索 + 0件回避フォールバック）
+         */
+        async function fetchCommonsImages(tree, optionsOrForce = false) {
+            const opts = typeof optionsOrForce === 'boolean'
+                ? { forceRefresh: optionsOrForce }
+                : (optionsOrForce || {});
+            const forceRefresh = !!opts.forceRefresh;
+            const priority = opts.priority || 'normal';
+            const isCancelled = opts.isCancelled || null;
+            const enrichIfFew = opts.enrichIfFew !== false;
+
+            const excludedUrls = loadExcludedPhotoUrls();
+            const filterValid = (arr) => (arr || []).filter(u => u && !excludedUrls.has(u) && !failedPhotoUrls.has(u));
+
+            if (forceRefresh) {
+                (memoryCache.get(tree.id) || []).forEach(u => failedPhotoUrls.delete(u));
+                (loadPhotoCache()[tree.id] || []).forEach(u => failedPhotoUrls.delete(u));
+                deletePhotoCache(tree.id);
+            } else {
+                if (memoryCache.has(tree.id)) {
+                    const filtered = filterValid(memoryCache.get(tree.id));
+                    if (filtered.length > 0) {
+                        if (enrichIfFew && filtered.length < 4 && !enrichedTrees.has(tree.id)) {
+                            scheduleBackgroundEnrich(tree);
+                        }
+                        return filtered;
+                    }
+                }
+                const stored = loadPhotoCache();
+                if (stored[tree.id] && stored[tree.id].length > 0) {
+                    const filtered = filterValid(stored[tree.id]);
+                    if (filtered.length > 0) {
+                        memoryCache.set(tree.id, filtered);
+                        if (enrichIfFew && filtered.length < 4 && !enrichedTrees.has(tree.id)) {
+                            scheduleBackgroundEnrich(tree);
+                        }
+                        return filtered;
+                    }
+                }
+                if (emptyResultCache.has(tree.id)) {
+                    return [];
+                }
+            }
+
+            const startEpoch = getTreeEpoch(tree.id);
+
+            // 同一樹種で進行中の取得リクエストがあればPromiseを共有（二重通信防止）
+            if (!forceRefresh && inFlightFast.has(tree.id)) {
+                const existing = inFlightFast.get(tree.id);
+                existing.waiters.push(isCancelled);
+                const sharedUrls = await existing.promise;
+                return filterValid(sharedUrls);
+            }
+
+            const waiters = [isCancelled];
+            const isAllCancelled = () => waiters.every(fn => typeof fn === 'function' && fn());
+            const entry = { waiters, promise: null };
+
+            entry.promise = apiTaskQueue.enqueue(async () => {
+                if (isAllCancelled() || getTreeEpoch(tree.id) !== startEpoch) return [];
+
+                // Step 1: 検証済みファイル一覧がある場合は1回の軽量API呼び出しで即表示
+                if (tree.verifiedCommonsFiles && tree.verifiedCommonsFiles.length > 0) {
+                    const verifiedItems = await fetchVerifiedFilesDirect(tree, excludedUrls);
+                    if (getTreeEpoch(tree.id) !== startEpoch) return [];
+                    if (verifiedItems.length > 0) {
+                        const verifiedUrls = mergeCandidateUrls([], verifiedItems, excludedUrls);
+                        memoryCache.set(tree.id, verifiedUrls);
+                        savePhotoCache(tree.id, verifiedUrls);
+
+                        if (verifiedUrls.length >= 4) {
+                            enrichedTrees.add(tree.id);
+                        } else if (enrichIfFew) {
+                            scheduleBackgroundEnrich(tree);
+                        }
+                        return verifiedUrls;
+                    }
+                }
+
+                if (isAllCancelled() || getTreeEpoch(tree.id) !== startEpoch) return [];
+
+                const matchTokens = getTreeMatchTokens(tree);
+                const queries = buildTreeSearchQueries(tree);
+                const cats = tree.commonsCategories || [];
+                const totalBucket = createBucket();
+                let anySearchOk = false;
+
+                // Step 2: 第1ラウンド（公式カテゴリ1件 + 軽量葉検索2件を並列実行）
+                const round1Tasks = [];
+                if (cats[0]) round1Tasks.push(fetchCategoryImages(cats[0], matchTokens, excludedUrls));
+                queries.slice(0, 2).forEach(q => round1Tasks.push(runSingleCommonsSearchQuery(q, matchTokens, excludedUrls)));
+
+                const round1Res = await Promise.all(round1Tasks);
+                if (isAllCancelled() || getTreeEpoch(tree.id) !== startEpoch) return [];
+                for (const r of round1Res) {
+                    anySearchOk = anySearchOk || r.ok;
+                    mergeBuckets(totalBucket, r.bucket);
+                }
+
+                // Step 3: クリーンな葉・枝写真が4件未満の場合のみ、第2ラウンド（2つ目のカテゴリ + 追加検索）を並列実行
+                if (totalBucket.cleanLeaf.length < 4 && (cats[1] || queries.length > 2)) {
+                    const round2Tasks = [];
+                    if (cats[1]) round2Tasks.push(fetchCategoryImages(cats[1], matchTokens, excludedUrls));
+                    queries.slice(2, 4).forEach(q => round2Tasks.push(runSingleCommonsSearchQuery(q, matchTokens, excludedUrls)));
+
+                    const round2Res = await Promise.all(round2Tasks);
+                    if (isAllCancelled() || getTreeEpoch(tree.id) !== startEpoch) return [];
+                    for (const r of round2Res) {
+                        anySearchOk = anySearchOk || r.ok;
+                        mergeBuckets(totalBucket, r.bucket);
+                    }
+                }
+
+                // Step 4: まだ有効候補が0件の場合、学名単体検索で確実に補完
+                if (selectBestPhotoItems(totalBucket).length === 0) {
+                    const fallbackQueries = buildTreeFallbackQueries(tree);
+                    const round3Res = await Promise.all(fallbackQueries.map(q => runSingleCommonsSearchQuery(q, matchTokens, excludedUrls)));
+                    if (isAllCancelled() || getTreeEpoch(tree.id) !== startEpoch) return [];
+                    for (const r of round3Res) {
+                        anySearchOk = anySearchOk || r.ok;
+                        mergeBuckets(totalBucket, r.bucket);
+                    }
+                }
+
+                const chosenItems = selectBestPhotoItems(totalBucket);
+                const urls = mergeCandidateUrls([], chosenItems, excludedUrls);
+
+                if (urls.length > 0) {
+                    enrichedTrees.add(tree.id);
+                    emptyResultCache.delete(tree.id);
+                    memoryCache.set(tree.id, urls);
+                    savePhotoCache(tree.id, urls);
+                } else if (anySearchOk) {
+                    enrichedTrees.add(tree.id);
+                    emptyResultCache.add(tree.id);
+                }
+                return urls;
+            }, priority, isAllCancelled)
+                .then(res => res || [])
+                .finally(() => {
+                    if (inFlightFast.get(tree.id) === entry) {
+                        inFlightFast.delete(tree.id);
+                    }
+                });
+
+            inFlightFast.set(tree.id, entry);
+            return filterValid(await entry.promise);
+        }
+
+        function getCommonsSearchUrl(tree) {
+            return `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(tree.sciName)}&title=Special:MediaSearch&type=image`;
+        }
+
+        // === 表記揺れ正規化 ===
+        function normalize(str) {
+            return (str || '')
+                .trim()
+                .replace(/\s+/g, '')
+                .replace(/[（）()]/g, '')
+                .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                .replace(/[ァ-ン]/g, s => String.fromCharCode(s.charCodeAt(0) - 0x60));
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // === タブ・画面切替 ===
+        function handleQuizTabClick() {
+            if (quizList.length > 0 && currentIdx < quizList.length && sessionResults.length < quizList.length) {
+                switchTab('quiz-play');
+            } else {
+                switchTab('quiz-home');
+            }
+        }
+
+        function switchTab(view) {
+            ['quiz-home', 'quiz-play', 'result', 'tree-list', 'encyclopedia'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+
+            const activeClass = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white';
+            const inactiveClass = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90';
+            const activeHomeClass = 'inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white';
+            const inactiveHomeClass = 'inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90';
+
+            document.getElementById('tab-home').className = (view === 'quiz-home') ? activeHomeClass : inactiveHomeClass;
+            document.getElementById('tab-quiz').className = (view === 'quiz-play' || view === 'result') ? activeClass : inactiveClass;
+            document.getElementById('tab-tree-list').className = (view === 'tree-list') ? activeClass : inactiveClass;
+            document.getElementById('tab-encyclopedia').className = (view === 'encyclopedia') ? activeClass : inactiveClass;
+
+            if (view === 'encyclopedia') renderEncyclopedia();
+            else if (view === 'tree-list') renderTreeList();
+            else if (view === 'quiz-home') updateHomeStats();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHomeStats() {
+            const h = loadHistory();
+            const learned = Object.keys(h).length;
+            const weak = Object.values(h).filter(e => e.weak).length;
+            const setText = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+            setText('stat-total', TREES.length);
+            setText('stat-learned', learned);
+            setText('stat-weak', weak);
+            setText('cnt-weak', `${weak}種`);
+            setText('cnt-conifer', `${TREES.filter(t => t.category === 'conifer').length}種`);
+            setText('cnt-tree', `${TREES.filter(t => t.category === 'broadleaf_tree').length}種`);
+            setText('cnt-shrub', `${TREES.filter(t => t.category === 'shrub').length}種`);
+        }
+
+        // === クイズ制御 ===
+        function getSelectedQuizMode() {
+            const checked = document.querySelector('input[name="qmode"]:checked');
+            return checked ? checked.value : 'text';
+        }
+
+        function startQuizFromHome() {
+            const course = document.querySelector('input[name="course"]:checked').value;
+            const qcount = document.querySelector('input[name="qcount"]:checked').value;
+            const doShuffle = document.getElementById('opt-shuffle').checked;
+            currentQuizMode = getSelectedQuizMode();
+            const h = loadHistory();
+
+            const courseNames = {
+                all: '全37種',
+                conifer: '針葉樹',
+                broadleaf_tree: '常緑広葉 高木・中木',
+                shrub: '常緑広葉 低木・生垣・花木',
+                weak: '苦手復習'
+            };
+            currentCourseLabel = courseNames[course] || '全37種';
+
+            let pool = [];
+            if (course === 'all') pool = [...TREES];
+            else if (course === 'weak') pool = TREES.filter(t => h[t.id]?.weak);
+            else pool = TREES.filter(t => t.category === course);
+
+            if (pool.length === 0) {
+                openModal('お知らせ', '現在、苦手復習に登録されている樹種はありません。まずは他のコースに挑戦してみてください。', closeModal, true);
+                return;
+            }
+            if (doShuffle) pool = shuffle(pool);
+            if (qcount !== 'all') pool = pool.slice(0, parseInt(qcount, 10));
+
+            beginQuiz(pool);
+        }
+
+        function beginQuiz(list) {
+            if (!getUserName()) { showNameGate(); return; }
+            quizList = list;
+            currentIdx = 0;
+            score = 0;
+            sessionResults = [];
+            quizSessionId = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+            quizStartedAt = new Date().toISOString();
+            switchTab('quiz-play');
+            renderQuestion();
+        }
+
+        async function renderQuestion() {
+            const tree = quizList[currentIdx];
+            isAnswered = false;
+            hintLevel = 0;
+            quizCandidates = [];
+            quizCandidateIdx = 0;
+            currentChoices = [];
+
+            const modeBadge = document.getElementById('quiz-mode-badge');
+            if (modeBadge) {
+                modeBadge.textContent = currentQuizMode === 'choice' ? '4択式' : '記述式';
+            }
+
+            document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${quizList.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${(currentIdx / quizList.length) * 100}%`;
+            updateQuizScore();
+
+            const hintsBox = document.getElementById('hints-box');
+            hintsBox.innerHTML = '';
+            hintsBox.classList.add('hidden');
+            document.getElementById('hint-count').textContent = '0';
+            document.getElementById('btn-hint').disabled = false;
+            document.getElementById('btn-hint').classList.remove('opacity-50');
+
+            const answerForm = document.getElementById('answer-form');
+            const choiceContainer = document.getElementById('choice-container');
+            const input = document.getElementById('answer-input');
+            input.value = '';
+            input.disabled = false;
+            document.getElementById('btn-submit').classList.remove('hidden');
+            document.getElementById('btn-giveup').classList.remove('hidden');
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('quiz-commons-link').classList.add('hidden');
+
+            if (currentQuizMode === 'choice') {
+                answerForm.classList.add('hidden');
+                choiceContainer.classList.remove('hidden');
+                renderChoiceButtons(tree);
+            } else {
+                choiceContainer.classList.add('hidden');
+                choiceContainer.innerHTML = '';
+                answerForm.classList.remove('hidden');
+            }
+
+            await loadQuizPhoto(tree);
+            if (currentQuizMode === 'text' && !isAnswered) {
+                setTimeout(() => input.focus(), 50);
+            }
+        }
+
+        function generateChoices(correctTree) {
+            const sameCat = shuffle(TREES.filter(t => t.id !== correctTree.id && t.category === correctTree.category));
+            const otherCat = shuffle(TREES.filter(t => t.id !== correctTree.id && t.category !== correctTree.category));
+            const distractors = [...sameCat, ...otherCat].slice(0, 3);
+            return shuffle([correctTree, ...distractors]);
+        }
+
+        function renderChoiceButtons(correctTree) {
+            currentChoices = generateChoices(correctTree);
+            const container = document.getElementById('choice-container');
+            container.innerHTML = currentChoices.map((choice, idx) => `
+                <button
+                    type="button"
+                    data-choice-id="${choice.id}"
+                    onclick="handleChoiceSelect('${choice.id}')"
+                    class="choice-btn text-left p-3.5 sm:p-4 rounded-xl border-2 border-stone-200 bg-white hover:border-wa-moss hover:bg-wa-cream/60 transition-all flex items-center gap-3 shadow-sm"
+                >
+                    <span class="w-7 h-7 rounded-full bg-wa-cream border border-stone-300 text-wa-dark text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <div class="min-w-0">
+                        <div class="font-bold text-sm sm:text-base text-wa-dark leading-snug">${choice.name}</div>
+                        <div class="text-[11px] text-stone-500 truncate">${choice.kana}</div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function highlightChoices(selectedId, correctId) {
+            document.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.disabled = true;
+                const cid = btn.dataset.choiceId;
+                if (cid === correctId) {
+                    btn.className = 'choice-btn text-left p-3.5 sm:p-4 rounded-xl border-2 border-wa-moss bg-emerald-50 transition-all flex items-center gap-3 shadow-sm';
+                } else if (cid === selectedId) {
+                    btn.className = 'choice-btn text-left p-3.5 sm:p-4 rounded-xl border-2 border-wa-rust bg-orange-50 transition-all flex items-center gap-3 shadow-sm';
+                } else {
+                    btn.className = 'choice-btn text-left p-3.5 sm:p-4 rounded-xl border-2 border-stone-200 bg-stone-50 opacity-55 transition-all flex items-center gap-3';
+                }
+            });
+        }
+
+        function handleChoiceSelect(choiceId) {
+            if (isAnswered) return;
+            const tree = quizList[currentIdx];
+            const selected = currentChoices.find(c => c.id === choiceId);
+            if (!tree || !selected) return;
+
+            const isCorrect = selected.id === tree.id;
+            highlightChoices(selected.id, tree.id);
+            finishQuestion(selected.name, isCorrect);
+        }
+
+        async function loadQuizPhoto(tree, forceRefresh = false) {
+            const renderToken = ++quizRenderToken;
+            const loading = document.getElementById('photo-loading');
+            const img = document.getElementById('quiz-photo');
+            const err = document.getElementById('photo-error');
+            const badge = document.getElementById('zoom-badge');
+            const counter = document.getElementById('photo-counter');
+
+            loading.classList.remove('hidden');
+            img.classList.add('hidden');
+            err.classList.add('hidden');
+            err.classList.remove('flex');
+            badge.classList.add('hidden');
+            counter.textContent = '写真候補: 読込中...';
+
+            const urls = await fetchCommonsImages(tree, {
+                forceRefresh,
+                priority: 'high',
+                isCancelled: () => renderToken !== quizRenderToken
+            });
+            if (renderToken !== quizRenderToken || quizList[currentIdx]?.id !== tree.id) return;
+
+            quizCandidates = urls;
+            if (urls.length === 0) {
+                loading.classList.add('hidden');
+                err.classList.remove('hidden');
+                err.classList.add('flex');
+                counter.textContent = '写真候補: 0件';
+                const link = document.getElementById('quiz-commons-link');
+                link.href = getCommonsSearchUrl(tree);
+                link.classList.remove('hidden');
+                prefetchUpcomingQuestions();
+                return;
+            }
+
+            const preUrl = !forceRefresh ? prefetchedQuizUrlByTree.get(tree.id) : null;
+            if (preUrl) prefetchedQuizUrlByTree.delete(tree.id);
+            const preIdx = preUrl ? urls.indexOf(preUrl) : -1;
+            if (preIdx >= 0) {
+                quizCandidateIdx = preIdx;
+                markQuizPhotoShown(tree.id, urls[preIdx]);
+            } else {
+                quizCandidateIdx = pickNextQuizPhotoIndex(tree.id, urls);
+            }
+
+            showQuizCandidate(quizCandidateIdx, renderToken, new Set());
+            prefetchUpcomingQuestions();
+        }
+
+        function showQuizCandidate(index, renderToken = quizRenderToken, triedIndices = new Set()) {
+            const loading = document.getElementById('photo-loading');
+            const img = document.getElementById('quiz-photo');
+            const err = document.getElementById('photo-error');
+            const badge = document.getElementById('zoom-badge');
+            const counter = document.getElementById('photo-counter');
+            const tree = quizList[currentIdx];
+            const url = quizCandidates[index];
+
+            if (!url || !tree) {
+                loading.classList.add('hidden');
+                err.classList.remove('hidden');
+                err.classList.add('flex');
+                return;
+            }
+
+            triedIndices.add(index);
+            quizCandidateIdx = index;
+
+            loading.classList.remove('hidden');
+            img.classList.add('hidden');
+            err.classList.add('hidden');
+            err.classList.remove('flex');
+            badge.classList.add('hidden');
+            img.style.transform = tree?.defaultZoom ? `scale(${tree.defaultZoom})` : '';
+
+            const onLoaded = () => {
+                if (renderToken !== quizRenderToken) return;
+                loading.classList.add('hidden');
+                img.classList.remove('hidden');
+                badge.classList.remove('hidden');
+                counter.textContent = `写真候補: ${quizCandidateIdx + 1} / ${quizCandidates.length}`;
+                if (quizCandidates.length > 1) {
+                    preloadImageUrl(quizCandidates[(quizCandidateIdx + 1) % quizCandidates.length]);
+                }
+            };
+
+            img.onload = onLoaded;
+            img.onerror = () => {
+                if (renderToken !== quizRenderToken) return;
+                failedPhotoUrls.add(url);
+                for (let offset = 1; offset < quizCandidates.length; offset++) {
+                    const nextIdx = (index + offset) % quizCandidates.length;
+                    if (!triedIndices.has(nextIdx) && !failedPhotoUrls.has(quizCandidates[nextIdx])) {
+                        markQuizPhotoShown(tree.id, quizCandidates[nextIdx]);
+                        showQuizCandidate(nextIdx, renderToken, triedIndices);
+                        return;
+                    }
+                }
+                loading.classList.add('hidden');
+                err.classList.remove('hidden');
+                err.classList.add('flex');
+                counter.textContent = `写真候補: ${quizCandidateIdx + 1} / ${quizCandidates.length}（読込失敗）`;
+                const link = document.getElementById('quiz-commons-link');
+                link.href = getCommonsSearchUrl(tree);
+                link.classList.remove('hidden');
+            };
+
+            if (img.getAttribute('src') === url && img.complete && img.naturalWidth > 0) {
+                onLoaded();
+            } else {
+                img.src = url;
+            }
+        }
+
+        function prefetchUpcomingQuestions() {
+            const upcoming = [quizList[currentIdx + 1], quizList[currentIdx + 2]].filter(Boolean);
+            upcoming.forEach(nextTree => {
+                fetchCommonsImages(nextTree, { priority: 'low', enrichIfFew: true }).then(urls => {
+                    if (!urls || urls.length === 0) return;
+                    const chosenIdx = peekNextQuizPhotoIndex(nextTree.id, urls);
+                    const chosenUrl = urls[chosenIdx];
+                    if (chosenUrl) {
+                        prefetchedQuizUrlByTree.set(nextTree.id, chosenUrl);
+                        preloadImageUrl(chosenUrl);
+                    }
+                }).catch(() => {});
+            });
+        }
+
+        function switchNextPhotoCandidate() {
+            if (quizCandidates.length <= 1) {
+                retryCurrentPhoto();
+                return;
+            }
+            const nextIdx = (quizCandidateIdx + 1) % quizCandidates.length;
+            const tree = quizList[currentIdx];
+            if (tree) markQuizPhotoShown(tree.id, quizCandidates[nextIdx]);
+            showQuizCandidate(nextIdx, quizRenderToken, new Set());
+        }
+
+        function excludeCurrentQuizPhoto() {
+            const tree = quizList[currentIdx];
+            const currentUrl = quizCandidates[quizCandidateIdx];
+            if (!tree || !currentUrl) return;
+
+            addExcludedPhotoUrl(currentUrl);
+            quizCandidates = quizCandidates.filter(u => u !== currentUrl);
+            memoryCache.set(tree.id, quizCandidates);
+            savePhotoCache(tree.id, quizCandidates);
+
+            showToast('この画像を除外しました（今後表示されません）');
+            if (quizCandidates.length === 0) {
+                retryCurrentPhoto();
+                return;
+            }
+            const nextIdx = quizCandidateIdx % quizCandidates.length;
+            markQuizPhotoShown(tree.id, quizCandidates[nextIdx]);
+            showQuizCandidate(nextIdx, quizRenderToken, new Set());
+        }
+
+        async function retryCurrentPhoto() {
+            const tree = quizList[currentIdx];
+            if (!tree) return;
+            await loadQuizPhoto(tree, true);
+        }
+
+        function openQuizLightbox() {
+            const img = document.getElementById('quiz-photo');
+            if (!img.classList.contains('hidden') && img.src) openLightbox(img.src);
+        }
+
+        function updateQuizScore() {
+            document.getElementById('quiz-score').textContent = score;
+            const acc = sessionResults.length === 0 ? 0 : Math.round((score / sessionResults.length) * 100);
+            document.getElementById('quiz-acc').textContent = `${acc}%`;
+        }
+
+        function revealNextHint() {
+            const tree = quizList[currentIdx];
+            if (hintLevel >= tree.hints.length) return;
+            const box = document.getElementById('hints-box');
+            box.classList.remove('hidden');
+            const row = document.createElement('div');
+            row.className = 'fade-in flex items-start space-x-2';
+            row.innerHTML = `<span class="font-bold text-wa-amber shrink-0">ヒント${hintLevel + 1}:</span><span>${tree.hints[hintLevel]}</span>`;
+            box.appendChild(row);
+            hintLevel++;
+            document.getElementById('hint-count').textContent = hintLevel;
+            if (hintLevel >= tree.hints.length) {
+                const btn = document.getElementById('btn-hint');
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            }
+        }
+
+        function handleAnswerSubmit(e) {
+            e.preventDefault();
+            if (isAnswered) { nextQuestion(); return; }
+            const raw = document.getElementById('answer-input').value.trim();
+            if (!raw) return;
+            const tree = quizList[currentIdx];
+            const userNorm = normalize(raw);
+            const isCorrect = tree.acceptedAnswers.some(a => normalize(a) === userNorm);
+            finishQuestion(raw, isCorrect);
+        }
+
+        function handleGiveUp() {
+            if (isAnswered) return;
+            if (currentQuizMode === 'choice') {
+                const tree = quizList[currentIdx];
+                if (tree) highlightChoices(null, tree.id);
+            }
+            finishQuestion('（ギブアップ）', false);
+        }
+
+        function finishQuestion(userAns, isCorrect) {
+            isAnswered = true;
+            const tree = quizList[currentIdx];
+            document.getElementById('answer-input').disabled = true;
+            document.getElementById('btn-submit').classList.add('hidden');
+            document.getElementById('btn-giveup').classList.add('hidden');
+
+            if (isCorrect) score++;
+            sessionResults.push({ tree, userAns, isCorrect });
+            recordHistory(tree.id, isCorrect);
+            updateQuizScore();
+
+            const panel = document.getElementById('feedback-panel');
+            const status = document.getElementById('feedback-status');
+            if (isCorrect) {
+                panel.className = 'rounded-xl p-4 sm:p-5 border-2 border-wa-moss bg-emerald-50/70 mb-4';
+                status.innerHTML = `<span class="text-wa-moss">〇 正解！</span>`;
+            } else {
+                panel.className = 'rounded-xl p-4 sm:p-5 border-2 border-wa-rust bg-orange-50/70 mb-4';
+                status.innerHTML = `<span class="text-wa-rust">× 不正解</span>`;
+            }
+
+            document.getElementById('feedback-user-ans').textContent = userAns;
+            document.getElementById('feedback-name').textContent = tree.name;
+            document.getElementById('feedback-kana').textContent = tree.kana;
+            document.getElementById('feedback-sci').textContent = tree.sciName;
+            document.getElementById('feedback-cat-badge').textContent = CAT_LABELS[tree.category];
+            document.getElementById('feedback-phyllo').textContent = `${CAT_LABELS[tree.category]} ／ ${tree.leafArrangement}`;
+            document.getElementById('feedback-desc').textContent = tree.description;
+            document.getElementById('feedback-photo-hint').textContent = tree.photoHint;
+            document.getElementById('feedback-commons-link').href = getCommonsSearchUrl(tree);
+
+            const btnNext = document.getElementById('btn-next');
+            btnNext.innerHTML = currentIdx + 1 >= quizList.length
+                ? '結果を見る <span class="text-xs font-normal opacity-80">(Enter)</span>'
+                : '次の問題へ <span class="text-xs font-normal opacity-80">(Enter)</span>';
+
+            document.getElementById('feedback-box').classList.remove('hidden');
+            btnNext.focus();
+        }
+
+        function nextQuestion() {
+            if (currentIdx + 1 >= quizList.length) showResults();
+            else { currentIdx++; renderQuestion(); }
+        }
+
+        function buildShareText(total, correct, acc, wrongs) {
+            const wrongNames = wrongs.map(r => r.tree.name);
+            let wrongLine = '間違えた樹種: なし（全問正解！）';
+            if (wrongNames.length > 0) {
+                const shown = wrongNames.slice(0, 6).join('・');
+                const rest = wrongNames.length > 6 ? ` ほか${wrongNames.length - 6}種` : '';
+                wrongLine = `間違えた樹種: ${shown}${rest}`;
+            }
+            const modeText = currentQuizMode === 'choice' ? '4択式' : '記述式';
+            return `【3級造園技能検定（後期）全37樹種クイズ】\nコース: ${currentCourseLabel}（${modeText}）\n結果: ${correct} / ${total}問正解 (${acc}%)\n${wrongLine}\n#造園技能検定 #造園 #樹木識別`;
+        }
+
+        function showResults() {
+            switchTab('result');
+            const total = quizList.length;
+            const acc = Math.round((score / total) * 100);
+            document.getElementById('res-correct').textContent = score;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-acc').textContent = `${acc}%`;
+
+            let msg = '写真図鑑モードで似た樹種同士（クロマツ/アカマツ、ヒノキ/サワラ、イチイ/キャラボク等）を比較して復習しましょう。';
+            if (acc === 100) msg = 'パーフェクト！全問正解です。要素試験も自信を持って挑めます。';
+            else if (acc >= 80) msg = '素晴らしい正答率です！間違えた樹種を復習して完璧に仕上げましょう。';
+            else if (acc >= 60) msg = '合格ラインに近づいています。葉序・鋸歯・葉柄・気孔帯に注目して再挑戦しましょう。';
+            document.getElementById('res-comment').textContent = msg;
+
+            const wrongs = sessionResults.filter(r => !r.isCorrect);
+            recordQuizResult(total, acc, wrongs);
+            lastShareText = buildShareText(total, score, acc, wrongs);
+            const xBtn = document.getElementById('btn-share-x');
+            if (xBtn) {
+                xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}`;
+            }
+
+            const retryBtn = document.getElementById('btn-retry-wrong');
+            if (wrongs.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `間違えた問題だけ復習する（${wrongs.length}問）`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            document.getElementById('res-list').innerHTML = sessionResults.map(r => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${r.isCorrect ? 'bg-emerald-100 text-wa-moss' : 'bg-orange-100 text-wa-rust'}">${r.isCorrect ? '〇' : '×'}</span>
+                        <div>
+                            <div class="font-bold text-wa-dark text-sm sm:text-base">${r.tree.name} <span class="text-xs font-normal text-stone-500">（${r.tree.kana}）</span></div>
+                            <div class="text-xs text-stone-500">あなたの回答: ${escapeHtml(r.userAns)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-600 shrink-0">${CAT_LABELS[r.tree.category]}</span>
+                </div>
+            `).join('');
+        }
+
+        async function shareQuizResult() {
+            const text = lastShareText || buildShareText(quizList.length || 0, score, quizList.length ? Math.round((score / quizList.length) * 100) : 0, sessionResults.filter(r => !r.isCorrect));
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: '3級造園技能検定（後期）全37樹種クイズ結果',
+                        text
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            copyToClipboardFallback(text);
+        }
+
+        function copyToClipboardFallback(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('結果をクリップボードにコピーしました！'))
+                    .catch(() => execCommandCopy(text));
+            } else {
+                execCommandCopy(text);
+            }
+        }
+
+        function execCommandCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('結果をクリップボードにコピーしました！');
+            } catch {
+                showToast('コピーに失敗しました。もう一度お試しください。');
+            }
+        }
+
+        function retryWrongOnly() {
+            currentCourseLabel = '間違い復習';
+            const wrongTrees = sessionResults.filter(r => !r.isCorrect).map(r => r.tree);
+            beginQuiz(shuffle(wrongTrees));
+        }
+
+        // === ホーム画面の樹木検索（クイック検索） ===
+        function matchTreesByQuery(rawQuery) {
+            const q = normalize(rawQuery || '');
+            if (!q) return [];
+            return TREES.filter(t =>
+                normalize(t.name).includes(q) ||
+                normalize(t.kana).includes(q) ||
+                normalize(t.sciName).includes(q) ||
+                normalize(t.description).includes(q) ||
+                normalize(t.photoHint).includes(q) ||
+                normalize(t.leafArrangement).includes(q) ||
+                t.acceptedAnswers.some(a => normalize(a).includes(q))
+            );
+        }
+
+        function renderHomeSearch() {
+            const input = document.getElementById('home-search');
+            const clearBtn = document.getElementById('home-search-clear');
+            const box = document.getElementById('home-search-results');
+            const raw = input.value.trim();
+
+            clearBtn.classList.toggle('hidden', raw.length === 0);
+            if (!raw) {
+                box.innerHTML = '';
+                box.classList.add('hidden');
+                return;
+            }
+
+            const matches = matchTreesByQuery(raw);
+            box.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                box.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-stone-500">「${escapeHtml(raw)}」に該当する樹種は見つかりませんでした。</div>`;
+                return;
+            }
+
+            box.innerHTML = matches.map(t => `
+                <div class="p-3 rounded-xl border border-stone-200 bg-wa-cream/40 flex flex-col justify-between gap-2 fade-in">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-wa-dark truncate">${t.name}</div>
+                            <div class="text-[11px] italic text-stone-500 truncate">${t.sciName}</div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-wa-dark/90 text-white shrink-0">${CAT_LABELS[t.category]}</span>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="startSingleTreeQuiz('${t.id}')" class="flex-1 text-xs font-bold py-1.5 px-2.5 rounded-lg bg-wa-moss hover:bg-wa-dark text-white transition-colors">
+                            この1問を出題
+                        </button>
+                        <button type="button" onclick="openDetailModal('${t.id}')" class="flex-1 text-xs font-medium py-1.5 px-2.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-wa-dark transition-colors">
+                            詳細・写真
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearHomeSearch() {
+            const input = document.getElementById('home-search');
+            input.value = '';
+            renderHomeSearch();
+            input.focus();
+        }
+
+        function startSingleTreeQuiz(treeId) {
+            const tree = TREES.find(t => t.id === treeId);
+            if (!tree) return;
+            currentQuizMode = getSelectedQuizMode();
+            currentCourseLabel = `1問集中（${tree.name}）`;
+            beginQuiz([tree]);
+        }
+
+        // === 樹木一覧ビュー（表形式・全37種） ===
+        function setListFilter(f) {
+            listFilter = f;
+            document.querySelectorAll('.list-btn').forEach(btn => {
+                if (btn.dataset.filter === f) {
+                    if (f === 'weak') btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-rust text-white';
+                    else btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white';
+                } else {
+                    if (btn.dataset.filter === 'weak') btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100';
+                    else btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+                }
+            });
+            renderTreeList();
+        }
+
+        function renderTreeList() {
+            const rawQ = document.getElementById('list-search').value || '';
+            const q = normalize(rawQ);
+            const h = loadHistory();
+            let list = TREES;
+
+            if (listFilter === 'weak') list = list.filter(t => h[t.id]?.weak);
+            else if (listFilter !== 'all') list = list.filter(t => t.category === listFilter);
+
+            if (q) {
+                list = list.filter(t =>
+                    normalize(t.name).includes(q) ||
+                    normalize(t.kana).includes(q) ||
+                    normalize(t.sciName).includes(q) ||
+                    normalize(t.description).includes(q) ||
+                    normalize(t.photoHint).includes(q) ||
+                    normalize(t.leafArrangement).includes(q) ||
+                    t.acceptedAnswers.some(a => normalize(a).includes(q))
+                );
+            }
+
+            document.getElementById('list-count-label').textContent = `表示中: ${list.length}種`;
+            const tbody = document.getElementById('tree-list-body');
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-stone-500 text-sm">該当する樹種が見つかりませんでした。</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((t, idx) => {
+                const entry = h[t.id];
+                let statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500">未学習</span>';
+                if (entry?.weak) {
+                    statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-wa-rust">苦手</span>';
+                } else if (entry && entry.correct > 0) {
+                    statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-wa-moss">正解済</span>';
+                }
+                return `
+                <tr class="hover:bg-wa-cream/50 transition-colors">
+                    <td class="py-3 px-2.5 sm:px-3 text-center text-xs text-stone-400 font-medium">${idx + 1}</td>
+                    <td class="py-3 px-3 sm:px-4">
+                        <div class="font-bold text-wa-dark">${t.name}</div>
+                        <div class="text-[11px] text-stone-500">${t.kana}</div>
+                        <div class="text-[10px] italic text-stone-400 truncate max-w-[200px] sm:max-w-xs">${t.sciName}</div>
+                        <div class="text-[11px] text-stone-500 sm:hidden mt-0.5">${CAT_LABELS[t.category]}</div>
+                    </td>
+                    <td class="py-3 px-3 hidden sm:table-cell text-xs whitespace-nowrap">
+                        <span class="inline-block px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${CAT_LABELS[t.category]}</span>
+                    </td>
+                    <td class="py-3 px-3 hidden md:table-cell text-xs text-stone-600">${t.leafArrangement}</td>
+                    <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
+                    <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="startSingleTreeQuiz('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-wa-moss hover:bg-wa-dark text-white text-[11px] font-bold transition-colors">
+                                この1問を出題
+                            </button>
+                            <button type="button" onclick="openDetailModal('${t.id}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-wa-dark text-[11px] font-medium transition-colors">
+                                写真・詳細
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // === 写真図鑑モード（IntersectionObserverで遅延読み込み・loading="lazy"は非併用） ===
+        function setEncFilter(f) {
+            encFilter = f;
+            document.querySelectorAll('.enc-btn').forEach(btn => {
+                if (btn.dataset.filter === f) {
+                    if (f === 'weak') btn.className = 'enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-rust text-white';
+                    else btn.className = 'enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white';
+                } else {
+                    if (btn.dataset.filter === 'weak') btn.className = 'enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100';
+                    else btn.className = 'enc-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+                }
+            });
+            renderEncyclopedia();
+        }
+
+        function renderEncyclopedia() {
+            const renderToken = ++encRenderToken;
+            if (encObserver) {
+                encObserver.disconnect();
+                encObserver = null;
+            }
+            const q = normalize(document.getElementById('enc-search').value || '');
+            const h = loadHistory();
+            let list = TREES;
+            if (encFilter === 'weak') list = list.filter(t => h[t.id]?.weak);
+            else if (encFilter !== 'all') list = list.filter(t => t.category === encFilter);
+
+            if (q) {
+                list = list.filter(t =>
+                    normalize(t.name).includes(q) ||
+                    normalize(t.kana).includes(q) ||
+                    normalize(t.sciName).includes(q) ||
+                    normalize(t.description).includes(q) ||
+                    normalize(t.photoHint).includes(q) ||
+                    t.acceptedAnswers.some(a => normalize(a).includes(q))
+                );
+            }
+
+            const grid = document.getElementById('enc-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-500 text-sm">該当する樹種が見つかりませんでした。</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(t => {
+                const entry = h[t.id];
+                const badge = entry?.weak
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-wa-rust">苦手</span>'
+                    : entry && entry.correct > 0
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-wa-moss">正解済</span>'
+                    : '';
+                return `
+                <article onclick="openDetailModal('${t.id}')" class="enc-card wa-card rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:shadow-md transition-shadow" data-tree-id="${t.id}">
+                    <div class="photo-frame h-44 flex items-center justify-center border-b border-stone-200 relative overflow-hidden">
+                        <span class="absolute top-2 left-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full bg-wa-dark/90 text-white">${CAT_LABELS[t.category]}</span>
+                        <div class="absolute top-2 right-2 z-10">${badge}</div>
+                        <div id="enc-load-${t.id}" class="spinner"></div>
+                        <span id="enc-empty-${t.id}" class="hidden text-xs text-stone-500 px-3 text-center">写真を読み込めませんでした</span>
+                        <img id="enc-img-${t.id}" alt="${t.name}" decoding="async" class="absolute inset-0 opacity-0 w-full h-full object-cover transition-opacity duration-200">
+                    </div>
+                    <div class="p-4 flex-grow space-y-1 text-xs text-wa-ink">
+                        <h3 class="font-bold text-base text-wa-dark">${t.name}</h3>
+                        <p class="text-[11px] italic text-stone-500 truncate">${t.sciName}</p>
+                        <p class="font-medium text-wa-moss pt-0.5">葉序：${t.leafArrangement}</p>
+                        <p class="text-stone-600 line-clamp-2 leading-relaxed">${t.description}</p>
+                    </div>
+                </article>`;
+            }).join('');
+
+            const cards = Array.from(document.querySelectorAll('.enc-card'));
+            const loadedIds = new Set();
+            const triggerCardLoad = (id) => {
+                if (!id || loadedIds.has(id)) return;
+                loadedIds.add(id);
+                loadEncCardPhoto(id, renderToken);
+            };
+
+            // 初期表示の先頭6件はObserverの通知を待たずに即読み込み開始
+            cards.slice(0, 6).forEach(el => triggerCardLoad(el.dataset.treeId));
+
+            if ('IntersectionObserver' in window) {
+                encObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.dataset.treeId;
+                            triggerCardLoad(id);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '200px' });
+
+                cards.slice(6).forEach(el => encObserver.observe(el));
+            } else {
+                cards.slice(6).forEach(el => triggerCardLoad(el.dataset.treeId));
+            }
+        }
+
+        async function loadEncCardPhoto(id, renderToken = encRenderToken) {
+            const tree = TREES.find(t => t.id === id);
+            if (!tree) return;
+            const img = document.getElementById(`enc-img-${id}`);
+            const loader = document.getElementById(`enc-load-${id}`);
+            const empty = document.getElementById(`enc-empty-${id}`);
+            if (!img || !loader) return;
+
+            loader.classList.remove('hidden');
+            img.classList.add('opacity-0');
+            if (empty) empty.classList.add('hidden');
+
+            const urls = await fetchCommonsImages(tree, {
+                priority: 'normal',
+                enrichIfFew: false,
+                isCancelled: () => renderToken !== encRenderToken
+            });
+            if (renderToken !== encRenderToken) return;
+
+            const currentImg = document.getElementById(`enc-img-${id}`);
+            const currentLoader = document.getElementById(`enc-load-${id}`);
+            const currentEmpty = document.getElementById(`enc-empty-${id}`);
+            if (!currentImg || !currentLoader) return;
+
+            if (urls.length === 0) {
+                currentLoader.classList.add('hidden');
+                if (currentEmpty) currentEmpty.classList.remove('hidden');
+                return;
+            }
+
+            const tryLoadIndex = (idx, useSmallThumb) => {
+                if (renderToken !== encRenderToken) return;
+                if (idx >= urls.length) {
+                    currentLoader.classList.add('hidden');
+                    if (currentEmpty) currentEmpty.classList.remove('hidden');
+                    return;
+                }
+                const fullUrl = urls[idx];
+                const targetUrl = useSmallThumb ? toCardThumbUrl(fullUrl, PHOTO_CARD_WIDTH) : fullUrl;
+                currentImg.style.transform = tree.defaultZoom ? `scale(${tree.defaultZoom})` : '';
+
+                const onLoaded = () => {
+                    if (renderToken !== encRenderToken) return;
+                    currentLoader.classList.add('hidden');
+                    if (currentEmpty) currentEmpty.classList.add('hidden');
+                    currentImg.classList.remove('opacity-0');
+                };
+
+                currentImg.onload = onLoaded;
+                currentImg.onerror = () => {
+                    if (renderToken !== encRenderToken) return;
+                    if (useSmallThumb && targetUrl !== fullUrl) {
+                        tryLoadIndex(idx, false);
+                    } else {
+                        failedPhotoUrls.add(fullUrl);
+                        tryLoadIndex(idx + 1, true);
+                    }
+                };
+
+                if (currentImg.getAttribute('src') === targetUrl && currentImg.complete && currentImg.naturalWidth > 0) {
+                    onLoaded();
+                } else {
+                    currentImg.src = targetUrl;
+                }
+            };
+            tryLoadIndex(0, true);
+        }
+
+        // === 図鑑詳細モーダル ===
+        async function openDetailModal(treeId) {
+            const tree = TREES.find(t => t.id === treeId);
+            if (!tree) return;
+            const renderToken = ++detailRenderToken;
+            detailTree = tree;
+            detailCandidates = [];
+            detailCandidateIdx = 0;
+
+            const h = loadHistory()[tree.id];
+            document.getElementById('detail-name').textContent = tree.name;
+            document.getElementById('detail-kana').textContent = tree.kana;
+            document.getElementById('detail-sci').textContent = tree.sciName;
+            document.getElementById('detail-cat').textContent = CAT_LABELS[tree.category];
+            document.getElementById('detail-phyllo').textContent = tree.leafArrangement;
+            document.getElementById('detail-desc').textContent = tree.description;
+            document.getElementById('detail-photo-hint').textContent = tree.photoHint;
+            document.getElementById('detail-commons-link').href = getCommonsSearchUrl(tree);
+            document.getElementById('detail-stats').textContent = h
+                ? `正解: ${h.correct}回 / 不正解: ${h.wrong}回`
+                : 'まだ解答履歴がありません';
+
+            const img = document.getElementById('detail-img');
+            const loader = document.getElementById('detail-loading');
+            img.classList.add('hidden');
+            loader.classList.remove('hidden');
+            document.getElementById('detail-photo-counter').textContent = '読込中...';
+            document.getElementById('detail-modal').classList.remove('hidden');
+
+            detailCandidates = await fetchCommonsImages(tree, {
+                priority: 'high',
+                enrichIfFew: true,
+                isCancelled: () => renderToken !== detailRenderToken
+            });
+            if (renderToken !== detailRenderToken) return;
+
+            if (detailCandidates.length > 0) {
+                showDetailCandidate(0, renderToken, new Set());
+            } else {
+                loader.classList.add('hidden');
+                document.getElementById('detail-photo-counter').textContent = '写真なし';
+            }
+        }
+
+        function showDetailCandidate(index, renderToken = detailRenderToken, triedIndices = new Set()) {
+            const img = document.getElementById('detail-img');
+            const loader = document.getElementById('detail-loading');
+            const url = detailCandidates[index];
+            if (!url) {
+                loader.classList.add('hidden');
+                document.getElementById('detail-photo-counter').textContent = '写真なし';
+                return;
+            }
+
+            triedIndices.add(index);
+            detailCandidateIdx = index;
+
+            img.classList.add('hidden');
+            loader.classList.remove('hidden');
+            img.style.transform = detailTree?.defaultZoom ? `scale(${detailTree.defaultZoom})` : '';
+
+            const onLoaded = () => {
+                if (renderToken !== detailRenderToken) return;
+                loader.classList.add('hidden');
+                img.classList.remove('hidden');
+                document.getElementById('detail-photo-counter').textContent = `${detailCandidateIdx + 1} / ${detailCandidates.length}`;
+                if (detailCandidates.length > 1) {
+                    preloadImageUrl(detailCandidates[(detailCandidateIdx + 1) % detailCandidates.length]);
+                }
+            };
+
+            img.onload = onLoaded;
+            img.onerror = () => {
+                if (renderToken !== detailRenderToken) return;
+                failedPhotoUrls.add(url);
+                for (let offset = 1; offset < detailCandidates.length; offset++) {
+                    const nextIdx = (index + offset) % detailCandidates.length;
+                    if (!triedIndices.has(nextIdx) && !failedPhotoUrls.has(detailCandidates[nextIdx])) {
+                        showDetailCandidate(nextIdx, renderToken, triedIndices);
+                        return;
+                    }
+                }
+                loader.classList.add('hidden');
+                document.getElementById('detail-photo-counter').textContent = '読込失敗';
+            };
+
+            if (img.getAttribute('src') === url && img.complete && img.naturalWidth > 0) {
+                onLoaded();
+            } else {
+                img.src = url;
+            }
+        }
+
+        function switchDetailPhoto() {
+            if (detailCandidates.length <= 1) return;
+            const nextIdx = (detailCandidateIdx + 1) % detailCandidates.length;
+            showDetailCandidate(nextIdx, detailRenderToken, new Set());
+        }
+
+        function excludeCurrentDetailPhoto() {
+            const currentUrl = detailCandidates[detailCandidateIdx];
+            if (!detailTree || !currentUrl) return;
+
+            addExcludedPhotoUrl(currentUrl);
+            detailCandidates = detailCandidates.filter(u => u !== currentUrl);
+            memoryCache.set(detailTree.id, detailCandidates);
+            savePhotoCache(detailTree.id, detailCandidates);
+
+            showToast('この画像を除外しました（今後表示されません）');
+            if (detailCandidates.length === 0) {
+                refreshDetailPhoto();
+                return;
+            }
+            const nextIdx = detailCandidateIdx % detailCandidates.length;
+            showDetailCandidate(nextIdx, detailRenderToken, new Set());
+            if (!document.getElementById('view-encyclopedia').classList.contains('hidden')) {
+                loadEncCardPhoto(detailTree.id, encRenderToken);
+            }
+        }
+
+        async function refreshDetailPhoto() {
+            if (!detailTree) return;
+            const targetTree = detailTree;
+            const renderToken = ++detailRenderToken;
+            detailCandidateIdx = 0;
+            const img = document.getElementById('detail-img');
+            const loader = document.getElementById('detail-loading');
+            img.classList.add('hidden');
+            loader.classList.remove('hidden');
+            document.getElementById('detail-photo-counter').textContent = '再取得中...';
+
+            detailCandidates = await fetchCommonsImages(targetTree, {
+                forceRefresh: true,
+                priority: 'high',
+                enrichIfFew: true,
+                isCancelled: () => renderToken !== detailRenderToken
+            });
+            if (renderToken !== detailRenderToken) return;
+
+            if (detailCandidates.length > 0) {
+                showDetailCandidate(0, renderToken, new Set());
+            } else {
+                loader.classList.add('hidden');
+                document.getElementById('detail-photo-counter').textContent = '写真なし';
+            }
+            if (!document.getElementById('view-encyclopedia').classList.contains('hidden')) {
+                loadEncCardPhoto(targetTree.id, encRenderToken);
+            }
+        }
+
+        function closeDetailModal() {
+            detailRenderToken++;
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // === ライトボックス・確認モーダル ===
+        function openLightbox(src) {
+            if (!src) return;
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function openModal(title, msg, onOk, hideCancel = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-msg').textContent = msg;
+            document.getElementById('modal-cancel').classList.toggle('hidden', hideCancel);
+            const ok = document.getElementById('modal-ok');
+            ok.textContent = hideCancel ? '閉じる' : '実行する';
+            ok.onclick = onOk;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+        function confirmResetHistory() {
+            openModal('学習履歴のリセット', '保存された正誤数・苦手フラグ・解答日時をすべて消去しますか？', () => {
+                localStorage.removeItem(HISTORY_KEY);
+                updateHomeStats();
+                closeModal();
+            });
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                closeDetailModal();
+            }
+            if (!document.getElementById('view-quiz-play').classList.contains('hidden')) {
+                if (e.key === 'Enter' && isAnswered && document.activeElement.id !== 'btn-next') {
+                    e.preventDefault();
+                    nextQuestion();
+                } else if (!isAnswered && currentQuizMode === 'choice' && ['1', '2', '3', '4'].includes(e.key)) {
+                    const idx = parseInt(e.key, 10) - 1;
+                    if (currentChoices[idx]) {
+                        e.preventDefault();
+                        handleChoiceSelect(currentChoices[idx].id);
+                    }
+                }
+            }
+        });
+
+
+        // === 名前登録・回答記録 ===
+        const RECORD_ENDPOINT = 'https://script.google.com/macros/s/AKfycby3kpwnr7o84_v1x8B97N4AwNKngzue9dTUgYpV3KwTX4_MtCZQVm9KQ4B1_BhhVVY/exec';
+        const USER_NAME_KEY = 'zoen_quiz_user_name_v1';
+        const USER_ID_KEY = 'zoen_quiz_user_id_v1';
+        let quizSessionId = '';
+        let quizStartedAt = '';
+        let resultRecordedFor = '';
+
+        function getUserId() {
+            let id = '';
+            try { id = localStorage.getItem(USER_ID_KEY) || ''; } catch (e) {}
+            if (!id) {
+                id = 'u-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+                try { localStorage.setItem(USER_ID_KEY, id); } catch (e) {}
+            }
+            return id;
+        }
+
+        function getUserName() {
+            try { return (localStorage.getItem(USER_NAME_KEY) || '').trim(); } catch (e) { return ''; }
+        }
+
+        function sendRecord(payload) {
+            if (!RECORD_ENDPOINT || RECORD_ENDPOINT.indexOf('__RECORD') === 0) return;
+            const body = JSON.stringify(payload);
+            try {
+                if (navigator.sendBeacon) {
+                    const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+                    if (navigator.sendBeacon(RECORD_ENDPOINT, blob)) return;
+                }
+            } catch (e) {}
+            fetch(RECORD_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                body: body,
+                keepalive: true
+            }).catch(function () {});
+        }
+
+        function registerUser(name) {
+            sendRecord({ type: 'register', name: name, userId: getUserId() });
+        }
+
+        function refreshUserBar() {
+            const el = document.getElementById('current-user-name');
+            if (el) el.textContent = getUserName();
+        }
+
+        function showNameGate() {
+            const gate = document.getElementById('name-gate');
+            const input = document.getElementById('name-input');
+            input.value = getUserName();
+            gate.classList.remove('hidden');
+            setTimeout(function () { input.focus(); }, 50);
+        }
+
+        function hideNameGate() {
+            document.getElementById('name-gate').classList.add('hidden');
+        }
+
+        function changeUserName() {
+            showNameGate();
+        }
+
+        function initNameGate() {
+            const form = document.getElementById('name-form');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('name-input').value.trim().slice(0, 50);
+                if (!name) {
+                    document.getElementById('name-error').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('name-error').classList.add('hidden');
+                try { localStorage.setItem(USER_NAME_KEY, name); } catch (err) {}
+                getUserId();
+                registerUser(name);
+                refreshUserBar();
+                hideNameGate();
+            });
+            refreshUserBar();
+            if (getUserName()) {
+                hideNameGate();
+                registerUser(getUserName());
+            } else {
+                showNameGate();
+            }
+        }
+
+        function recordQuizResult(total, acc, wrongs) {
+            if (!quizSessionId || resultRecordedFor === quizSessionId) return;
+            resultRecordedFor = quizSessionId;
+            sendRecord({
+                type: 'result',
+                name: getUserName(),
+                userId: getUserId(),
+                sessionId: quizSessionId,
+                course: currentCourseLabel,
+                mode: currentQuizMode === 'choice' ? '4択式' : '記述式',
+                total: total,
+                correct: score,
+                accuracy: acc,
+                wrongTrees: wrongs.map(function (r) { return r.tree.name; }).join('・'),
+                startedAt: quizStartedAt,
+                finishedAt: new Date().toISOString(),
+                answers: sessionResults.map(function (r) {
+                    return {
+                        treeName: r.tree.name,
+                        userAns: r.userAns,
+                        isCorrect: !!r.isCorrect,
+                        category: CAT_LABELS[r.tree.category] || r.tree.category
+                    };
+                })
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHomeStats();
+            initNameGate();
+        });
+    </script>
+</body>
+</html>
