@@ -3151,6 +3151,8 @@
         }
 
         function recordVisit() {
+            // 管理者本人のChromebookからの訪問は数に入れない（名前とIDが一致した場合のみ）
+            if (getUserName() === '管理者' && getUserId() === 'u-mxucr9ny-jlga0aey') return;
             sendRecord({
                 type: 'visit',
                 name: getUserName(),
