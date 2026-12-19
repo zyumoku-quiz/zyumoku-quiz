@@ -175,13 +175,24 @@
                 <div id="home-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-h-80 overflow-y-auto"></div>
             </div>
 
-            <!-- 模擬セット＆コース選択 -->
+            <!-- 練習／模擬試験 -->
             <div class="wa-card rounded-2xl p-6 space-y-6">
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" id="play-mode-study" onclick="setPlayMode('study')" class="rounded-xl border-2 border-wa-dark bg-wa-dark text-white p-4 text-left transition-all">
+                        <span class="block font-bold text-base sm:text-lg">練習</span>
+                        <span class="block text-[11px] sm:text-xs opacity-80 mt-0.5">1問ずつ解説・分野別・苦手復習</span>
+                    </button>
+                    <button type="button" id="play-mode-exam" onclick="setPlayMode('exam')" class="rounded-xl border-2 border-stone-200 bg-white text-wa-dark p-4 text-left transition-all">
+                        <span class="block font-bold text-base sm:text-lg">模擬試験</span>
+                        <span class="block text-[11px] sm:text-xs opacity-70 mt-0.5">30問・60分・最後に採点</span>
+                    </button>
+                </div>
+                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：答えるたびに正誤と解説が表示されます。分野・問題数・シャッフルを選べます。</p>
                 <!-- 模擬試験セット選択 -->
                 <div>
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
                         <span class="w-1.5 h-5 bg-wa-amber rounded-full mr-2.5"></span>
-                        試験セットを選択（各30問・過去問配列）
+                        セットを選択（各30問・過去問配列）
                     </h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label class="cursor-pointer">
@@ -228,7 +239,7 @@
                 </div>
 
                 <!-- 出題コース選択 -->
-                <div class="pt-4 border-t border-stone-200">
+                <div id="course-section" class="pt-4 border-t border-stone-200">
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
                         <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
                         出題コースを選択
@@ -298,7 +309,7 @@
                 </div>
 
                 <!-- 学習モード・出題順序・問題数 -->
-                <div class="space-y-4 pt-4 border-t border-stone-200">
+                <div id="practice-options" class="space-y-4 pt-4 border-t border-stone-200">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="text-sm font-bold text-wa-dark">解答方式:</span>
@@ -309,7 +320,7 @@
                                 </label>
                                 <label class="cursor-pointer border-l border-stone-300">
                                     <input type="radio" name="qmode" value="exam" class="peer sr-only">
-                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-moss peer-checked:text-white transition-colors">本番模擬（最後に採点）</span>
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-moss peer-checked:text-white transition-colors">模擬試験（最後に採点）</span>
                                 </label>
                             </div>
                         </div>
@@ -347,8 +358,8 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
-                    <button onclick="startQuizFromHome()" class="w-full sm:flex-1 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">
-                        クイズを開始する →
+                    <button id="btn-start-quiz" onclick="startQuizFromHome()" class="w-full sm:flex-1 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">
+                        練習を開始する →
                     </button>
                     <button onclick="switchTab('question-list')" class="w-full sm:w-auto bg-white hover:bg-stone-100 text-wa-dark font-medium py-3.5 px-5 rounded-xl border border-stone-300 transition-colors">
                         問題一覧
@@ -1634,7 +1645,7 @@
             updateHomeStats();
         }
 
-        // === タイマー制御（本番模擬モード用） ===
+        // === タイマー制御（模擬試験モード用） ===
         function stopTimer() {
             if (timerInterval) {
                 clearInterval(timerInterval);
@@ -1690,7 +1701,7 @@
         function confirmBackToHome() {
             const inProgress = quizList.length > 0 && sessionResults.length > 0 && sessionResults.length < quizList.length;
             if (inProgress && currentQuizMode === 'exam') {
-                openModal('試験を中断しますか？', '本番模擬モードの途中です。ホームに戻ると今回の回答進捗はリセットされます。', () => {
+                openModal('試験を中断しますか？', '模擬試験モードの途中です。ホームに戻ると今回の回答進捗はリセットされます。', () => {
                     stopTimer();
                     quizList = [];
                     sessionResults = [];
@@ -1790,12 +1801,37 @@
             return checked ? checked.value : 'study';
         }
 
+
+        // === 練習／模擬試験の切り替え ===
+        function setPlayMode(mode) {
+            const isExam = mode === 'exam';
+            document.querySelectorAll('input[name="qmode"]').forEach(function (r) { r.checked = r.value === mode; });
+            const studyBtn = document.getElementById('play-mode-study');
+            const examBtn = document.getElementById('play-mode-exam');
+            const active = 'rounded-xl border-2 border-wa-dark bg-wa-dark text-white p-4 text-left transition-all';
+            const inactive = 'rounded-xl border-2 border-stone-200 bg-white text-wa-dark p-4 text-left transition-all';
+            studyBtn.className = isExam ? inactive : active;
+            examBtn.className = isExam ? active : inactive;
+            document.getElementById('course-section').classList.toggle('hidden', isExam);
+            document.getElementById('practice-options').classList.toggle('hidden', isExam);
+            document.getElementById('play-mode-note').textContent = isExam
+                ? '模擬試験モード：選択したセットの30問を60分で解き、最後に採点します。途中で解説は表示されません。'
+                : '練習モード：答えるたびに正誤と解説が表示されます。分野・問題数・シャッフルを選べます。';
+            document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
+            if (isExam && getSelectedSetId() === 'all') {
+                document.querySelector('input[name="examset"][value="set1"]').checked = true;
+                handleSetChange();
+            }
+        }
+
         function startQuizFromHome() {
             selectedSetId = getSelectedSetId();
-            const course = document.querySelector('input[name="course"]:checked').value;
-            const qcount = document.querySelector('input[name="qcount"]:checked').value;
-            const doShuffle = document.getElementById('opt-shuffle').checked;
             currentQuizMode = getSelectedQuizMode();
+            const isExam = currentQuizMode === 'exam';
+            if (isExam && selectedSetId === 'all') selectedSetId = 'set1';
+            const course = isExam ? 'all' : document.querySelector('input[name="course"]:checked').value;
+            const qcount = isExam ? '30' : document.querySelector('input[name="qcount"]:checked').value;
+            const doShuffle = isExam ? false : document.getElementById('opt-shuffle').checked;
             const h = loadHistory();
 
             const courseNames = {
@@ -1867,7 +1903,7 @@
             isAnswered = false;
 
             const modeBadge = document.getElementById('quiz-mode-badge');
-            modeBadge.textContent = currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説';
+            modeBadge.textContent = currentQuizMode === 'exam' ? '模擬試験' : '1問ずつ解説';
 
             document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${quizList.length}`;
             document.getElementById('quiz-progress-bar').style.width = `${(currentIdx / quizList.length) * 100}%`;
@@ -1950,7 +1986,7 @@
             recordHistory(q.id, isCorrect);
             updateQuizScore();
 
-            // 本番模擬モードの場合は即解説せず次の問題へ進む
+            // 模擬試験モードの場合は即解説せず次の問題へ進む
             if (currentQuizMode === 'exam') {
                 const chosenBtn = userVal ? document.getElementById('btn-true') : document.getElementById('btn-false');
                 chosenBtn.classList.add('ring-2', 'ring-wa-dark', 'bg-wa-cream');
@@ -2012,7 +2048,7 @@
 
         // === 結果画面 ===
         function buildShareText(total, correct, acc, isPass) {
-            const modeText = currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説';
+            const modeText = currentQuizMode === 'exam' ? '模擬試験' : '1問ずつ解説';
             const passText = isPass ? '合格ライン到達！' : '合格ライン（65%）までもう一歩！';
             return `【3級造園技能検定 学科試験（正誤30問）クイズ】\nコース: ${currentCourseLabel}（${modeText}）\n結果: ${correct} / ${total}問正解 (${acc}%) — ${passText}\n#造園技能検定 #3級造園技能士 #造園`;
         }
@@ -2636,7 +2672,7 @@
                 userId: getUserId(),
                 sessionId: quizSessionId,
                 course: '学科試験／' + currentCourseLabel,
-                mode: currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説',
+                mode: currentQuizMode === 'exam' ? '模擬試験' : '1問ずつ解説',
                 total: total,
                 correct: score,
                 accuracy: acc,
