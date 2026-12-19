@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3級造園技能検定 学科試験（正誤30問×3回・全90問）対策クイズ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'wa-dark': '#1f402e',   // 深緑
+                        'wa-moss': '#4a6f4b',   // 苔色
+                        'wa-cream': '#f7f5ee',  // 生成り色
+                        'wa-ink': '#1f2421',    // 墨色
+                        'wa-rust': '#a34a28',   // 落ち着いた朱・茶
+                        'wa-amber': '#8c6a43',  // 落ち着いた茶
+                    },
+                    fontFamily: {
+                        'sans': ['"Noto Sans JP"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f7f5ee;
+            background-image: radial-gradient(#dbd4c3 0.75px, transparent 0.75px);
+            background-size: 22px 22px;
+            color: #1f2421;
+        }
+        .wa-card {
+            background-color: #ffffff;
+            border: 1px solid #dfd8c8;
+            box-shadow: 0 2px 10px rgba(31, 64, 46, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.24s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 正誤ボタンの押し心地アニメーション */
+        .ox-btn {
+            transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .ox-btn:not(:disabled):active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+    <!-- ニックネーム登録ゲート -->
+    <div id="name-gate" class="fixed inset-0 z-[100] flex items-center justify-center bg-wa-dark/80 backdrop-blur-sm px-4">
+        <div class="wa-card rounded-2xl p-6 sm:p-8 w-full max-w-md text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-dark via-wa-moss to-wa-amber"></div>
+            <h2 class="text-xl sm:text-2xl font-bold text-wa-dark mb-2">ニックネームを登録してください</h2>
+            <form id="name-form" class="space-y-3">
+                <input type="text" id="name-input" maxlength="50" autocomplete="name" placeholder="ニックネーム（例：やまだ）" class="w-full px-4 py-3 rounded-xl border-2 border-stone-200 focus:border-wa-moss focus:ring-2 focus:ring-wa-moss/20 outline-none text-base bg-wa-cream/50 text-center">
+                <button type="submit" class="w-full bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">登録してクイズを始める</button>
+            </form>
+            <p id="name-error" class="hidden text-sm font-bold text-wa-rust mt-3">ニックネームを入力してください。</p>
+        </div>
+    </div>
+
+
+    <!-- ヘッダー -->
+    <header class="bg-wa-dark text-wa-cream shadow-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('quiz-home')">
+                <div class="w-9 h-9 rounded-full bg-wa-moss flex items-center justify-center border border-white/25 shrink-0">
+                    <span class="font-bold text-sm text-wa-cream">学</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg tracking-wide leading-tight">3級造園技能検定 学科試験</h1>
+                    <p class="text-[11px] text-wa-cream/80 tracking-wider">真偽法（〇×二択）過去問傾向・配列準拠（30問×3回）</p>
+                </div>
+            </div>
+            <!-- ナビゲーション -->
+            <nav class="flex flex-wrap items-center gap-1 sm:gap-2">
+                <button id="tab-home" onclick="switchTab('quiz-home')" class="inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                    </svg>
+                    <span>ホーム</span>
+                </button>
+                <button id="tab-quiz" onclick="handleQuizTabClick()" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    クイズ
+                </button>
+                <button id="tab-question-list" onclick="switchTab('question-list')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    問題一覧
+                </button>
+                <button id="tab-study-cards" onclick="switchTab('study-cards')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90">
+                    解説集（全90問）
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- 1. クイズ設定（ホーム） -->
+        <section id="view-quiz-home" class="fade-in space-y-6">
+            <div class="wa-card rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="text-sm text-wa-ink">利用者：<strong id="current-user-name" class="text-wa-dark"></strong></div>
+                <button type="button" onclick="changeUserName()" class="text-xs font-bold text-wa-moss hover:text-wa-dark underline">ニックネームを変更</button>
+            </div>
+
+            <div class="wa-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-dark via-wa-moss to-wa-amber"></div>
+                <span class="inline-block px-3 py-1 bg-wa-cream text-wa-dark text-xs font-bold rounded-full mb-3 border border-wa-moss/25">令和5年度後期〜令和8年度前期 出題傾向準拠・オリジナル類題（全90問）</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-wa-dark mb-2">過去問と同じ配列で学科知識を仕上げる</h2>
+                <p class="text-sm sm:text-base text-wa-ink/75 max-w-2xl mx-auto leading-relaxed">
+                    本試験と同じ<strong>庭園様式・庭園史 → 造園材料・植物・土壌 → 造園施工・維持管理・測量 → 安全衛生・関係法規</strong>の配列で、頻出論点を網羅した<strong>30問×3回（全90問）</strong>のオリジナル正誤問題を収録しています。
+                </p>
+            </div>
+
+            <!-- 学習サマリー -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">収録問題</div>
+                    <div class="text-2xl font-bold text-wa-dark" id="stat-total">90</div>
+                </div>
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">学習済み</div>
+                    <div class="text-2xl font-bold text-wa-moss" id="stat-learned">0</div>
+                </div>
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1">要復習（苦手）</div>
+                    <div class="text-2xl font-bold text-wa-rust" id="stat-weak">0</div>
+                </div>
+                <div class="wa-card rounded-xl p-4 text-center">
+                    <div class="text-xs text-stone-500 mb-1" id="stat-best-label">選択セット最高点</div>
+                    <div class="text-2xl font-bold text-wa-amber" id="stat-best">-</div>
+                </div>
+            </div>
+
+            <!-- クイック検索 -->
+            <div class="wa-card rounded-2xl p-5 sm:p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-bold text-base sm:text-lg text-wa-dark flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-amber rounded-full mr-2.5"></span>
+                        問題・用語検索（クイック検索）
+                    </h3>
+                    <button type="button" onclick="switchTab('question-list')" class="text-xs font-bold text-wa-moss hover:text-wa-dark underline transition-colors">
+                        全90問の一覧を見る →
+                    </button>
+                </div>
+                <div class="relative">
+                    <input
+                        type="text"
+                        id="home-search"
+                        oninput="renderHomeSearch()"
+                        placeholder="キーワードで検索（例：龍安寺, 枯山水, 回遊式, 赤星病, 建ぺい率）..."
+                        class="w-full pl-4 pr-10 py-3 rounded-xl border-2 border-stone-200 focus:border-wa-moss focus:ring-2 focus:ring-wa-moss/20 outline-none text-sm bg-wa-cream/50 transition-all"
+                    >
+                    <button
+                        type="button"
+                        id="home-search-clear"
+                        onclick="clearHomeSearch()"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200 hover:bg-stone-300 text-stone-600 text-xs font-bold flex items-center justify-center"
+                        aria-label="検索をクリア"
+                    >×</button>
+                </div>
+                <div id="home-search-results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-h-80 overflow-y-auto"></div>
+            </div>
+
+            <!-- 模擬セット＆コース選択 -->
+            <div class="wa-card rounded-2xl p-6 space-y-6">
+                <!-- 模擬試験セット選択 -->
+                <div>
+                    <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-amber rounded-full mr-2.5"></span>
+                        試験セットを選択（各30問・過去問配列）
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="examset" value="set1" checked onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第1回 模擬セット</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">基礎〜標準・超頻出（30問）</div>
+                                </div>
+                                <span id="badge-best-set1" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="examset" value="set2" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第2回 模擬セット</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">庭園構成・土壌・病害虫・安全（30問）</div>
+                                </div>
+                                <span id="badge-best-set2" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="examset" value="set3" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第3回 模擬セット</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">実務・勾配/等高線・法規応用（30問）</div>
+                                </div>
+                                <span id="badge-best-set3" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="examset" value="all" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/10 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">全3回 総合（全90問）</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">第1〜3回を横断して演習・苦手克服</div>
+                                </div>
+                                <span class="text-[11px] font-bold bg-wa-moss text-white px-2.5 py-1 rounded-full shrink-0">90問</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 出題コース選択 -->
+                <div class="pt-4 border-t border-stone-200">
+                    <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
+                        出題コースを選択
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="cursor-pointer sm:col-span-2">
+                            <input type="radio" name="course" value="all" checked class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-ink" id="label-course-all">第1回 模擬セット（過去問配列コース）</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">庭園様式→材料・植物→施工・管理→安全・法規の配列で出題</div>
+                                </div>
+                                <span class="text-xs font-bold bg-wa-dark text-white px-2.5 py-1 rounded-full shrink-0" id="cnt-all">30問</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="garden_style" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-ink">1. 庭園様式・庭園史</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">問1〜6（枯山水・池泉回遊式中心の名園識別）</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0" id="cnt-garden">6問</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="materials" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-ink">2. 造園材料・植物・土壌</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">問7〜13（樹木特性・芝・石材・竹・肥料等）</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0" id="cnt-materials">7問</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="construction" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-ink">3. 造園施工・維持管理・測量</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">問14〜24（植栽・剪定・病害虫・石積・測量等）</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0" id="cnt-construction">11問</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="course" value="law_safety" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-ink">4. 安全衛生・関係法規</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">問25〜30（労安法・都市公園法・農薬/自然公園法等）</div>
+                                </div>
+                                <span class="text-xs font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0" id="cnt-law">6問</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer sm:col-span-2">
+                            <input type="radio" name="course" value="weak" class="peer sr-only">
+                            <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-rust peer-checked:bg-wa-rust/5 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-wa-rust">苦手復習（間違えた問題のみ）</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">選択中セットで不正解だった問題を集中特訓</div>
+                                </div>
+                                <span class="text-xs font-bold bg-orange-50 text-wa-rust px-2.5 py-1 rounded-full shrink-0" id="cnt-weak">0問</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 学習モード・出題順序・問題数 -->
+                <div class="space-y-4 pt-4 border-t border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-bold text-wa-dark">解答方式:</span>
+                            <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="qmode" value="study" checked class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">1問ずつ解説</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qmode" value="exam" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-moss peer-checked:text-white transition-colors">本番模擬（最後に採点）</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="text-sm font-bold text-wa-dark">問題数:</span>
+                            <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="qcount" value="10" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">10問</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qcount" value="20" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">20問</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qcount" value="30" class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">30問</span>
+                                </label>
+                                <label class="cursor-pointer border-l border-stone-300">
+                                    <input type="radio" name="qcount" value="all" checked class="peer sr-only">
+                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">全問</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <label class="inline-flex items-center space-x-2 cursor-pointer select-none">
+                            <input type="checkbox" id="opt-shuffle" class="w-4 h-4 accent-wa-dark rounded">
+                            <span class="text-sm font-medium text-wa-ink">シャッフル出題（OFFで過去問と同じ配列順）</span>
+                        </label>
+                        <span class="text-[11px] text-stone-500">※本番の学科試験は60分・30問中20問以上（65%）で合格</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                    <button onclick="startQuizFromHome()" class="w-full sm:flex-1 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all">
+                        クイズを開始する →
+                    </button>
+                    <button onclick="switchTab('question-list')" class="w-full sm:w-auto bg-white hover:bg-stone-100 text-wa-dark font-medium py-3.5 px-5 rounded-xl border border-stone-300 transition-colors">
+                        問題一覧
+                    </button>
+                    <button onclick="switchTab('study-cards')" class="w-full sm:w-auto bg-wa-cream hover:bg-stone-200 text-wa-dark font-medium py-3.5 px-5 rounded-xl border border-stone-300 transition-colors">
+                        解説集で予習
+                    </button>
+                </div>
+
+                <div class="text-right">
+                    <button onclick="confirmResetHistory()" class="text-xs text-stone-400 hover:text-wa-rust underline transition-colors">
+                        学習履歴をリセットする
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. クイズ出題画面 -->
+        <section id="view-quiz-play" class="hidden fade-in space-y-4">
+            <!-- 進捗バー -->
+            <div class="wa-card rounded-xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center space-x-2.5 sm:space-x-3">
+                    <button type="button" onclick="confirmBackToHome()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-wa-cream hover:bg-stone-200 border border-stone-300 text-wa-dark text-xs font-bold transition-colors" title="ホーム画面に戻る">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                        </svg>
+                        <span>ホーム</span>
+                    </button>
+                    <span id="quiz-mode-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-wa-moss/15 text-wa-dark border border-wa-moss/30">1問ずつ解説</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-wa-dark text-wa-cream" id="quiz-progress-text">1 / 30</span>
+                    <div class="w-20 sm:w-36 h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-wa-moss transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="quiz-score-area" class="flex items-center space-x-4 text-sm font-medium">
+                    <span class="text-stone-600">正解: <strong id="quiz-score" class="text-wa-moss text-base">0</strong></span>
+                    <span class="text-stone-600">正答率: <strong id="quiz-acc" class="text-wa-dark text-base">0%</strong></span>
+                </div>
+                <div id="quiz-timer-area" class="hidden items-center space-x-2 text-sm font-bold text-wa-dark">
+                    <svg class="w-4 h-4 text-wa-amber" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path>
+                    </svg>
+                    <span>残り時間: <span id="quiz-timer" class="font-mono text-base">60:00</span></span>
+                </div>
+            </div>
+
+            <!-- 問題カード -->
+            <div class="wa-card rounded-2xl overflow-hidden">
+                <!-- 問題ヘッダー帯 -->
+                <div class="bg-wa-cream/90 border-b border-stone-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="q-set-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-amber text-white">第1回</span>
+                        <span id="q-number-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-dark text-white">問1</span>
+                        <span id="q-category-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-moss/15 text-wa-dark border border-wa-moss/30">庭園様式・庭園史</span>
+                    </div>
+                    <span id="q-subtopic" class="text-xs font-medium text-stone-500">日本庭園史</span>
+                </div>
+
+                <!-- 問題本文・二択ボタン・解説 -->
+                <div class="p-5 sm:p-7 space-y-6">
+                    <div class="space-y-3">
+                        <p class="text-xs font-bold text-wa-moss tracking-wider">次の記述が正しければ「〇」、誤っていれば「×」を選んでください。</p>
+                        <div class="bg-wa-cream/50 border border-stone-200/90 rounded-2xl p-5 sm:p-6">
+                            <h3 id="q-statement" class="text-lg sm:text-xl font-bold text-wa-ink leading-relaxed"></h3>
+                        </div>
+                    </div>
+
+                    <!-- ヒントボタン（学習モード時のみ表示） -->
+                    <div id="hint-controls" class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-stone-400 hidden sm:inline">キーボード操作：[1 / O] 〇　[2 / X] ×　[Enter] 次へ</span>
+                        <button type="button" id="btn-hint" onclick="toggleHint()" class="text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-300/70 hover:bg-amber-100 transition-colors">
+                            ヒントを見る
+                        </button>
+                    </div>
+
+                    <!-- ヒント表示エリア -->
+                    <div id="hint-box" class="hidden bg-amber-50/85 border border-amber-200 rounded-xl p-3.5 text-sm text-wa-ink fade-in">
+                        <span class="font-bold text-wa-amber mr-1.5">ヒント:</span>
+                        <span id="hint-text"></span>
+                    </div>
+
+                    <!-- 〇× 二択ボタン -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-5 pt-1">
+                        <button
+                            type="button"
+                            id="btn-true"
+                            onclick="handleAnswer(true)"
+                            class="ox-btn group rounded-2xl border-2 border-stone-200 bg-white hover:border-wa-moss hover:bg-emerald-50/60 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                        >
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-wa-moss text-wa-moss group-hover:bg-wa-moss group-hover:text-white transition-colors flex items-center justify-center text-3xl sm:text-4xl font-bold leading-none">〇</span>
+                            <span class="font-bold text-base sm:text-lg text-wa-dark mt-1">正しい</span>
+                            <span class="text-[11px] text-stone-400">（真）</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btn-false"
+                            onclick="handleAnswer(false)"
+                            class="ox-btn group rounded-2xl border-2 border-stone-200 bg-white hover:border-wa-rust hover:bg-orange-50/60 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                        >
+                            <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-4 border-wa-rust text-wa-rust group-hover:bg-wa-rust group-hover:text-white transition-colors flex items-center justify-center text-3xl sm:text-4xl font-bold leading-none">×</span>
+                            <span class="font-bold text-base sm:text-lg text-wa-dark mt-1">誤り</span>
+                            <span class="text-[11px] text-stone-400">（偽）</span>
+                        </button>
+                    </div>
+
+                    <!-- 解説パネル（学習モード時） -->
+                    <div id="feedback-box" class="hidden pt-2 fade-in">
+                        <div id="feedback-panel" class="rounded-xl p-4 sm:p-5 border-2 mb-4">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                    <div id="feedback-status" class="font-bold text-lg sm:text-xl mb-1"></div>
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-stone-600">
+                                        <span>あなたの回答: <strong id="feedback-user-ans" class="text-wa-ink"></strong></span>
+                                        <span>正解: <strong id="feedback-correct-ans" class="text-wa-dark"></strong></span>
+                                    </div>
+                                </div>
+                                <span id="feedback-cat-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-wa-dark text-white shrink-0"></span>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-black/10 text-sm text-wa-ink leading-relaxed space-y-2">
+                                <p><strong>【解説】</strong><span id="feedback-explanation"></span></p>
+                                <p class="bg-white/70 rounded-lg px-3 py-2 border border-black/5"><strong>【試験の重要ポイント】</strong><span id="feedback-point"></span></p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-next" onclick="nextQuestion()" class="w-full bg-wa-moss hover:bg-wa-dark text-white font-bold py-3.5 rounded-xl shadow transition-colors">
+                            次の問題へ <span class="text-xs font-normal opacity-80">(Enter)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 結果画面 -->
+        <section id="view-result" class="hidden fade-in space-y-6">
+            <div class="wa-card rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+                <div id="res-top-bar" class="absolute top-0 left-0 w-full h-1.5 bg-wa-moss"></div>
+                <span class="text-xs font-bold tracking-widest text-wa-moss uppercase">Result</span>
+                <div class="mt-2 mb-2">
+                    <span id="res-pass-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold"></span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-wa-dark mt-1 mb-4">お疲れさまでした！</h2>
+
+                <div class="flex items-center justify-center space-x-8 sm:space-x-12 my-6">
+                    <div>
+                        <div class="text-xs text-stone-500 mb-1">正答数</div>
+                        <div class="text-3xl sm:text-4xl font-bold text-wa-dark">
+                            <span id="res-correct">0</span><span class="text-lg text-stone-400 font-normal"> / <span id="res-total">0</span></span>
+                        </div>
+                    </div>
+                    <div class="w-px h-12 bg-stone-200"></div>
+                    <div>
+                        <div class="text-xs text-stone-500 mb-1">正答率</div>
+                        <div class="text-3xl sm:text-4xl font-bold text-wa-moss" id="res-acc">0%</div>
+                    </div>
+                </div>
+
+                <p id="res-comment" class="text-sm sm:text-base text-wa-ink/80 font-medium mb-6 max-w-xl mx-auto"></p>
+
+                <!-- アクション＆共有ボタン -->
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3">
+                    <button type="button" onclick="shareQuizResult()" class="inline-flex items-center justify-center gap-2 bg-wa-moss hover:bg-wa-dark text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                        </svg>
+                        <span>結果を共有</span>
+                    </button>
+                    <a id="btn-share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-700 text-white font-bold py-3 px-5 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        <span>X(Twitter)で共有</span>
+                    </a>
+                    <button id="btn-retry-wrong" onclick="retryWrongOnly()" class="hidden bg-wa-rust hover:bg-orange-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        間違えた問題だけ復習する
+                    </button>
+                    <button onclick="switchTab('quiz-home')" class="inline-flex items-center justify-center gap-1.5 bg-wa-dark hover:bg-wa-moss text-white font-bold py-3 px-6 rounded-xl shadow transition-colors">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+                        </svg>
+                        <span>ホームに戻る</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 分野別正答率 -->
+            <div class="wa-card rounded-2xl p-6">
+                <h3 class="font-bold text-lg text-wa-dark mb-4 flex items-center">
+                    <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
+                    分野別の正答率
+                </h3>
+                <div id="res-category-breakdown" class="space-y-3"></div>
+            </div>
+
+            <!-- 今回の振り返り -->
+            <div class="wa-card rounded-2xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-bold text-lg text-wa-dark flex items-center">
+                        <span class="w-1.5 h-5 bg-wa-amber rounded-full mr-2.5"></span>
+                        今回の振り返り
+                    </h3>
+                    <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
+                        <button type="button" id="res-filter-all" onclick="filterResultList('all')" class="px-3 py-1.5 bg-wa-dark text-white">すべて</button>
+                        <button type="button" id="res-filter-wrong" onclick="filterResultList('wrong')" class="px-3 py-1.5 text-stone-600 hover:bg-stone-200 border-l border-stone-300">不正解のみ</button>
+                    </div>
+                </div>
+                <div id="res-list" class="divide-y divide-stone-200"></div>
+            </div>
+        </section>
+
+        <!-- 4. 問題一覧（コンパクト表ビュー・全90問） -->
+        <section id="view-question-list" class="hidden fade-in space-y-5">
+            <div class="wa-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-wa-dark">問題一覧（全90問・30問×3回）</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">過去問の出題配列に沿った第1〜3回模擬セットの全90問を一覧で確認し、1問から挑戦できます。</p>
+                    </div>
+                    <input type="text" id="list-search" oninput="renderQuestionList()" placeholder="問題文・用語・解説で検索..." class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-stone-300 focus:border-wa-moss outline-none text-sm bg-wa-cream/50">
+                </div>
+                <!-- セット絞り込み -->
+                <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-stone-200/80">
+                    <span class="text-xs font-bold text-stone-500 mr-1">セット:</span>
+                    <button onclick="setListSetFilter('all')" class="list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-wa-amber text-white" data-set="all">全セット (90)</button>
+                    <button onclick="setListSetFilter('set1')" class="list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set1">第1回 (30)</button>
+                    <button onclick="setListSetFilter('set2')" class="list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set2">第2回 (30)</button>
+                    <button onclick="setListSetFilter('set3')" class="list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set3">第3回 (30)</button>
+                </div>
+                <!-- 分野絞り込み -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setListFilter('all')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white" data-filter="all">すべて</button>
+                    <button onclick="setListFilter('garden_style')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="garden_style">庭園様式</button>
+                    <button onclick="setListFilter('materials')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="materials">材料・植物</button>
+                    <button onclick="setListFilter('construction')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="construction">施工・管理</button>
+                    <button onclick="setListFilter('law_safety')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="law_safety">安全・法規</button>
+                    <button onclick="setListFilter('weak')" class="list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100" data-filter="weak">苦手のみ</button>
+                </div>
+            </div>
+
+            <div class="wa-card rounded-2xl overflow-hidden">
+                <div class="px-4 py-2.5 bg-wa-cream/70 border-b border-stone-200 flex items-center justify-between text-xs text-stone-600">
+                    <span id="list-count-label">表示中: 90問</span>
+                    <span>タップ・クリックで1問出題や解説確認</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-wa-cream/40 border-b border-stone-200 text-[11px] sm:text-xs font-bold text-stone-600">
+                                <th class="py-3 px-2.5 sm:px-3 w-20 text-center whitespace-nowrap">回・問</th>
+                                <th class="py-3 px-3 sm:px-4">問題文・テーマ</th>
+                                <th class="py-3 px-3 hidden sm:table-cell whitespace-nowrap">分野</th>
+                                <th class="py-3 px-3 whitespace-nowrap">状況</th>
+                                <th class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="question-list-body" class="divide-y divide-stone-200 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 解説集・暗記カードモード（全90問） -->
+        <section id="view-study-cards" class="hidden fade-in space-y-5">
+            <div class="wa-card rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-wa-dark">解説集（全90問・30問×3回）</h2>
+                        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">重要知識をカード形式で予習・復習できます。「答えを隠す」で暗記チェックも可能です。</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="study-search" oninput="renderStudyCards()" placeholder="キーワード検索..." class="w-full sm:w-52 px-3.5 py-2 rounded-xl border border-stone-300 focus:border-wa-moss outline-none text-sm bg-wa-cream/50">
+                        <button type="button" id="btn-mask-answers" onclick="toggleMaskAnswers()" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-wa-moss text-wa-dark bg-wa-cream hover:bg-wa-moss hover:text-white transition-colors whitespace-nowrap">
+                            答えを隠す
+                        </button>
+                    </div>
+                </div>
+                <!-- セット絞り込み -->
+                <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-stone-200/80">
+                    <span class="text-xs font-bold text-stone-500 mr-1">セット:</span>
+                    <button onclick="setStudySetFilter('all')" class="study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-wa-amber text-white" data-set="all">全セット (90)</button>
+                    <button onclick="setStudySetFilter('set1')" class="study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set1">第1回 (30)</button>
+                    <button onclick="setStudySetFilter('set2')" class="study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set2">第2回 (30)</button>
+                    <button onclick="setStudySetFilter('set3')" class="study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-set="set3">第3回 (30)</button>
+                </div>
+                <!-- 分野絞り込み -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setStudyFilter('all')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white" data-filter="all">すべて</button>
+                    <button onclick="setStudyFilter('garden_style')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="garden_style">庭園様式</button>
+                    <button onclick="setStudyFilter('materials')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="materials">材料・植物</button>
+                    <button onclick="setStudyFilter('construction')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="construction">施工・管理</button>
+                    <button onclick="setStudyFilter('law_safety')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200" data-filter="law_safety">安全・法規</button>
+                    <button onclick="setStudyFilter('weak')" class="study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100" data-filter="weak">苦手のみ</button>
+                </div>
+            </div>
+
+            <div id="study-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- 問題詳細・解説モーダル -->
+    <div id="detail-modal" onclick="closeDetailModal()" class="hidden fixed inset-0 bg-black/70 z-40 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl fade-in" onclick="event.stopPropagation()">
+            <div class="bg-wa-dark text-wa-cream px-5 py-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="detail-num" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-wa-moss text-white"></span>
+                    <span id="detail-cat" class="text-xs font-medium text-wa-cream/90"></span>
+                </div>
+                <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 text-white text-lg font-bold flex items-center justify-center">×</button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4 text-sm text-wa-ink">
+                <div>
+                    <div class="text-xs font-bold text-stone-500 mb-1" id="detail-subtopic"></div>
+                    <p class="text-base sm:text-lg font-bold text-wa-dark leading-relaxed bg-wa-cream/60 p-4 rounded-xl border border-stone-200" id="detail-statement"></p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-bold text-stone-500">正解：</span>
+                    <span id="detail-answer-badge" class="text-sm font-bold px-3 py-1 rounded-full"></span>
+                </div>
+                <div class="space-y-2.5 leading-relaxed">
+                    <p><strong>【解説】</strong><span id="detail-explanation"></span></p>
+                    <p class="bg-wa-cream p-3.5 rounded-xl border border-stone-200"><strong>【試験の重要ポイント】</strong><span id="detail-point"></span></p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-200">
+                    <span id="detail-stats" class="text-xs text-stone-500"></span>
+                    <button type="button" id="detail-try-btn" class="px-4 py-2 rounded-xl bg-wa-moss hover:bg-wa-dark text-white text-xs font-bold transition-colors">
+                        この1問に挑戦する
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタム確認モーダル -->
+    <div id="custom-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl fade-in">
+            <h3 id="modal-title" class="font-bold text-lg text-wa-dark mb-2">確認</h3>
+            <p id="modal-msg" class="text-sm text-stone-600 mb-6"></p>
+            <div class="flex justify-end space-x-2">
+                <button id="modal-cancel" onclick="closeModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-stone-600 hover:bg-stone-100">キャンセル</button>
+                <button id="modal-ok" class="px-4 py-2 rounded-lg text-sm font-bold text-white bg-wa-rust hover:bg-orange-800">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-wa-dark text-wa-cream text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-lg border border-white/15 fade-in whitespace-nowrap"></div>
+
+    <footer class="bg-wa-cream border-t border-stone-300/70 py-4 text-center text-xs text-stone-500 mt-auto">
+        <p>3級造園技能検定 学科試験対策 ／ 過去問傾向・配列準拠 オリジナル類題（30問×3回＝全90問）</p>
+    </footer>
+
+    <script>
+        /**
+         * 3級造園技能検定 学科試験（真偽法）過去問傾向・配列準拠 オリジナル類題 全90問（30問×3セット）
+         * 令和5年度後期〜令和8年度前期の出題傾向・配列にならい、全セット以下の順番で構成：
+         *   1. 庭園様式・庭園史（問1〜6：6問）
+         *   2. 造園材料・植物・土壌（問7〜13：7問）
+         *   3. 造園施工・維持管理・測量（問14〜24：11問）
+         *   4. 安全衛生・関係法規（問25〜30：6問）
+         * ※各セットとも正解バランス：〇 15問 ／ × 15問
+         */
+        const SET_LABELS = {
+            set1: '第1回',
+            set2: '第2回',
+            set3: '第3回'
+        };
+
+        const SET_FULL_LABELS = {
+            set1: '第1回 模擬セット',
+            set2: '第2回 模擬セット',
+            set3: '第3回 模擬セット',
+            all: '全3回 総合（90問）'
+        };
+
+        const QUESTIONS = [
+            // ============================================================
+            // 第1回 模擬セット（基礎〜標準・超頻出 30問：〇15 ／ ×15）
+            // ============================================================
+            // === 1. 庭園様式・庭園史（問1〜6） ===
+            {
+                id: 'q01', setId: 'set1', number: 1, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '龍安寺方丈庭園は、枯山水式庭園である。',
+                answer: true,
+                hint: '白砂と15個の庭石で構成された、室町時代を代表する石庭を思い出しましょう。',
+                explanation: '龍安寺方丈庭園（京都府）は、室町時代に作庭された枯山水式庭園の代表作です。水を使わず、白砂と15個の石で表現されています。',
+                point: '龍安寺方丈庭園＝枯山水式庭園（京都・室町時代・特別名勝）。'
+            },
+            {
+                id: 'q02', setId: 'set1', number: 2, category: 'garden_style', subtopic: '池泉回遊式庭園（京都）',
+                statement: '桂離宮庭園は、枯山水式庭園である。',
+                answer: false,
+                hint: '大きな池の周囲を歩きながら、茶屋や書院からの眺めを楽しむ庭園です。',
+                explanation: '桂離宮庭園（京都府）は、江戸時代初期に造営された「池泉回遊式庭園」の傑作です。池の周りに園路が巡らされています。',
+                point: '桂離宮庭園＝池泉回遊式庭園（枯山水ではない）。'
+            },
+            {
+                id: 'q03', setId: 'set1', number: 3, category: 'garden_style', subtopic: '池泉回遊式庭園（石川）',
+                statement: '兼六園は、池泉回遊式庭園である。',
+                answer: true,
+                hint: '日本三名園のひとつで、霞ヶ池の周りを歩いて巡る大名庭園です。',
+                explanation: '兼六園（石川県）は、加賀藩前田家が造成した江戸時代を代表する池泉回遊式庭園で、日本三名園のひとつです。',
+                point: '兼六園＝池泉回遊式庭園（日本三名園・石川）。'
+            },
+            {
+                id: 'q04', setId: 'set1', number: 4, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '大徳寺大仙院庭園は、池泉回遊式庭園である。',
+                answer: false,
+                hint: '水を使わず、石組と白砂で滝や川、大海を表現した室町時代の禅院庭園です。',
+                explanation: '大徳寺大仙院庭園（京都府）は、枯滝石組や白砂で山河から大海への流れを表現した代表的な「枯山水式庭園」です。',
+                point: '大徳寺大仙院庭園＝枯山水式庭園（京都・室町時代）。'
+            },
+            {
+                id: 'q05', setId: 'set1', number: 5, category: 'garden_style', subtopic: '池泉回遊式庭園（岡山）',
+                statement: '岡山後楽園は、池泉回遊式庭園である。',
+                answer: true,
+                hint: '日本三名園のひとつで、広い芝生地や沢の池を巡って鑑賞する大名庭園です。',
+                explanation: '岡山後楽園（岡山県）は、江戸時代に岡山藩主池田綱政が築造した池泉回遊式庭園で、日本三名園のひとつです。',
+                point: '岡山後楽園＝池泉回遊式庭園（日本三名園・岡山）。'
+            },
+            {
+                id: 'q06', setId: 'set1', number: 6, category: 'garden_style', subtopic: '浄土式庭園（京都）',
+                statement: '平等院庭園は、枯山水式庭園である。',
+                answer: false,
+                hint: '阿弥陀堂の前に池（阿字池）を配し、極楽浄土を表現した平安時代の庭園です。',
+                explanation: '平等院庭園（京都府）は、平安時代後期に造られた「浄土式庭園」の代表作です。枯山水ではありません。',
+                point: '平等院庭園＝浄土式庭園（京都・平安時代後期）。'
+            },
+
+            // === 2. 造園材料・植物・土壌（問7〜13） ===
+            {
+                id: 'q07', setId: 'set1', number: 7, category: 'materials', subtopic: '樹木の生態（耐陰性）',
+                statement: 'アカマツ、クロマツ、サクラ、ケヤキなどは、生育に強い日光を必要とする「陽樹（ようじゅ）」に分類される。',
+                answer: true,
+                hint: '日当たりの良い場所を好む代表的な樹木を思い出しましょう。',
+                explanation: '陽樹は強い日照を好み、日陰では生育が衰えやすい樹木です。アカマツ・クロマツ・サクラ・ケヤキ・イチョウ・サルスベリなどが代表的です。',
+                point: '陽樹の代表＝マツ類・サクラ・ケヤキ・イチョウ・ウメ。'
+            },
+            {
+                id: 'q08', setId: 'set1', number: 8, category: 'materials', subtopic: '樹木の生態（耐陰性）',
+                statement: 'アオキ、ヤツデ、ヒサカキなどは、強い直射日光を好む代表的な「陽樹」であり、日陰での植栽には適さない。',
+                answer: false,
+                hint: '建物の北側や高木の下草としてよく使われる樹木の特徴を考えてみましょう。',
+                explanation: 'アオキ・ヤツデ・ヒサカキ・アベリア・サカキ・ツバキなどは、日陰でもよく生育する「陰樹（耐陰性の強い樹木）」の代表例です。',
+                point: '陰樹の代表＝アオキ・ヤツデ・ヒサカキ・カクレミノ・キャラボク。'
+            },
+            {
+                id: 'q09', setId: 'set1', number: 9, category: 'materials', subtopic: '芝生の種類',
+                statement: 'ノシバやコウライシバは日本芝（暖地型芝生）に分類され、夏期に生育が旺盛となり、冬期には地上部が枯れて休眠状態になる。',
+                answer: true,
+                hint: '日本の公園や庭の芝生が、夏は青々として冬は茶色くなる性質を思い出しましょう。',
+                explanation: 'ノシバ・コウライシバ・ヒメコウライシバなどは暖地型（日本芝）で、高温期に生育し冬は地上部が枯れて休眠します。一方、ペレニアルライグラスやケンタッキーブルーグラスなどは寒地型（西洋芝）で冬も緑を保ちます。',
+                point: '日本芝（ノシバ・コウライシバ）＝暖地型・夏に生育・冬休眠。'
+            },
+            {
+                id: 'q10', setId: 'set1', number: 10, category: 'materials', subtopic: '石材の分類',
+                statement: '灯籠や延段・縁石などに広く用いられる花崗岩（御影石）は、海底などに土砂が堆積して固まった「堆積岩」に分類される。',
+                answer: false,
+                hint: '岩石の3分類（火成岩・堆積岩・変成岩）のうち、御影石（花崗岩）はどれでしょうか。',
+                explanation: '花崗岩（御影石）は、マグマが地下深部でゆっくり冷え固まった「火成岩（深成岩）」です。安山岩（小松石・鉄平石など）は火成岩（火山岩）、砂岩や凝灰岩（大谷石）は堆積岩です。',
+                point: '花崗岩（御影石）＝火成岩（深成岩）。堆積岩の代表は凝灰岩（大谷石）・砂岩。'
+            },
+            {
+                id: 'q11', setId: 'set1', number: 11, category: 'materials', subtopic: '竹材の性質と伐採期',
+                statement: '竹垣に用いる竹材は、水分やでんぷんを多く含む夏（6月〜8月頃）に伐採すると、虫害やカビが発生しにくく最も適している。',
+                answer: false,
+                hint: '水分やでんぷん（栄養分）が多いと、虫やカビにとってどうなるか考えてみましょう。',
+                explanation: '夏に伐採した竹は水分やでんぷんが多いため、割れやすく虫害（チビタケナガシンクイなど）やカビが発生しやすくなります。竹材の伐採適期は、でんぷんや水分が少ない秋から冬（10月〜1月頃）です。',
+                point: '竹材の伐採適期＝秋〜冬（10月〜1月頃）。水分・でんぷんが少なく丈夫。'
+            },
+            {
+                id: 'q12', setId: 'set1', number: 12, category: 'materials', subtopic: '土壌と肥料',
+                statement: '植物の生育に欠かせない「肥料の三要素」とは、窒素（N）、リン酸（P）、カリウム（K）の3つの成分のことである。',
+                answer: true,
+                hint: '「葉肥・実肥・根肥」と呼ばれる3つの基本成分を思い出しましょう。',
+                explanation: '肥料の三要素は、茎葉の生育を促す窒素（N：葉肥）、花や実つきを良くするリン酸（P：花肥・実肥）、根の発達や耐病性を高めるカリウム（K：根肥）の3つです。',
+                point: '肥料の三要素＝窒素（N・葉肥）、リン酸（P・実肥）、カリウム（K・根肥）。'
+            },
+            {
+                id: 'q13', setId: 'set1', number: 13, category: 'materials', subtopic: '土壌の構造',
+                statement: '植栽基盤の土壌は、土粒子が適度に集まって大小の隙間をつくることで、通気性・排水性・保水性のバランスがよい「団粒構造」であることが望ましい。',
+                answer: true,
+                hint: '土がガチガチに詰まった「単粒構造」と、ふかふかした「団粒構造」の違いを考えましょう。',
+                explanation: '団粒構造の土壌は、団粒内部の小さな隙間に水分や養分を保ち、団粒同士の大きな隙間から余分な水を排水し空気を通すため、植物の根の生育に最適です。',
+                point: '植栽に適した土壌＝団粒構造（通気性・排水性・保水性のバランスが良好）。'
+            },
+
+            // === 3. 造園施工・維持管理・測量（問14〜24） ===
+            {
+                id: 'q14', setId: 'set1', number: 14, category: 'construction', subtopic: '移植工（根回し）',
+                statement: '樹木を移植するにあたり、移植の数ヶ月〜1年ほど前に周囲の根を切り詰めて、細根（さいこん）の発生を促しておく作業を「根回し」という。',
+                answer: true,
+                hint: '移植後の活着率を高めるための事前準備の名称です。',
+                explanation: '根回しを行うことで、切り口付近から養分や水分を吸収しやすい新しい細根が密に発生し、本移植時の活着率が大幅に高まります。',
+                point: '根回し＝移植前に根を切って細根を出させ、移植後の活着を良くする事前作業。'
+            },
+            {
+                id: 'q15', setId: 'set1', number: 15, category: 'construction', subtopic: '植栽工（水極め）',
+                statement: '樹木の植栽時に行う「水極め（みずぎめ）」とは、植え穴に土をすべて埋め戻して踏み固めた後に、地表面だけにジョウロで軽く散水する工法である。',
+                answer: false,
+                hint: '根鉢と周囲の土の「隙間」をなくすために、水と棒をどう使うか思い出しましょう。',
+                explanation: '水極めは、植え穴に土と水を交互に入れながら水極め棒で突いて泥状にし、根鉢と埋め戻し土の隙間（空気だまり）をなくして完全に密着させる工法です。',
+                point: '水極め＝植え穴に土と水を入れ、棒で突き込んで根鉢と土を密着させる工法。'
+            },
+            {
+                id: 'q16', setId: 'set1', number: 16, category: 'construction', subtopic: '支柱工',
+                statement: '高木を植栽した際、風などによる倒伏を防ぐために設ける支柱のうち、2本の丸太を両側に立てて横木（貫）を渡し、幹を結束するものを「二脚鳥居支柱」という。',
+                answer: true,
+                hint: '神社の鳥居のような形をした支柱の構造を思い浮かべましょう。',
+                explanation: '二脚鳥居支柱は2本の支柱丸太と横木（横貫）で構成され、鳥居の形に似ていることからこの名があります。他に八つ掛け支柱、布掛け支柱、添え木支柱などがあります。',
+                point: '二脚鳥居支柱＝2本の立て丸太＋横木。三脚は「三脚鳥居」または「八つ掛け支柱」。'
+            },
+            {
+                id: 'q17', setId: 'set1', number: 17, category: 'construction', subtopic: '整姿・剪定（マツ類）',
+                statement: 'クロマツやアカマツの新梢（新芽）を途中で折り取り、枝の伸びを抑えて樹形を整える「みどり摘み」は、秋から冬に行う作業である。',
+                answer: false,
+                hint: 'マツの新しい芽（みどり）がろうそくのように伸びてくる季節はいつでしょうか。',
+                explanation: 'みどり摘みは、春（4月〜5月頃）に新しく伸びた新梢（みどり）がまだ柔らかいうちに、手で折り取って樹形や枝の勢いを調整する作業です。冬に行うのは古葉を取る「もみあげ（葉むしり）」です。',
+                point: 'みどり摘み＝春（4〜5月頃）。もみあげ（古葉取り）＝秋〜冬。'
+            },
+            {
+                id: 'q18', setId: 'set1', number: 18, category: 'construction', subtopic: '整姿・剪定（花木）',
+                statement: 'ツツジやサツキなどの花木は、翌年の花芽が十分に育った晩秋から冬にかけて強く刈り込むと、翌春に多くの花を咲かせることができる。',
+                answer: false,
+                hint: 'ツツジやサツキの花芽がいつ作られるか（花芽分化の時期）を思い出しましょう。',
+                explanation: 'ツツジ・サツキ類は夏（7月〜8月頃）に翌年の花芽を形成するため、晩秋や冬に刈り込むと花芽を切り落としてしまい翌春の花が減ります。剪定は「花が終わった直後」に行うのが適期です。',
+                point: 'ツツジ・サツキの剪定適期＝花後直後（夏に翌年の花芽が分化するため）。'
+            },
+            {
+                id: 'q19', setId: 'set1', number: 19, category: 'construction', subtopic: '芝張り工',
+                statement: '芝張りの工法のうち、切芝同士の間に隙間をあけずに全面にびっしりと敷き詰める張り方を「目地張り（めじばり）」という。',
+                answer: false,
+                hint: '「目地（めじ）」とは、材料と材料の間にある「隙間・継ぎ目」のことを指します。',
+                explanation: '隙間なく全面に敷き詰める張り方は「ベタ張り（平張り）」といいます。切芝同士の間に3〜5cm程度の隙間（目地）をあけて張る方法が「目地張り」です。',
+                point: 'ベタ張り＝隙間なく全面敷き詰め ／ 目地張り＝3〜5cmの隙間をあけて張る。'
+            },
+            {
+                id: 'q20', setId: 'set1', number: 20, category: 'construction', subtopic: '石積み工',
+                statement: '石積みの積み方のうち、横方向の目地がほぼ水平に一直線に通るように整然と石を積む方法を「布積み（ぬのづみ）」という。',
+                answer: true,
+                hint: '水平の目地が通る積み方と、不規則な形の石を組み合わせる「乱積み」を区別しましょう。',
+                explanation: '布積み（整層積み）は、同じ高さに加工した石を用いて横目地が水平に通るように積む方法です。対して、大きさや形の異なる石を噛み合わせて積む方法を「乱積み（らんづみ）」といいます。',
+                point: '布積み＝横目地が水平に通る ／ 乱積み＝大小の石を不規則に噛み合わせる ／ 谷積み＝石を斜め45°に積む。'
+            },
+            {
+                id: 'q21', setId: 'set1', number: 21, category: 'construction', subtopic: '竹垣工（結束）',
+                statement: '四つ目垣などの竹垣をシュロ縄で結束する際は、締まりが良くほどけにくい「男結び（いぼ結び）」を用いるのが基本である。',
+                answer: true,
+                hint: '3級造園技能検定の実技試験（四つ目垣製作）でも必須となる結び方です。',
+                explanation: '竹垣や支柱の結束には、強く締め上げることができ、結び目が正面から美しく見え、緩みにくい「男結び（いぼ結び）」を用いるのが造園の基本技能です。',
+                point: '竹垣・支柱の結束の基本＝男結び（いぼ結び）。'
+            },
+            {
+                id: 'q22', setId: 'set1', number: 22, category: 'construction', subtopic: '飛石・敷石工',
+                statement: '飛石を据える際は、歩行時の安全と歩きやすさを考慮し、石の天端（上面）が水平になるように、かつ周囲の地盤面より3〜6cm程度高く据え付ける。',
+                answer: true,
+                hint: '飛石の上面が斜めだったり地面と同じ高さだったりすると、歩きやすさや雨天時にどうなるか考えましょう。',
+                explanation: '飛石は踏んだときにぐらつかないよう根入れを十分に取り、上面（天端）を水平に据え、雨天時に泥跳ねしないよう地盤面より3〜6cm程度（ちり）を出して仕上げるのが基本です。',
+                point: '飛石の据え付け＝天端水平・根入れしっかり・地盤面からの出（ちり）3〜6cm程度。'
+            },
+            {
+                id: 'q23', setId: 'set1', number: 23, category: 'construction', subtopic: '剪定作業の安全・手順',
+                statement: '樹木の剪定において太い枝をノコギリで切り落とす際は、樹皮が裂けるのを防ぐため、最初から枝の上側のみを真っ直ぐ切り下ろすのがよい。',
+                answer: false,
+                hint: '太くて重い枝を上だけから切っていくと、途中で枝の重みによって皮がどうなるか想像しましょう。',
+                explanation: '太い枝を上側だけから切ると、途中で枝の自重により折れて幹側の樹皮が大きく裂けてしまいます。まず枝の下側に1/3程度の切り込み（受け口）を入れてから、上側から切り落とすのが基本です。',
+                point: '太枝の剪定＝まず下側に切り込み（受け口）を入れ、その後上側から切り落とす。'
+            },
+            {
+                id: 'q24', setId: 'set1', number: 24, category: 'construction', subtopic: '測量・準備工（遣り方）',
+                statement: '造園工事における「遣り方（やりかた）」とは、すべての工事が完了した後に、現場の残土処分や最終清掃を行う仕上げ作業のことである。',
+                answer: false,
+                hint: '着工前に杭や貫板（水貫）を使って位置や高さを示す仮設作業を何と呼ぶか思い出しましょう。',
+                explanation: '遣り方（丁張り）は、着工前に設計図面に基づいて構造物や園路・石積みなどの正確な位置・勾配・基準高さを現地に示すため、杭と水平板（水貫）を設置する仮設作業です。',
+                point: '遣り方（丁張り）＝着工前に正確な位置・高さ・勾配を現地に示す仮設測量作業。'
+            },
+
+            // === 4. 安全衛生・関係法規（問25〜30） ===
+            {
+                id: 'q25', setId: 'set1', number: 25, category: 'law_safety', subtopic: '労働安全衛生法（高所作業）',
+                statement: '労働安全衛生法（労働安全衛生規則）において、高さが2メートル以上の箇所で作業を行い、墜落により労働者に危険を及ぼすおそれのあるときは、足場の設置や墜落制止用器具の使用などの措置を講じなければならない。',
+                answer: true,
+                hint: '高所作業の基準となる高さの数値（2メートル）を確認しましょう。',
+                explanation: '労働安全衛生規則では、高さ2m以上の箇所を高所作業と定め、作業床（足場等）の設置、それが困難な場合は防網の設置や墜落制止用器具（安全帯）の使用などの墜落防止措置を義務づけています。',
+                point: '高所作業の基準＝高さ2メートル以上（足場設置や墜落制止用器具の使用義務）。'
+            },
+            {
+                id: 'q26', setId: 'set1', number: 26, category: 'law_safety', subtopic: '労働安全衛生法（玉掛け作業）',
+                statement: '労働安全衛生法において、つり上げ荷重が1トン以上の移動式クレーンを用いて庭石や大木の玉掛け作業を行う場合、資格や技能講習の修了は不要である。',
+                answer: false,
+                hint: '重量物をクレーンのフックに掛け外しする「玉掛け」作業の資格要件を思い出しましょう。',
+                explanation: 'つり上げ荷重1トン以上のクレーン等の玉掛け業務を行うには、「玉掛け技能講習」の修了が必要です（1トン未満の場合でも特別教育の修了が必要です）。',
+                point: '玉掛け業務＝つり上げ荷重1トン以上は「技能講習」、1トン未満は「特別教育」が必要。'
+            },
+            {
+                id: 'q27', setId: 'set1', number: 27, category: 'law_safety', subtopic: '都市公園法（公園の種別）',
+                statement: '都市公園法施行令において、主として街区内に居住する者の利用に供することを目的とする「街区公園」は、標準面積0.25ヘクタール、誘致距離250メートルを標準として配置される。',
+                answer: true,
+                hint: '住区基幹公園の中で最も身近な「街区公園」の標準面積と誘致距離の数字を確認しましょう。',
+                explanation: '住区基幹公園の標準基準は、街区公園（0.25ha・250m）、近隣公園（2ha・500m）、地区公園（4ha・1km）と定められています。3級学科試験の超頻出数値です。',
+                point: '街区公園＝0.25ha・250m ／ 近隣公園＝2ha・500m ／ 地区公園＝4ha・1km。'
+            },
+            {
+                id: 'q28', setId: 'set1', number: 28, category: 'law_safety', subtopic: '都市公園法（占用許可）',
+                statement: '都市公園法において、都市公園内に電柱や地下埋設管など公園施設以外の工作物を設置して公園を占用する場合であっても、公園管理者の許可は不要である。',
+                answer: false,
+                hint: '公共の都市公園の敷地を、公園施設以外の目的で使用（占用）する際の手続きを考えましょう。',
+                explanation: '都市公園に公園施設以外の工作物その他の物件または施設を設けて都市公園を占用しようとするときは、都市公園法第6条に基づき公園管理者の「占用許可」を受けなければなりません。',
+                point: '都市公園の占用（公園施設以外の工作物設置等）＝公園管理者の許可が必要。'
+            },
+            {
+                id: 'q29', setId: 'set1', number: 29, category: 'law_safety', subtopic: '都市緑地法',
+                statement: '「都市緑地法」は、都市における緑地の保全および緑化の推進に関し必要な事項を定めることにより、良好な都市環境の形成を図ることを目的としている。',
+                answer: true,
+                hint: '緑地保全地域や緑化地域、市民緑地などの制度を定めている法律の目的を確認しましょう。',
+                explanation: '都市緑地法は、都市における緑地の保全（特別緑地保全地区など）と緑化の推進（緑化地域制度・緑地協定など）を総合的に進め、健康で文化的な都市生活の確保と良好な都市環境の形成を目的としています。',
+                point: '都市緑地法＝都市の緑地保全・緑化推進により良好な都市環境を形成する法律。'
+            },
+            {
+                id: 'q30', setId: 'set1', number: 30, category: 'law_safety', subtopic: '建設業法',
+                statement: '「建設業法」において、造園工事は軽微な作業のみで構成されるため、建設業の許可業種（全29業種）の中には含まれていない。',
+                answer: false,
+                hint: '建設業の29業種の中に「造園工事業」があるかどうかを思い出しましょう。',
+                explanation: '「造園工事業」は、建設業法で定められた29の許可業種のひとつです。整地・樹木の植栽・景石のすえ付け等により庭園・公園・緑地等の苑地を築造し、道路等の緑化や維持管理を行う専門工事に該当します。',
+                point: '建設業法の許可業種（29業種）に「造園工事業」は明確に含まれている。'
+            },
+
+            // ============================================================
+            // 第2回 模擬セット（過去問傾向準拠・応用 30問：〇15 ／ ×15）
+            // ============================================================
+            // === 1. 庭園様式・庭園史（問1〜6） ===
+            {
+                id: 's2_q01', setId: 'set2', number: 1, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '南禅寺方丈庭園は、枯山水式庭園である。',
+                answer: true,
+                hint: '「虎の子渡しの庭」の別名で知られる、江戸初期の代表的な石庭です。',
+                explanation: '南禅寺方丈庭園（京都府）は、小堀遠州作と伝えられる江戸時代初期の代表的な枯山水式庭園です。',
+                point: '南禅寺方丈庭園＝枯山水式庭園（「虎の子渡しの庭」）。'
+            },
+            {
+                id: 's2_q02', setId: 'set2', number: 2, category: 'garden_style', subtopic: '池泉回遊式庭園（京都）',
+                statement: '修学院離宮庭園は、枯山水式庭園である。',
+                answer: false,
+                hint: '比叡山を借景とし、大きな浴龍池の周囲を散策する離宮庭園です。',
+                explanation: '修学院離宮庭園（京都府）は、江戸時代初期に後水尾上皇が造営した「池泉回遊式庭園」です。',
+                point: '修学院離宮庭園＝池泉回遊式庭園（比叡山を借景・京都）。'
+            },
+            {
+                id: 's2_q03', setId: 'set2', number: 3, category: 'garden_style', subtopic: '池泉回遊式庭園（東京）',
+                statement: '六義園は、池泉回遊式庭園である。',
+                answer: true,
+                hint: '江戸時代に柳沢吉保が築いた、大泉水を中心に巡る大名庭園です。',
+                explanation: '六義園（東京都）は、江戸時代に柳沢吉保が築造した「池泉回遊式庭園」（回遊式築山泉水庭園）の代表作です。',
+                point: '六義園＝池泉回遊式庭園（東京・特別名勝）。'
+            },
+            {
+                id: 's2_q04', setId: 'set2', number: 4, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '東福寺本坊庭園は、池泉回遊式庭園である。',
+                answer: false,
+                hint: '重森三玲が作庭した「八相の庭」は、白砂や市松模様の敷石・苔で表現されています。',
+                explanation: '東福寺本坊庭園（京都府）は、1939年に重森三玲が作庭した近代の「枯山水式庭園」の代表作です。',
+                point: '東福寺本坊庭園＝枯山水式庭園（重森三玲作「八相の庭」）。'
+            },
+            {
+                id: 's2_q05', setId: 'set2', number: 5, category: 'garden_style', subtopic: '池泉回遊式庭園（東京）',
+                statement: '小石川後楽園は、池泉回遊式庭園である。',
+                answer: true,
+                hint: '水戸徳川家が築いた、中国や日本の名勝を写した江戸の大名庭園です。',
+                explanation: '小石川後楽園（東京都）は、水戸徳川家により築造された江戸時代初期の「池泉回遊式庭園」です。',
+                point: '小石川後楽園＝池泉回遊式庭園（東京・特別名勝／特別史跡）。'
+            },
+            {
+                id: 's2_q06', setId: 'set2', number: 6, category: 'garden_style', subtopic: '浄土式庭園（岩手）',
+                statement: '毛越寺庭園は、池泉回遊式庭園である。',
+                answer: false,
+                hint: '平安時代後期に奥州藤原氏が造営した、大泉が池を中心とする庭園様式を思い出しましょう。',
+                explanation: '毛越寺庭園（岩手県）は、平安時代後期の「浄土式庭園」の代表作です。江戸時代に発達した池泉回遊式とは異なります。',
+                point: '毛越寺庭園＝浄土式庭園（岩手・平安時代後期）。'
+            },
+
+            // === 2. 造園材料・植物・土壌（問7〜13） ===
+            {
+                id: 's2_q07', setId: 'set2', number: 7, category: 'materials', subtopic: '樹木の特性（耐潮性）',
+                statement: 'クロマツ、トベラ、マサキ、ウバメガシ、シャリンバイなどは、潮風に強い「耐潮性」に優れており、海岸地域の緑化や防風林に適している。',
+                answer: true,
+                hint: '海辺の公園や防風林でよく見かける、葉が厚く光沢のある樹種やマツを思い出しましょう。',
+                explanation: 'クロマツ・トベラ・マサキ・ウバメガシ・シャリンバイ・ハマヒサカキなどは塩害や強風に強い耐潮性樹種として、臨海公園や海岸林に広く用いられます。',
+                point: '耐潮性の強い代表樹種＝クロマツ・トベラ・マサキ・ウバメガシ・シャリンバイ。'
+            },
+            {
+                id: 's2_q08', setId: 'set2', number: 8, category: 'materials', subtopic: '常緑樹と落葉樹',
+                statement: 'ケヤキ、イロハモミジ、ソメイヨシノ、ハナミズキは、いずれも冬期にも葉を落とさず一年中緑を保つ「常緑広葉樹」に分類される。',
+                answer: false,
+                hint: '秋に紅葉したり春に新芽が芽吹いたりする身近な街路樹・庭木を思い浮かべましょう。',
+                explanation: 'ケヤキ・イロハモミジ・ソメイヨシノ・ハナミズキはいずれも秋に葉を落とし冬に落葉する「落葉広葉樹」です。常緑広葉樹はクスノキ・シラカシ・ツバキ・モッコクなどです。',
+                point: '落葉広葉樹＝ケヤキ・モミジ・サクラ・ハナミズキ ／ 常緑広葉樹＝クスノキ・カシ類・ツバキ。'
+            },
+            {
+                id: 's2_q09', setId: 'set2', number: 9, category: 'materials', subtopic: '芝生の種類（西洋芝）',
+                statement: 'ケンタッキーブルーグラスやペレニアルライグラスなどの西洋芝（寒地型芝生）は、冷涼な気候を好み、冬期でも緑色を保つ性質がある。',
+                answer: true,
+                hint: 'サッカー場などで冬でも青々としている芝生の種類を思い出しましょう。',
+                explanation: '寒地型芝生（西洋芝）は春と秋に生育が旺盛で冬期も緑を保ちますが、高温多湿の日本の夏には弱く、病害管理や散水が重要になります。',
+                point: '西洋芝（寒地型）＝冷涼な気候を好み冬も緑（ケンタッキーブルーグラス・ライグラス等）。'
+            },
+            {
+                id: 's2_q10', setId: 'set2', number: 10, category: 'materials', subtopic: '石材の分類（安山岩・凝灰岩）',
+                statement: '造園用石材のうち、小松石や鉄平石は火成岩である「安山岩」に分類され、軟らかく加工しやすい大谷石は堆積岩である「凝灰岩」に分類される。',
+                answer: true,
+                hint: '花崗岩・安山岩（火成岩）と、火山灰が堆積して固まった大谷石（凝灰岩）の区分を確認しましょう。',
+                explanation: '小松石・根府川石・鉄平石は火成岩（火山岩）の安山岩で硬く耐久性に優れます。大谷石は火山灰が堆積してできた凝灰岩（堆積岩）で加工しやすく塀や石積みに使われます。',
+                point: '安山岩（火成岩）＝小松石・鉄平石 ／ 凝灰岩（堆積岩）＝大谷石 ／ 花崗岩（火成岩）＝御影石。'
+            },
+            {
+                id: 's2_q11', setId: 'set2', number: 11, category: 'materials', subtopic: '景石の形による分類',
+                statement: '景石（庭石）の形による分類において、横に細長く地面に這うように低く据える石を「立石（たていし）」といい、縦に細長く高く立てる石を「伏石（ふせいし）」という。',
+                answer: false,
+                hint: '「立（たつ）」と「伏（ふせる）」という漢字そのままの意味を確認しましょう。',
+                explanation: '説明が逆です。縦に長く立ち上がる形の石が「立石」、横に長く伏せたような形の石が「伏石（臥石：がいし）」です。上面が平らな石は「平石（ひらいし）」といいます。',
+                point: '立石＝縦長で立てて据える石 ／ 伏石（臥石）＝横長で低く据える石 ／ 平石＝上面が平らな石。'
+            },
+            {
+                id: 's2_q12', setId: 'set2', number: 12, category: 'materials', subtopic: '土壌改良材',
+                statement: '腐葉土や完熟バーク堆肥などの有機質土壌改良材を植栽土壌に混和すると、微生物の働きが活発になり、団粒構造の形成や保水性・保肥力の向上に効果がある。',
+                answer: true,
+                hint: '落ち葉や樹皮を発酵させた資材を土に混ぜる目的を考えてみましょう。',
+                explanation: '腐葉土・バーク堆肥・ピートモスなどの有機質改良材は、土壌の物理性（通気性・保水性・団粒化）と化学性（保肥力）を総合的に改善します。ただし未熟堆肥は発酵熱やガスで根を傷めるため完熟品を使います。',
+                point: '有機質土壌改良材（腐葉土・完熟バーク堆肥）＝団粒化促進・保水性/保肥力向上。'
+            },
+            {
+                id: 's2_q13', setId: 'set2', number: 13, category: 'materials', subtopic: '土壌酸度（pH）と植物',
+                statement: 'ツツジ、サツキ、シャクナゲなどのツツジ科の植物は、強いアルカリ性土壌を好むため、植栽時に大量の消石灰を混ぜ込んで土壌pHを8.0以上にするのが基本である。',
+                answer: false,
+                hint: 'ツツジ類がピートモスや鹿沼土などの「酸性〜弱酸性」の用土を好むことを思い出しましょう。',
+                explanation: 'ツツジ・サツキ・シャクナゲ・ブルーベリーなどは酸性〜弱酸性土壌（pH4.5〜5.5程度）を好みます。アルカリ性に傾くと鉄分などが吸収できず葉が黄化する（クロロシス）原因になります。',
+                point: 'ツツジ科（ツツジ・サツキ・シャクナゲ等）＝酸性〜弱酸性土壌を好む（ピートモス・鹿沼土が適する）。'
+            },
+
+            // === 3. 造園施工・維持管理・測量（問14〜24） ===
+            {
+                id: 's2_q14', setId: 'set2', number: 14, category: 'construction', subtopic: '植栽・移植の適期',
+                statement: '落葉広葉樹の移植は、蒸散や養分の動きが止まっている落葉期（休眠期）に行うのが最も適しており、常緑広葉樹は春先から梅雨頃または初秋に行うのが適している。',
+                answer: true,
+                hint: '落葉樹が葉を落としている時期と、常緑樹が寒害を受けずに発根できる時期を考えましょう。',
+                explanation: '落葉樹は葉がなく水分消費が少ない落葉期（11月〜3月頃）が最適期です。常緑樹は厳冬期の移植では寒風で葉が傷みやすいため、春〜梅雨（3月下旬〜6月）や初秋（9〜10月）が適期とされます。',
+                point: '移植適期＝落葉樹は休眠期（落葉期）、常緑樹は春〜梅雨頃または初秋。'
+            },
+            {
+                id: 's2_q15', setId: 'set2', number: 15, category: 'construction', subtopic: '移植工（根巻き）',
+                statement: '樹木の移植作業で行う「根巻き（ねまき）」とは、運搬中に枝が折れないように樹木の枝葉全体を縄で縛り上げる作業のことである。',
+                answer: false,
+                hint: '「根」を巻く作業と、枝を縛る「枝縛り（枝巻き）」を区別しましょう。',
+                explanation: '根巻きは、掘り取った樹木の根鉢（土付きの根の塊）が運搬中などに崩れないよう、麻布（緑化テープ等）と縄でしっかりと巻き締める作業です。枝をまとめる作業は「枝縛り」といいます。',
+                point: '根巻き＝根鉢の土崩れ・乾燥を防ぐため麻布や縄で根鉢を巻き締める作業。'
+            },
+            {
+                id: 's2_q16', setId: 'set2', number: 16, category: 'construction', subtopic: '支柱工（八つ掛け支柱）',
+                statement: '3本の支柱丸太を三脚状に組んで樹木の幹を三方向から支える「八つ掛け支柱」は、比較的大きな高木や風当たりの強い場所の倒伏防止に広く用いられる。',
+                answer: true,
+                hint: '3本の丸太を斜めに立てて幹を囲む、安定性の高い支柱の名称です。',
+                explanation: '八つ掛け支柱（三脚支柱）は3本の丸太を三方向から斜めに組んで幹を固定するため、全方向からの風に強く、街路樹や公園の中高木に多く使用されます。',
+                point: '八つ掛け支柱＝3本の丸太を三脚状に組む支柱（耐風性が高く中高木に適する）。'
+            },
+            {
+                id: 's2_q17', setId: 'set2', number: 17, category: 'construction', subtopic: '整姿・剪定（忌み枝）',
+                statement: '樹木の剪定において「徒長枝（とちょうし）」「ひこばえ」「絡み枝」「逆さ枝」などの忌み枝（いみえだ）は、樹形を美しく保つ骨格枝であるため、優先的に残して育てるのが基本である。',
+                answer: false,
+                hint: '「忌み（嫌う・避ける）」という言葉が示す意味を考えましょう。',
+                explanation: '忌み枝（徒長枝・胴吹き枝・ひこばえ・絡み枝・逆さ枝・平行枝・車枝・懐枝など）は、樹形を乱し日照や風通しを悪化させる不要な枝であるため、優先的に切り除くのが剪定の基本です。',
+                point: '忌み枝（徒長枝・ひこばえ・絡み枝・逆さ枝等）＝優先的に切り除く不要な枝。'
+            },
+            {
+                id: 's2_q18', setId: 'set2', number: 18, category: 'construction', subtopic: '施肥管理（寒肥）',
+                statement: '冬期の樹木が休眠している時期に、油かすや堆肥などの遅効性の有機質肥料を根の周辺に施す作業を「寒肥（かんごえ）」といい、春の新芽の生育を促す効果がある。',
+                answer: true,
+                hint: '「寒（寒い時期）」に施して春までにゆっくり効かせる肥料の名称です。',
+                explanation: '寒肥は12月〜2月頃の休眠期に遅効性の有機質肥料を土中に施すもので、冬のうちに微生物に分解され、春の芽吹きと同時に効率よく吸収されます。',
+                point: '寒肥＝冬期（休眠期）に遅効性有機質肥料を施す作業。花後に施すのは「お礼肥」。'
+            },
+            {
+                id: 's2_q19', setId: 'set2', number: 19, category: 'construction', subtopic: '病害虫防除（赤星病）',
+                statement: 'カイドウ、ナシ、ボケなどのバラ科植物に発生する「赤星病」は、カイヅカイブキなどのビャクシン類を近くに混植することで発生を予防できる。',
+                answer: false,
+                hint: '赤星病の病原菌は、2種類の異なる植物の間を行き来する（中間宿主）性質があります。',
+                explanation: '赤星病は、カイヅカイブキ等のビャクシン類（冬宿主）とナシ・カイドウ・ボケ等のバラ科植物（夏宿主）の間を胞子が行き来して発病します。近くに混植すると激発するため、距離を離して植栽するのが予防の基本です。',
+                point: '赤星病＝ビャクシン類（カイヅカイブキ等）とバラ科（ナシ・カイドウ等）の混植を避ける。'
+            },
+            {
+                id: 's2_q20', setId: 'set2', number: 20, category: 'construction', subtopic: '芝生の維持管理（目土入れ）',
+                statement: '芝生管理における「目土（めつち）入れ」は、芝面の凹凸（不陸）を修正するとともに、地表に露出したほふく茎を保護して発根や芽出しを促進する目的で行われる。',
+                answer: true,
+                hint: '芝張り直後や春の萌芽期に、芝生の上に川砂や良質土を薄くすり込む作業の目的です。',
+                explanation: '目土入れは、川砂や目土用良質土を薄く均一に散布してブラシ等ですり込む作業で、不陸修正・ほふく茎の保護・乾燥防止・新芽の促進に大きな効果があります。',
+                point: '目土入れの目的＝不陸修正・ほふく茎の保護・発根促進・乾燥防止。'
+            },
+            {
+                id: 's2_q21', setId: 'set2', number: 21, category: 'construction', subtopic: '石積み工（空積みと練り積み）',
+                statement: '石積みの工法のうち、モルタルやコンクリートなどの結合材を用いて石の隙間を固めながら積む方法を「空積み（からづみ）」といい、結合材を使わず石の噛み合わせだけで積む方法を「練り積み（ねりづみ）」という。',
+                answer: false,
+                hint: 'モルタルを「練って」使うのがどちらか、言葉のイメージで確認しましょう。',
+                explanation: '説明が逆です。モルタルやコンクリートを使わず石の噛み合わせと裏込め栗石で積む方法が「空積み」、モルタル等で接着・固定しながら積む方法が「練り積み」です。',
+                point: '空積み＝モルタル等を使わない（排水性が良い） ／ 練り積み＝モルタル等を使う（強度が高い）。'
+            },
+            {
+                id: 's2_q22', setId: 'set2', number: 22, category: 'construction', subtopic: '竹垣の種類',
+                statement: '竹垣の種類において、割竹を隙間なく縦に並べて目隠し効果を高めたものを「建仁寺垣（けんにんじがき）」といい、丸竹を格子状に粗く組んだ透かし垣を「四つ目垣（よつめがき）」という。',
+                answer: true,
+                hint: '3級実技試験でも製作する透かし垣と、目隠し用の代表的な遮蔽垣の違いを確認しましょう。',
+                explanation: '竹垣は大きく「遮蔽垣（建仁寺垣・大津垣・御簾垣など）」と「透かし垣（四つ目垣・金閣寺垣・光悦寺垣など）」に分かれます。建仁寺垣は遮蔽垣の代表、四つ目垣は透かし垣の代表です。',
+                point: '遮蔽垣の代表＝建仁寺垣（割竹を密に並べる） ／ 透かし垣の代表＝四つ目垣（格子状）。'
+            },
+            {
+                id: 's2_q23', setId: 'set2', number: 23, category: 'construction', subtopic: '設計図面と縮尺',
+                statement: '縮尺1/100の造園平面図において、図面上の長さが5cmである園路の実際の長さは50mである。',
+                answer: false,
+                hint: '5cm × 100 ＝ 500cm です。500cmは何メートルか計算しましょう。',
+                explanation: '縮尺1/100では図面上の1cmが実寸の100cm（1m）に相当します。したがって図面上の5cmは 5cm × 100 ＝ 500cm ＝ 5m となります（50mになるのは縮尺1/1000のときです）。',
+                point: '縮尺1/100＝図面1cmが実寸1m（5cmなら実寸5m）。縮尺計算は単位換算に注意！'
+            },
+            {
+                id: 's2_q24', setId: 'set2', number: 24, category: 'construction', subtopic: '測量（水準測量）',
+                statement: 'レベル（水準儀）と標尺（スタッフ）を用いて、基準点（ベンチマーク）から各地点の標高や高低差を測定する測量を「水準測量」という。',
+                answer: true,
+                hint: '地盤の高さ（レベル）や排水勾配を決めるための基本測量の名称です。',
+                explanation: '水準測量は、レベルで水平な視準線をつくり、標尺（スタッフ）の目盛りを読み取ることで各地点の高低差や地盤高を正確に求める測量方法です。',
+                point: '水準測量＝レベルと標尺（スタッフ）で標高・高低差を求める測量。'
+            },
+
+            // === 4. 安全衛生・関係法規（問25〜30） ===
+            {
+                id: 's2_q25', setId: 'set2', number: 25, category: 'law_safety', subtopic: '安全作業（刈払機）',
+                statement: '刈払機（草刈り機）を用いて除草作業を行う際は、小石などの飛散や回転刃による接触事故を防ぐため、周囲15メートル以内に他の作業員や通行人が立ち入らないよう確認し、保護めがね等の保護具を着用する。',
+                answer: true,
+                hint: '刈払機作業時の安全な離隔距離（15m以上）と保護具の着用を確認しましょう。',
+                explanation: '刈払機作業では、チップソー等による石の飛散やキックバックの危険が大きいため、周囲15m以上の安全距離の確保、保護めがね（フェイスシールド）・すね当て・安全靴・手袋の着用が徹底されます。',
+                point: '刈払機の安全作業＝周囲15m以内の立入禁止・保護めがね等の着用・右から左へ刈る。'
+            },
+            {
+                id: 's2_q26', setId: 'set2', number: 26, category: 'law_safety', subtopic: '安全作業（三脚脚立）',
+                statement: '造園用三脚脚立を用いて高木の剪定を行う際は、少しでも高い枝に手が届くように、脚立の最上段の天板の上に両足で乗って作業すると安定して安全である。',
+                answer: false,
+                hint: '脚立の天板の上に立つと、体の支えがなくなりバランスを崩しやすくなります。',
+                explanation: '脚立の天板の上に乗ったり、天板をまたいで作業したりすることは、転倒・墜落事故の最大の原因であり厳禁です。原則として上から2段目以下の踏ざんに乗り、常に重心を脚立の内側に保ちます。',
+                point: '脚立の安全作業＝天板の上に乗らない・またがない・水平で安定した地盤に設置する。'
+            },
+            {
+                id: 's2_q27', setId: 'set2', number: 27, category: 'law_safety', subtopic: '労働安全衛生法（チェーンソー）',
+                statement: '労働安全衛生法において、内燃機関を有するチェーンソーを用いて立木の伐木や造材などの業務を行う場合であっても、特別教育の修了は必要ない。',
+                answer: false,
+                hint: 'チェーンソーによる伐木等の業務は「危険有害業務」に指定されています。',
+                explanation: 'チェーンソーを用いて立木の伐木・かかり木の処理・造材などの業務に就く労働者は、労働安全衛生法に基づく「伐木等の業務に係る特別教育」の修了が義務づけられています。',
+                point: 'チェーンソーによる伐木等の業務＝「特別教育」の修了が義務。'
+            },
+            {
+                id: 's2_q28', setId: 'set2', number: 28, category: 'law_safety', subtopic: '都市公園法（近隣公園）',
+                statement: '都市公園法施行令において、主として近隣に居住する者の利用に供することを目的とする「近隣公園」は、標準面積0.25ヘクタール、誘致距離250メートルを標準として配置される。',
+                answer: false,
+                hint: '0.25ha・250mはどの公園の基準だったか思い出しましょう。',
+                explanation: '0.25ha・250mは「街区公園」の標準です。「近隣公園」は標準面積2ヘクタール、誘致距離500メートルを標準として配置されます。',
+                point: '近隣公園＝2ha・500m（街区公園＝0.25ha・250m、地区公園＝4ha・1km）。'
+            },
+            {
+                id: 's2_q29', setId: 'set2', number: 29, category: 'law_safety', subtopic: '農薬取締法',
+                statement: '「農薬取締法」に基づき、公園や庭園の樹木に農薬を散布する場合は、国の登録を受けた農薬を使用し、容器ラベルに記載された適用対象・希釈倍数・使用回数などの使用基準を遵守しなければならない。',
+                answer: true,
+                hint: '無登録農薬の使用禁止と、ラベル記載の使用基準を守る義務を確認しましょう。',
+                explanation: '農薬取締法では、未登録農薬の使用禁止および使用基準（適用作物・希釈倍数・使用時期・使用回数等）の遵守が義務づけられています。また住宅地周辺では飛散防止（ドリフト対策）と事前周知も重要です。',
+                point: '農薬取締法＝登録農薬のみ使用可、ラベル記載の使用基準を厳守する。'
+            },
+            {
+                id: 's2_q30', setId: 'set2', number: 30, category: 'law_safety', subtopic: '文化財保護法',
+                statement: '「文化財保護法」において、歴史上・芸術上または鑑賞上価値の高い日本庭園は、すべて「天然記念物」にのみ指定され、「名勝」として指定されることはない。',
+                answer: false,
+                hint: '兼六園や後楽園、龍安寺方丈庭園などが「特別名勝」や「名勝」と呼ばれていることを思い出しましょう。',
+                explanation: '文化財保護法では、芸術上・鑑賞上価値の高い庭園、橋梁、峡谷、海浜などは「名勝」（うち特に価値の高いものは「特別名勝」）に指定されます。巨樹や希少動植物などが「天然記念物」です。',
+                point: '文化財保護法＝価値の高い庭園は「名勝・特別名勝」、巨樹・希少植物等は「天然記念物」。'
+            },
+
+            // ============================================================
+            // 第3回 模擬セット（過去問傾向準拠・実践 30問：〇15 ／ ×15）
+            // ============================================================
+            // === 1. 庭園様式・庭園史（問1〜6） ===
+            {
+                id: 's3_q01', setId: 'set3', number: 1, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '円通寺庭園は、枯山水式庭園である。',
+                answer: true,
+                hint: '比叡山を借景に取り入れた、平庭式の代表的な枯山水庭園です。',
+                explanation: '円通寺庭園（京都府）は、江戸時代初期の平庭式「枯山水式庭園」で、生垣越しに比叡山を借景とした名園として知られます。',
+                point: '円通寺庭園＝枯山水式庭園（比叡山を借景・京都）。'
+            },
+            {
+                id: 's3_q02', setId: 'set3', number: 2, category: 'garden_style', subtopic: '池泉回遊式庭園（香川）',
+                statement: '栗林公園は、枯山水式庭園である。',
+                answer: false,
+                hint: '「一歩一景」と称され、6つの池と13の築山を歩いて楽しむ大名庭園です。',
+                explanation: '栗林公園（香川県）は、高松藩主松平家が完成させた「池泉回遊式庭園」の代表作です。枯山水ではありません。',
+                point: '栗林公園＝池泉回遊式庭園（香川・特別名勝）。'
+            },
+            {
+                id: 's3_q03', setId: 'set3', number: 3, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '金地院庭園（鶴亀の庭）は、枯山水式庭園である。',
+                answer: true,
+                hint: '小堀遠州が作庭した、白砂の左右に鶴島と亀島を配した江戸初期の庭園です。',
+                explanation: '金地院庭園（京都府）は、江戸時代初期に小堀遠州が作庭した代表的な「枯山水式庭園」（特別名勝）です。',
+                point: '金地院庭園（鶴亀の庭）＝枯山水式庭園（小堀遠州作・京都）。'
+            },
+            {
+                id: 's3_q04', setId: 'set3', number: 4, category: 'garden_style', subtopic: '池泉回遊式庭園（熊本）',
+                statement: '水前寺成趣園は、枯山水式庭園である。',
+                answer: false,
+                hint: '阿蘇の湧水からなる池を中心に、富士山を模した築山や園路を巡る庭園です。',
+                explanation: '水前寺成趣園（熊本県）は、肥後細川家が築造した湧水池を中心とする「池泉回遊式庭園」です。',
+                point: '水前寺成趣園＝池泉回遊式庭園（熊本・東海道五十三次を縮景）。'
+            },
+            {
+                id: 's3_q05', setId: 'set3', number: 5, category: 'garden_style', subtopic: '池泉回遊式庭園（東京）',
+                statement: '浜離宮恩賜庭園は、池泉回遊式庭園である。',
+                answer: true,
+                hint: '東京湾の海水を引き入れた「潮入の池」を中心とする江戸の大名庭園です。',
+                explanation: '浜離宮恩賜庭園（東京都）は、潮の干満で景観が変わる「潮入の池」を備えた江戸時代を代表する「池泉回遊式庭園」です。',
+                point: '浜離宮恩賜庭園＝池泉回遊式庭園（潮入の池・東京）。'
+            },
+            {
+                id: 's3_q06', setId: 'set3', number: 6, category: 'garden_style', subtopic: '枯山水式庭園（京都）',
+                statement: '正伝寺庭園は、池泉回遊式庭園である。',
+                answer: false,
+                hint: '白砂に七・五・三の刈込みを配し、比叡山を借景とする「獅子の児渡し」の庭です。',
+                explanation: '正伝寺庭園（京都府）は、江戸時代初期に作庭された「枯山水式庭園」です。池泉回遊式ではありません。',
+                point: '正伝寺庭園＝枯山水式庭園（比叡山を借景・七五三の刈込み）。'
+            },
+
+            // === 2. 造園材料・植物・土壌（問7〜13） ===
+            {
+                id: 's3_q07', setId: 'set3', number: 7, category: 'materials', subtopic: '樹木の形態（葉序）',
+                statement: '枝の1つの節から葉が向かい合って2枚ずつ出る付き方を「対生（たいせい）」、節ごとに互い違いに1枚ずつ出る付き方を「互生（ごせい）」といい、アオキやモミジ類は対生、サクラやツバキは互生である。',
+                answer: true,
+                hint: '3級の実技要素試験（樹木識別）でも最重要となる「対生」と「互生」の区別です。',
+                explanation: '葉序は樹木識別の基本です。対生の代表はアオキ・キンモクセイ・モミジ類・ハナミズキ・センリョウ・サンゴジュなど、互生の代表はサクラ・ツバキ・クスノキ・イヌツゲなどです。',
+                point: '対生＝向かい合って2枚（アオキ・モミジ・キンモクセイ等） ／ 互生＝交互に1枚（サクラ・ツバキ等）。'
+            },
+            {
+                id: 's3_q08', setId: 'set3', number: 8, category: 'materials', subtopic: '樹木の識別（マツ類）',
+                statement: '日本庭園で多用されるクロマツとアカマツを冬芽（新芽）の色で見分ける場合、クロマツの冬芽は赤褐色であり、アカマツの冬芽は白色である。',
+                answer: false,
+                hint: '幹が黒っぽいクロマツに「白芽」、幹が赤っぽいアカマツに「赤芽」が付きます。',
+                explanation: '説明が逆です。クロマツは灰黒色の樹皮に「白い冬芽」、アカマツは赤褐色の樹皮に「赤褐色の冬芽」を付けます。また葉もクロマツは太く硬く、アカマツは細く柔らかいです。',
+                point: 'クロマツ＝白い冬芽・太く硬い葉 ／ アカマツ＝赤褐色の冬芽・細く柔らかい葉。'
+            },
+            {
+                id: 's3_q09', setId: 'set3', number: 9, category: 'materials', subtopic: '季節の植栽（紅葉・黄葉）',
+                statement: 'イロハモミジやドウダンツツジ、ニシキギは秋に葉が赤く色づく「紅葉樹」の代表であり、イチョウやカツラは黄色く色づく「黄葉樹」の代表である。',
+                answer: true,
+                hint: '秋の公園や庭園で赤く染まる樹木と、黄色く染まる樹木を思い浮かべましょう。',
+                explanation: 'イロハモミジ・ヤマモミジ・ドウダンツツジ・ニシキギ・ハゼノキ・ナンキンハゼなどは代表的な紅葉樹、イチョウ・カツラ・シラカバ・ユリノキなどは代表的な黄葉樹です。',
+                point: '紅葉の代表＝イロハモミジ・ドウダンツツジ・ニシキギ ／ 黄葉の代表＝イチョウ・カツラ。'
+            },
+            {
+                id: 's3_q10', setId: 'set3', number: 10, category: 'materials', subtopic: '竹材の種類と特徴',
+                statement: '造園資材として用いられる竹のうち、モウソウチク（孟宗竹）は節の輪が2本あり、マダケ（真竹）は節の輪が1本であることが識別点となる。',
+                answer: false,
+                hint: '最も太い「孟宗竹（モウソウチク）」の節は1本輪、竹垣に多用される「真竹（マダケ）」は2本輪です。',
+                explanation: '説明が逆です。モウソウチクは稈が太く節の輪が1本（一重節）、マダケやハチクは弾力性があり竹垣に多用され、節の輪が2本（二重節）あるのが大きな見分け方です。',
+                point: 'モウソウチク＝節の輪が1本（太い） ／ マダケ・ハチク＝節の輪が2本（竹垣の主力）。'
+            },
+            {
+                id: 's3_q11', setId: 'set3', number: 11, category: 'materials', subtopic: '石材の分類（変成岩）',
+                statement: '阿波青石や秩父青石などの「結晶片岩（青石）」は、既存の岩石が地下で高い圧力や熱を受けて変質した「変成岩」に分類され、景石・飛石・石積みに広く用いられる。',
+                answer: true,
+                hint: '火成岩（花崗岩・安山岩）・堆積岩（凝灰岩・砂岩）に続く3つ目の岩石区分です。',
+                explanation: '結晶片岩（青石・三波石など）や大理石（結晶質石灰岩）は変成岩に分類されます。青石は青緑色の美しい色合いと白い石英の縞模様が特徴で、日本庭園の高級景石・飛石に珍重されます。',
+                point: '変成岩の代表＝結晶片岩（阿波青石・秩父青石・三波石）・大理石。'
+            },
+            {
+                id: 's3_q12', setId: 'set3', number: 12, category: 'materials', subtopic: '肥料の三要素の働き',
+                statement: '肥料の三要素のうち、リン酸（P）は主に葉や茎の成長を促す「葉肥（はごえ）」として働き、過剰に施用すると枝葉ばかりが茂って花つきが悪くなる。',
+                answer: false,
+                hint: '「葉肥」として茎葉を茂らせるのは、N・P・Kのうちどれでしょうか。',
+                explanation: '問題文は「窒素（N）」の働きです。窒素が過剰になると枝葉ばかりが軟弱に茂り（つるぼけ）、花つきや耐病性が低下します。リン酸（P）は花や果実の形成を助ける「花肥・実肥」です。',
+                point: '窒素（N）＝葉肥（過剰で軟弱徒長） ／ リン酸（P）＝花肥・実肥 ／ カリウム（K）＝根肥。'
+            },
+            {
+                id: 's3_q13', setId: 'set3', number: 13, category: 'materials', subtopic: '土壌の性質と排水性',
+                statement: '粘土分を極めて多く含む重粘土は、通気性と排水性が非常に優れているため、土壌改良や排水対策を行わずにそのまま植栽基盤として用いるのが最も適している。',
+                answer: false,
+                hint: '粘土質の地面に雨が降った後、水たまりができやすく土が固くなる性質を思い出しましょう。',
+                explanation: '重粘土は粒子が細かすぎて透水性・通気性が極めて悪く、滞水による根腐れを起こしやすい土壌です。植栽基盤として使う場合は、川砂・パーライト・バーク堆肥等の混和や暗渠排水の設置が必要です。',
+                point: '重粘土＝排水性・通気性が不良で根腐れしやすい（砂・有機物混和や排水工が必要）。'
+            },
+
+            // === 3. 造園施工・維持管理・測量（問14〜24） ===
+            {
+                id: 's3_q14', setId: 'set3', number: 14, category: 'construction', subtopic: '植栽工（水鉢）',
+                statement: '樹木の植栽後、根元の周囲に土を円形に盛り上げてくぼみをつくる「水鉢（みずばち）」を設けることで、かん水した水が周囲へ流れ出さず根鉢に効率よく浸透するようになる。',
+                answer: true,
+                hint: '植えたばかりの樹木の根元に作るドーナツ状の土手のことです。',
+                explanation: '水鉢は根鉢よりやや大きめに円形の土手（高さ5〜10cm程度）を築く仕上げで、散水した水や雨水を溜めて根の周辺にしっかり染み込ませる効果があります。',
+                point: '水鉢＝根元周囲に円形の土手を作り、かん水した水を根鉢へ効率よく浸透させる。'
+            },
+            {
+                id: 's3_q15', setId: 'set3', number: 15, category: 'construction', subtopic: '植栽工（植え付け深さ）',
+                statement: '樹木を植え付ける際は、風による倒伏を防ぐため、元の地際線（根元）より30cm以上深く幹を土中に埋め込む「深植え」にするのが原則である。',
+                answer: false,
+                hint: '根や幹の付け根を深く埋めすぎると、酸素不足で根がどうなるか考えましょう。',
+                explanation: '深植えにすると根への酸素供給が不足して根腐れや生育不良・枯死の原因になります。植栽は元の地際線と同じ高さか、沈下を見込んでやや浅めに植え付けるのが原則です。',
+                point: '植栽の深さ＝元の地際線と同等〜やや浅めが原則（深植えは根の呼吸障害で厳禁）。'
+            },
+            {
+                id: 's3_q16', setId: 'set3', number: 16, category: 'construction', subtopic: '維持管理（マルチング）',
+                statement: '植栽地の地表面をバークチップ、腐葉土、敷きわらなどで覆う「マルチング」には、土壌の乾燥防止、地温の急変緩和、雑草の発生抑制、泥跳ね防止などの効果がある。',
+                answer: true,
+                hint: '樹木の根元や花壇の土の表面にチップやわらを敷く管理作業の効果を確認しましょう。',
+                explanation: 'マルチングは地表面を被覆する管理手法で、水分蒸発の抑制・夏冬の地温緩和・雑草抑制・雨による土壌流出や病害の原因となる泥跳ね防止など多くのメリットがあります。',
+                point: 'マルチングの効果＝乾燥防止・地温緩和・雑草抑制・泥跳ね/土壌流出防止。'
+            },
+            {
+                id: 's3_q17', setId: 'set3', number: 17, category: 'construction', subtopic: '整姿・剪定の適期',
+                statement: '一般的に、落葉広葉樹の骨格を整える強剪定は樹液の流動が止まる冬期（落葉期）に行い、常緑広葉樹の剪定は寒害を避けられる春から初夏頃に行うのが適している。',
+                answer: true,
+                hint: '落葉樹が葉を落として枝ぶりが見えやすい季節と、常緑樹が剪定後にすぐ回復できる季節を考えましょう。',
+                explanation: '落葉樹は休眠期の冬に剪定すると樹勢の消耗が少なく枝ぶりも確認しやすいです。常緑広葉樹は厳冬期に強く切ると寒風で枯れ込みやすいため、春〜初夏（4〜6月頃）が適期とされます。',
+                point: '強剪定の適期＝落葉広葉樹は冬（落葉期）、常緑広葉樹は春〜初夏。'
+            },
+            {
+                id: 's3_q18', setId: 'set3', number: 18, category: 'construction', subtopic: '樹種別の剪定（サクラ）',
+                statement: 'サクラは太い枝を切り戻しても切り口が極めて腐りにくい樹種であるため、癒合剤を塗布せず毎年太い枝を強く切り詰める剪定を行うのが望ましい。',
+                answer: false,
+                hint: '昔から「桜切る馬鹿、梅切らぬ馬鹿」という格言がある理由を思い出しましょう。',
+                explanation: 'サクラは枝の切り口から木材腐朽菌が侵入して腐りやすく、癒合（カルス形成）も遅い樹種です。不要な太枝の剪定は極力避け、やむを得ず切った場合は必ず殺菌剤入りの癒合剤を塗布します。',
+                point: 'サクラ＝切り口が腐りやすい（「桜切る馬鹿」）。太枝剪定を避け、切ったら必ず癒合剤を塗布。'
+            },
+            {
+                id: 's3_q19', setId: 'set3', number: 19, category: 'construction', subtopic: '病害虫防除（アメリカシロヒトリ）',
+                statement: 'サクラやケヤキなどの葉を食害する「アメリカシロヒトリ」の若齢幼虫は、枝先の葉に白いクモの巣状の網（巣網）を張って群生するため、初期のうちに枝ごと切り取って処分すると防除効果が高い。',
+                answer: true,
+                hint: '幼虫が木全体に分散する前の「巣網（すあみ）」の段階での対処法です。',
+                explanation: 'アメリカシロヒトリは年2回（初夏・晩夏）発生し、ふ化直後の若齢幼虫は巣網の中に集団で生息します。分散する前に巣網ごと枝を剪定して焼却・処分するのが最も安全で効果的な防除法です。',
+                point: 'アメリカシロヒトリ＝若齢幼虫は巣網に群生。分散前に枝ごと切り取って処分するのが最善。'
+            },
+            {
+                id: 's3_q20', setId: 'set3', number: 20, category: 'construction', subtopic: '芝生の維持管理（芝刈り）',
+                statement: '芝生を健全に維持するためには、芝の葉を少しずつこまめに刈るのではなく、生長点より下まで一度に極端に短く刈り込む「軸刈り（じくがり）」を頻繁に行うのがよい。',
+                answer: false,
+                hint: '緑の葉がなくなって茶色い茎（軸）だけが残る「軸刈り」をすると、芝生はどうなるでしょうか。',
+                explanation: '軸刈りを行うと光合成を行う緑葉が失われて芝生が茶色く枯れ込み、回復に長い時間がかかり雑草の侵入を招きます。芝刈りは「一度に全体の1/3以内の長さ」を目安にこまめに行うのが基本です。',
+                point: '芝刈りの基本＝一度に1/3以内の長さをこまめに刈る（「軸刈り」は厳禁）。'
+            },
+            {
+                id: 's3_q21', setId: 'set3', number: 21, category: 'construction', subtopic: '石積み工（谷積み）',
+                statement: '石積みの積み方のうち、間知石（けんちいし）などの石を斜め約45度に傾けて噛み合わせ、横目地がジグザグの谷状になるように積む方法を「谷積み（たにづみ）」といい、強度に優れている。',
+                answer: true,
+                hint: '横目地が水平の「布積み」に対し、斜めに噛み合わせて土圧に強くする積み方です。',
+                explanation: '谷積み（落し積み）は石を斜め45度に積むことで石同士が強く噛み合い、土圧や地震に対する抵抗力が高いため、道路や公園の擁壁・護岸などに広く採用されます。',
+                point: '谷積み＝石を斜め45度に噛み合わせて積む（強度が高く擁壁に多用）。'
+            },
+            {
+                id: 's3_q22', setId: 'set3', number: 22, category: 'construction', subtopic: '飛石工（配置と歩幅）',
+                statement: '庭園に飛石を配置する際の間隔（石の中心から次の石の中心までの距離）は、一般の成人が歩きやすいように150cm以上あけて配置するのが基本である。',
+                answer: false,
+                hint: '自分の普通の歩幅（約45〜55cm）と150cmを比べてみましょう。',
+                explanation: '飛石の間隔は自然な歩幅に合わせ、石の中心から中心までを45〜55cm程度（石と石の間のすき間は10〜15cm程度）にするのが歩きやすく美しい基本寸法です。150cmでは大股でも歩けません。',
+                point: '飛石の標準間隔＝中心間45〜55cm程度（石と石のすき間は10〜15cm程度）。'
+            },
+            {
+                id: 's3_q23', setId: 'set3', number: 23, category: 'construction', subtopic: '測量・設計（勾配の表し方）',
+                statement: '園路や広場の排水勾配を百分率（％）で表す場合、「勾配2％」とは、水平距離100mにつき高さ2m（水平距離1mにつき高さ2cm）の傾きがあることを意味する。',
+                answer: true,
+                hint: '2％ ＝ 2 / 100 ＝ 高低差 ÷ 水平距離 で計算してみましょう。',
+                explanation: '百分率勾配（％）は「（高低差 ÷ 水平距離）× 100」で表します。勾配2％は100mで2m、10mで20cm、1mで2cmの傾斜となり、アスファルト園路や広場の標準的な横断排水勾配によく用いられます。',
+                point: '勾配（％）＝ 高低差 ÷ 水平距離 × 100（2％なら1mにつき2cmの高低差）。'
+            },
+            {
+                id: 's3_q24', setId: 'set3', number: 24, category: 'construction', subtopic: '図面の読み方（等高線）',
+                statement: '造園の造成計画図や地形図において、同じ標高の点を結んだ「等高線」の間隔が広く離れている場所ほど、地形の傾斜が急峻（急勾配）であることを示している。',
+                answer: false,
+                hint: '等高線が密集している（狭い）場所と、ゆったり離れている（広い）場所の坂の急さをイメージしましょう。',
+                explanation: '説明が逆です。等高線の間隔が「狭い（密集している）」場所ほど短い水平距離で大きく高さが変わるため傾斜が急であり、間隔が「広い」場所ほど傾斜が緩やかです。',
+                point: '等高線＝間隔が狭いほど「急傾斜」、間隔が広いほど「緩傾斜」。'
+            },
+
+            // === 4. 安全衛生・関係法規（問25〜30） ===
+            {
+                id: 's3_q25', setId: 'set3', number: 25, category: 'law_safety', subtopic: '労働安全衛生（保護帽）',
+                statement: '高所での剪定作業、クレーンによる庭石や樹木のつり上げ作業、伐木作業など、物体の飛来・落下や墜落の危険がある作業を行うときは、労働者に保護帽（ヘルメット）を着用させなければならない。',
+                answer: true,
+                hint: '墜落時保護用・飛来落下物用のヘルメットの着用義務を確認しましょう。',
+                explanation: '労働安全衛生規則では、飛来・落下物や墜落による危険がある作業において保護帽の着用を義務づけています。あご紐を確実に締めて着用することが重要です。',
+                point: '飛来・落下・墜落の危険がある作業＝保護帽（ヘルメット）を着用し、あご紐を確実に締める。'
+            },
+            {
+                id: 's3_q26', setId: 'set3', number: 26, category: 'law_safety', subtopic: '安全作業（クレーン・玉掛け）',
+                statement: '移動式クレーンで大きな庭石をつり上げて移動する際は、荷の揺れを抑えるため、つり荷の真下に入って手で直接支えながら誘導するのが正しい作業手順である。',
+                answer: false,
+                hint: '万が一ワイヤーが切れたり荷が外れたりしたとき、真下にいるとどうなるか考えましょう。',
+                explanation: 'つり荷の真下への立ち入りは労働安全衛生規則で厳禁とされています。荷の振れ止めや誘導は、安全な距離を保った位置から「介錯ロープ（誘導ロープ）」を用いて行います。',
+                point: 'クレーン作業＝つり荷の下への立入厳禁。荷の誘導には「介錯ロープ」を使用する。'
+            },
+            {
+                id: 's3_q27', setId: 'set3', number: 27, category: 'law_safety', subtopic: '安全衛生管理（熱中症予防）',
+                statement: '夏期の屋外における造園作業では、WBGT値（暑さ指数）の把握、喉の渇きを感じる前のこまめな水分・塩分補給、日陰での定期的な休憩などにより熱中症を予防することが重要である。',
+                answer: true,
+                hint: '屋外作業が多い造園現場における熱中症対策の基本を確認しましょう。',
+                explanation: '屋外の高温多湿環境での作業では、WBGT値（暑さ指数）の測定・活用、水分と塩分の計画的摂取、通気性の良い服装や空調服の活用、涼しい場所での休憩、作業者の体調確認が欠かせません。',
+                point: '熱中症対策＝WBGT値把握・こまめな水分＆塩分補給・日陰での休憩・体調確認。'
+            },
+            {
+                id: 's3_q28', setId: 'set3', number: 28, category: 'law_safety', subtopic: '都市公園法（建ぺい率）',
+                statement: '都市公園法において、都市公園内に設ける建築物の建築面積の総計の公園敷地面積に対する割合（建ぺい率）は、特例を除き原則として50％まで認められている。',
+                answer: false,
+                hint: '都市公園は緑地やオープンスペースを確保する場所なので、建築物の割合は非常に低く抑えられています。',
+                explanation: '都市公園法第4条により、都市公園内の建築物の建ぺい率は原則として「100分の2（2％）」を超えてはならないと定められています（休養施設や運動施設などの特例加算は別途規定あり）。',
+                point: '都市公園内の建築物の建ぺい率＝原則2％以下（100分の2）。'
+            },
+            {
+                id: 's3_q29', setId: 'set3', number: 29, category: 'law_safety', subtopic: '都市公園法（地区公園）',
+                statement: '都市公園法施行令において、主として一の近隣住区を超えた地区内に居住する者の利用に供することを目的とする「地区公園」は、標準面積4ヘクタール、誘致距離1キロメートルを標準として配置される。',
+                answer: true,
+                hint: '住区基幹公園の3段階（街区・近隣・地区）のうち、最も大きい地区公園の基準値を確認しましょう。',
+                explanation: '住区基幹公園の標準基準は、街区公園（0.25ha・250m）、近隣公園（2ha・500m）、地区公園（4ha・1km）です。3つのセットで確実に暗記しておきましょう。',
+                point: '地区公園＝標準面積4ha・誘致距離1km（住区基幹公園の中で最大）。'
+            },
+            {
+                id: 's3_q30', setId: 'set3', number: 30, category: 'law_safety', subtopic: '自然公園法',
+                statement: '「自然公園法」に基づき指定された国立公園や国定公園の「特別地域」内であっても、造園工事に伴う工作物の新築や木竹の伐採、土石の採取は、許可や届出なしに自由に行うことができる。',
+                answer: false,
+                hint: '優れた自然の風景地を保護するための「特別地域」で、開発や伐採が自由かどうか考えましょう。',
+                explanation: '自然公園法の特別地域内で工作物の新築・改築、木竹の伐採、土石の採取、土地の形状変更等を行う場合は、国立公園では環境大臣、国定公園では都道府県知事の許可が必要です。',
+                point: '自然公園法の特別地域＝工作物新築・木竹伐採・土石採取等は原則「許可」が必要。'
+            }
+        ];
+
+        const CAT_LABELS = {
+            garden_style: '庭園様式・庭園史',
+            materials: '造園材料・植物・土壌',
+            construction: '造園施工・維持管理・測量',
+            law_safety: '安全衛生・関係法規'
+        };
+
+        const CAT_ORDER = ['garden_style', 'materials', 'construction', 'law_safety'];
+        const PASS_RATE = 65; // 3級造園技能検定学科試験の合格基準（65%以上：30問中20問以上）
+
+        // LocalStorage キー
+        const HISTORY_KEY = 'zoen3_gakka30_history_v1';
+        const BEST_SCORE_KEY = 'zoen3_gakka30_best30_v1';
+        const BEST_BY_SET_KEY = 'zoen3_gakka30_best_by_set_v1';
+
+        // 状態変数
+        let selectedSetId = 'set1'; // 'set1' | 'set2' | 'set3' | 'all'
+        let activeSessionSetId = 'set1';
+        let quizList = [];
+        let currentIdx = 0;
+        let score = 0;
+        let sessionResults = [];
+        let isAnswered = false;
+        let currentQuizMode = 'study'; // 'study' | 'exam'
+        let currentCourseLabel = '第1回 模擬セット（全30問）';
+        let lastShareText = '';
+        let resultFilter = 'all';
+
+        let listSetFilter = 'all';
+        let listFilter = 'all';
+        let studySetFilter = 'all';
+        let studyFilter = 'all';
+        let maskAnswers = false;
+        let revealedCardIds = new Set();
+
+        // 本番模擬タイマー管理
+        let timerInterval = null;
+        let remainingSeconds = 3600;
+        let toastTimer = null;
+
+        // === 共通ユーティリティ ===
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalize(str) {
+            return (str || '')
+                .trim()
+                .replace(/\s+/g, '')
+                .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+                .replace(/[ァ-ン]/g, s => String.fromCharCode(s.charCodeAt(0) - 0x60))
+                .toLowerCase();
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2600);
+        }
+
+        function formatAnswerLabel(val) {
+            if (val === true) return '〇（正しい）';
+            if (val === false) return '×（誤り）';
+            return '未回答';
+        }
+
+        // === 学習履歴・スコア保存 ===
+        function loadHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function recordHistory(id, isCorrect) {
+            try {
+                const h = loadHistory();
+                const entry = h[id] || { correct: 0, wrong: 0, weak: false, lastAt: '' };
+                if (isCorrect) {
+                    entry.correct += 1;
+                    entry.weak = false;
+                } else {
+                    entry.wrong += 1;
+                    entry.weak = true;
+                }
+                entry.lastAt = new Date().toISOString();
+                h[id] = entry;
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(h));
+            } catch {}
+        }
+
+        function loadBestBySet() {
+            try {
+                const map = JSON.parse(localStorage.getItem(BEST_BY_SET_KEY) || '{}');
+                // 旧バージョン（第1回単体）の最高スコアがあれば自動引き継ぎ
+                const legacy = localStorage.getItem(BEST_SCORE_KEY);
+                if (legacy !== null && map.set1 === undefined) {
+                    const parsed = parseInt(legacy, 10);
+                    if (!Number.isNaN(parsed)) map.set1 = parsed;
+                }
+                return map;
+            } catch {
+                return {};
+            }
+        }
+
+        function saveBestScoreIfFullExam(correctCount, totalCount) {
+            if (totalCount !== 30) return;
+            if (!['set1', 'set2', 'set3'].includes(activeSessionSetId)) return;
+            try {
+                const map = loadBestBySet();
+                const prev = map[activeSessionSetId];
+                if (prev === undefined || correctCount > prev) {
+                    map[activeSessionSetId] = correctCount;
+                    localStorage.setItem(BEST_BY_SET_KEY, JSON.stringify(map));
+                }
+            } catch {}
+        }
+
+        function getQuestionsBySet(setId) {
+            if (!setId || setId === 'all') return [...QUESTIONS];
+            return QUESTIONS.filter(q => q.setId === setId);
+        }
+
+        function getSelectedSetId() {
+            const checked = document.querySelector('input[name="examset"]:checked');
+            return checked ? checked.value : 'set1';
+        }
+
+        function handleSetChange() {
+            selectedSetId = getSelectedSetId();
+            updateHomeStats();
+        }
+
+        // === タイマー制御（本番模擬モード用） ===
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function startExamTimer() {
+            stopTimer();
+            remainingSeconds = 60 * 60; // 60分
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    updateTimerDisplay();
+                    stopTimer();
+                    showToast('制限時間（60分）が終了しました。採点します。');
+                    finishRemainingAsUnanswered();
+                    showResults();
+                    return;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const min = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+            const sec = String(remainingSeconds % 60).padStart(2, '0');
+            const el = document.getElementById('quiz-timer');
+            if (el) el.textContent = `${min}:${sec}`;
+        }
+
+        function finishRemainingAsUnanswered() {
+            for (let i = currentIdx; i < quizList.length; i++) {
+                const q = quizList[i];
+                if (!sessionResults.some(r => r.q.id === q.id)) {
+                    sessionResults.push({ q, userAns: null, isCorrect: false });
+                    recordHistory(q.id, false);
+                }
+            }
+        }
+
+        // === タブ・画面切替 ===
+        function handleQuizTabClick() {
+            if (quizList.length > 0 && currentIdx < quizList.length && sessionResults.length < quizList.length) {
+                switchTab('quiz-play');
+            } else {
+                switchTab('quiz-home');
+            }
+        }
+
+        function confirmBackToHome() {
+            const inProgress = quizList.length > 0 && sessionResults.length > 0 && sessionResults.length < quizList.length;
+            if (inProgress && currentQuizMode === 'exam') {
+                openModal('試験を中断しますか？', '本番模擬モードの途中です。ホームに戻ると今回の回答進捗はリセットされます。', () => {
+                    stopTimer();
+                    quizList = [];
+                    sessionResults = [];
+                    closeModal();
+                    switchTab('quiz-home');
+                });
+                return;
+            }
+            stopTimer();
+            switchTab('quiz-home');
+        }
+
+        function switchTab(view) {
+            if (view !== 'quiz-play') stopTimer();
+
+            ['quiz-home', 'quiz-play', 'result', 'question-list', 'study-cards'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+
+            const activeClass = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white';
+            const inactiveClass = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90';
+            const activeHomeClass = 'inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors bg-wa-moss text-white';
+            const inactiveHomeClass = 'inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors hover:bg-white/10 text-wa-cream/90';
+
+            document.getElementById('tab-home').className = (view === 'quiz-home') ? activeHomeClass : inactiveHomeClass;
+            document.getElementById('tab-quiz').className = (view === 'quiz-play' || view === 'result') ? activeClass : inactiveClass;
+            document.getElementById('tab-question-list').className = (view === 'question-list') ? activeClass : inactiveClass;
+            document.getElementById('tab-study-cards').className = (view === 'study-cards') ? activeClass : inactiveClass;
+
+            if (view === 'question-list') renderQuestionList();
+            else if (view === 'study-cards') renderStudyCards();
+            else if (view === 'quiz-home') updateHomeStats();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHomeStats() {
+            selectedSetId = getSelectedSetId();
+            const h = loadHistory();
+            const learned = Object.keys(h).length;
+            const weakTotal = Object.values(h).filter(e => e.weak).length;
+            const bestMap = loadBestBySet();
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setText('stat-total', QUESTIONS.length);
+            setText('stat-learned', learned);
+            setText('stat-weak', weakTotal);
+
+            // 各セットのバッジ更新
+            ['set1', 'set2', 'set3'].forEach(sid => {
+                const el = document.getElementById(`badge-best-${sid}`);
+                if (!el) return;
+                const b = bestMap[sid];
+                if (b !== undefined) {
+                    const pass = Math.round((b / 30) * 100) >= PASS_RATE;
+                    el.textContent = pass ? `合格 ${b}/30` : `最高 ${b}/30`;
+                    el.className = pass
+                        ? 'text-[11px] font-bold bg-emerald-100 text-wa-dark border border-wa-moss/30 px-2.5 py-1 rounded-full shrink-0'
+                        : 'text-[11px] font-bold bg-orange-100 text-wa-rust px-2.5 py-1 rounded-full shrink-0';
+                } else {
+                    el.textContent = '未受験';
+                    el.className = 'text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0';
+                }
+            });
+
+            // 選択中セットの最高点表示
+            if (selectedSetId === 'all') {
+                const vals = ['set1', 'set2', 'set3'].map(s => bestMap[s]).filter(v => v !== undefined);
+                setText('stat-best-label', '30問最高点（全回）');
+                setText('stat-best', vals.length > 0 ? `${Math.max(...vals)}/30` : '-');
+            } else {
+                const b = bestMap[selectedSetId];
+                setText('stat-best-label', `${SET_LABELS[selectedSetId]} 最高点`);
+                setText('stat-best', b !== undefined ? `${b}/30` : '-');
+            }
+
+            // 選択中セットに応じた各コース問題数更新
+            const pool = getQuestionsBySet(selectedSetId);
+            const setWeakCount = pool.filter(q => h[q.id]?.weak).length;
+            setText('label-course-all', `${SET_FULL_LABELS[selectedSetId]}（過去問配列コース）`);
+            setText('cnt-all', `${pool.length}問`);
+            setText('cnt-weak', `${setWeakCount}問`);
+            setText('cnt-garden', `${pool.filter(q => q.category === 'garden_style').length}問`);
+            setText('cnt-materials', `${pool.filter(q => q.category === 'materials').length}問`);
+            setText('cnt-construction', `${pool.filter(q => q.category === 'construction').length}問`);
+            setText('cnt-law', `${pool.filter(q => q.category === 'law_safety').length}問`);
+        }
+
+        // === クイズ制御 ===
+        function getSelectedQuizMode() {
+            const checked = document.querySelector('input[name="qmode"]:checked');
+            return checked ? checked.value : 'study';
+        }
+
+        function startQuizFromHome() {
+            selectedSetId = getSelectedSetId();
+            const course = document.querySelector('input[name="course"]:checked').value;
+            const qcount = document.querySelector('input[name="qcount"]:checked').value;
+            const doShuffle = document.getElementById('opt-shuffle').checked;
+            currentQuizMode = getSelectedQuizMode();
+            const h = loadHistory();
+
+            const courseNames = {
+                all: '過去問配列',
+                garden_style: '庭園様式・庭園史',
+                materials: '造園材料・植物・土壌',
+                construction: '造園施工・維持管理・測量',
+                law_safety: '安全衛生・関係法規',
+                weak: '苦手復習'
+            };
+            const basePool = getQuestionsBySet(selectedSetId);
+            activeSessionSetId = (course === 'all' && (qcount === 'all' || qcount === '30')) ? selectedSetId : 'custom';
+            currentCourseLabel = `${SET_FULL_LABELS[selectedSetId]}／${courseNames[course] || '総合'}`;
+
+            let pool = [];
+            if (course === 'all') pool = [...basePool];
+            else if (course === 'weak') pool = basePool.filter(q => h[q.id]?.weak);
+            else pool = basePool.filter(q => q.category === course);
+
+            if (pool.length === 0) {
+                openModal('お知らせ', '選択中のセットに苦手復習の対象問題はありません。全3回総合を選ぶか、まずは通常コースに挑戦してみてください。', closeModal, true);
+                return;
+            }
+            if (doShuffle) pool = shuffle(pool);
+            if (qcount !== 'all') pool = pool.slice(0, parseInt(qcount, 10));
+
+            beginQuiz(pool);
+        }
+
+        function beginQuiz(list) {
+            quizSessionId = 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+            quizStartedAt = new Date().toISOString();
+            quizList = list;
+            currentIdx = 0;
+            score = 0;
+            sessionResults = [];
+            switchTab('quiz-play');
+
+            if (currentQuizMode === 'exam') {
+                document.getElementById('quiz-score-area').classList.add('hidden');
+                document.getElementById('quiz-timer-area').classList.remove('hidden');
+                document.getElementById('quiz-timer-area').classList.add('flex');
+                startExamTimer();
+            } else {
+                stopTimer();
+                document.getElementById('quiz-score-area').classList.remove('hidden');
+                document.getElementById('quiz-timer-area').classList.add('hidden');
+                document.getElementById('quiz-timer-area').classList.remove('flex');
+            }
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizList[currentIdx];
+            if (!q) return;
+            isAnswered = false;
+
+            const modeBadge = document.getElementById('quiz-mode-badge');
+            modeBadge.textContent = currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説';
+
+            document.getElementById('quiz-progress-text').textContent = `${currentIdx + 1} / ${quizList.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${(currentIdx / quizList.length) * 100}%`;
+            updateQuizScore();
+
+            document.getElementById('q-set-badge').textContent = SET_LABELS[q.setId] || '第1回';
+            document.getElementById('q-number-badge').textContent = `問${q.number}`;
+            document.getElementById('q-category-badge').textContent = CAT_LABELS[q.category];
+            document.getElementById('q-subtopic').textContent = q.subtopic;
+            document.getElementById('q-statement').textContent = q.statement;
+
+            // ヒントの初期化（本番模擬では非表示）
+            const hintControls = document.getElementById('hint-controls');
+            const hintBox = document.getElementById('hint-box');
+            const btnHint = document.getElementById('btn-hint');
+            hintBox.classList.add('hidden');
+            document.getElementById('hint-text').textContent = q.hint;
+
+            if (currentQuizMode === 'exam') {
+                hintControls.classList.add('hidden');
+            } else {
+                hintControls.classList.remove('hidden');
+                btnHint.textContent = 'ヒントを見る';
+                btnHint.disabled = false;
+                btnHint.classList.remove('opacity-50');
+            }
+
+            // 〇×ボタンの初期化
+            resetOXButtons();
+            document.getElementById('feedback-box').classList.add('hidden');
+        }
+
+        function resetOXButtons() {
+            const btnTrue = document.getElementById('btn-true');
+            const btnFalse = document.getElementById('btn-false');
+
+            btnTrue.disabled = false;
+            btnFalse.disabled = false;
+            btnTrue.className = 'ox-btn group rounded-2xl border-2 border-stone-200 bg-white hover:border-wa-moss hover:bg-emerald-50/60 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm cursor-pointer';
+            btnFalse.className = 'ox-btn group rounded-2xl border-2 border-stone-200 bg-white hover:border-wa-rust hover:bg-orange-50/60 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm cursor-pointer';
+        }
+
+        function highlightOXButtons(userVal, correctVal) {
+            const btnTrue = document.getElementById('btn-true');
+            const btnFalse = document.getElementById('btn-false');
+            btnTrue.disabled = true;
+            btnFalse.disabled = true;
+
+            const styleFor = (val) => {
+                if (val === correctVal) {
+                    return 'ox-btn rounded-2xl border-2 border-wa-moss bg-emerald-50 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm ring-2 ring-wa-moss/30';
+                }
+                if (val === userVal) {
+                    return 'ox-btn rounded-2xl border-2 border-wa-rust bg-orange-50 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5 shadow-sm ring-2 ring-wa-rust/30';
+                }
+                return 'ox-btn rounded-2xl border-2 border-stone-200 bg-stone-50 opacity-45 p-5 sm:p-6 flex flex-col items-center justify-center gap-1.5';
+            };
+
+            btnTrue.className = styleFor(true);
+            btnFalse.className = styleFor(false);
+        }
+
+        function toggleHint() {
+            const box = document.getElementById('hint-box');
+            const btn = document.getElementById('btn-hint');
+            const isHidden = box.classList.contains('hidden');
+            box.classList.toggle('hidden', !isHidden);
+            btn.textContent = isHidden ? 'ヒントを隠す' : 'ヒントを見る';
+        }
+
+        function handleAnswer(userVal) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizList[currentIdx];
+            if (!q) return;
+            const isCorrect = (userVal === q.answer);
+            if (isCorrect) score++;
+            sessionResults.push({ q, userAns: userVal, isCorrect });
+            recordHistory(q.id, isCorrect);
+            updateQuizScore();
+
+            // 本番模擬モードの場合は即解説せず次の問題へ進む
+            if (currentQuizMode === 'exam') {
+                const chosenBtn = userVal ? document.getElementById('btn-true') : document.getElementById('btn-false');
+                chosenBtn.classList.add('ring-2', 'ring-wa-dark', 'bg-wa-cream');
+                document.getElementById('btn-true').disabled = true;
+                document.getElementById('btn-false').disabled = true;
+                setTimeout(() => {
+                    if (!document.getElementById('view-quiz-play').classList.contains('hidden')) {
+                        nextQuestion();
+                    }
+                }, 160);
+                return;
+            }
+
+            // 1問ずつ解説モード
+            highlightOXButtons(userVal, q.answer);
+            document.getElementById('btn-hint').disabled = true;
+            document.getElementById('btn-hint').classList.add('opacity-50');
+
+            const panel = document.getElementById('feedback-panel');
+            const status = document.getElementById('feedback-status');
+            if (isCorrect) {
+                panel.className = 'rounded-xl p-4 sm:p-5 border-2 border-wa-moss bg-emerald-50/75 mb-4';
+                status.innerHTML = `<span class="text-wa-moss">〇 正解！</span>`;
+            } else {
+                panel.className = 'rounded-xl p-4 sm:p-5 border-2 border-wa-rust bg-orange-50/75 mb-4';
+                status.innerHTML = `<span class="text-wa-rust">× 不正解</span>`;
+            }
+
+            document.getElementById('feedback-user-ans').textContent = formatAnswerLabel(userVal);
+            document.getElementById('feedback-correct-ans').textContent = formatAnswerLabel(q.answer);
+            document.getElementById('feedback-cat-badge').textContent = CAT_LABELS[q.category];
+            document.getElementById('feedback-explanation').textContent = q.explanation;
+            document.getElementById('feedback-point').textContent = q.point;
+
+            const btnNext = document.getElementById('btn-next');
+            btnNext.innerHTML = currentIdx + 1 >= quizList.length
+                ? '結果を見る <span class="text-xs font-normal opacity-80">(Enter)</span>'
+                : '次の問題へ <span class="text-xs font-normal opacity-80">(Enter)</span>';
+
+            document.getElementById('feedback-box').classList.remove('hidden');
+            btnNext.focus();
+        }
+
+        function updateQuizScore() {
+            document.getElementById('quiz-score').textContent = score;
+            const acc = sessionResults.length === 0 ? 0 : Math.round((score / sessionResults.length) * 100);
+            document.getElementById('quiz-acc').textContent = `${acc}%`;
+        }
+
+        function nextQuestion() {
+            if (currentIdx + 1 >= quizList.length) {
+                stopTimer();
+                showResults();
+            } else {
+                currentIdx++;
+                renderQuestion();
+            }
+        }
+
+        // === 結果画面 ===
+        function buildShareText(total, correct, acc, isPass) {
+            const modeText = currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説';
+            const passText = isPass ? '合格ライン到達！' : '合格ライン（65%）までもう一歩！';
+            return `【3級造園技能検定 学科試験（正誤30問）クイズ】\nコース: ${currentCourseLabel}（${modeText}）\n結果: ${correct} / ${total}問正解 (${acc}%) — ${passText}\n#造園技能検定 #3級造園技能士 #造園`;
+        }
+
+        function showResults() {
+            stopTimer();
+            switchTab('result');
+            const total = quizList.length;
+            const acc = total > 0 ? Math.round((score / total) * 100) : 0;
+            const isPass = acc >= PASS_RATE;
+
+            saveBestScoreIfFullExam(score, total);
+
+            document.getElementById('res-correct').textContent = score;
+            document.getElementById('res-total').textContent = total;
+            document.getElementById('res-acc').textContent = `${acc}%`;
+
+            const topBar = document.getElementById('res-top-bar');
+            const passBadge = document.getElementById('res-pass-badge');
+            if (isPass) {
+                topBar.className = 'absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-dark via-wa-moss to-emerald-500';
+                passBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-100 text-wa-dark border border-wa-moss/30';
+                passBadge.textContent = '合格ライン到達！（基準 65%以上）';
+            } else {
+                topBar.className = 'absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-wa-rust to-wa-amber';
+                passBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-orange-100 text-wa-rust border border-wa-rust/30';
+                passBadge.textContent = '合格基準 65% まであと一歩！';
+            }
+
+            let msg = '間違えた問題の解説を確認し、特に正答率の低い分野を重点的に復習しましょう。';
+            if (acc === 100) msg = 'パーフェクト！全問正解です。3級造園技能検定の学科試験も自信を持って挑めます。';
+            else if (acc >= 80) msg = '素晴らしい正答率です！知識がしっかり定着しています。間違えた数問を復習して万全にしましょう。';
+            else if (acc >= PASS_RATE) msg = '合格ライン（65%）をクリアしました！さらに安定させるため、苦手分野の復習をおすすめします。';
+            document.getElementById('res-comment').textContent = msg;
+
+            lastShareText = buildShareText(total, score, acc, isPass);
+            const xBtn = document.getElementById('btn-share-x');
+            if (xBtn) {
+                xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}`;
+            }
+
+            const wrongs = sessionResults.filter(r => !r.isCorrect);
+            const retryBtn = document.getElementById('btn-retry-wrong');
+            if (wrongs.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `間違えた問題だけ復習する（${wrongs.length}問）`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+
+            recordQuizResult(total, acc, wrongs);
+            renderCategoryBreakdown();
+            resultFilter = 'all';
+            filterResultList('all');
+        }
+
+        function renderCategoryBreakdown() {
+            const container = document.getElementById('res-category-breakdown');
+            const rows = CAT_ORDER.map(cat => {
+                const items = sessionResults.filter(r => r.q.category === cat);
+                if (items.length === 0) return '';
+                const ok = items.filter(r => r.isCorrect).length;
+                const pct = Math.round((ok / items.length) * 100);
+                const barColor = pct >= PASS_RATE ? 'bg-wa-moss' : 'bg-wa-rust';
+                return `
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                        <span class="font-bold text-wa-dark">${CAT_LABELS[cat]}</span>
+                        <span class="font-bold ${pct >= PASS_RATE ? 'text-wa-moss' : 'text-wa-rust'}">${ok} / ${items.length}問（${pct}%）</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                </div>`;
+            }).filter(Boolean).join('');
+
+            container.innerHTML = rows || '<p class="text-xs text-stone-500">データがありません。</p>';
+        }
+
+        function filterResultList(mode) {
+            resultFilter = mode;
+            const btnAll = document.getElementById('res-filter-all');
+            const btnWrong = document.getElementById('res-filter-wrong');
+            if (mode === 'all') {
+                btnAll.className = 'px-3 py-1.5 bg-wa-dark text-white';
+                btnWrong.className = 'px-3 py-1.5 text-stone-600 hover:bg-stone-200 border-l border-stone-300';
+            } else {
+                btnAll.className = 'px-3 py-1.5 text-stone-600 hover:bg-stone-200';
+                btnWrong.className = 'px-3 py-1.5 bg-wa-rust text-white border-l border-stone-300';
+            }
+
+            const filtered = mode === 'wrong' ? sessionResults.filter(r => !r.isCorrect) : sessionResults;
+            const listEl = document.getElementById('res-list');
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<div class="py-8 text-center text-sm text-stone-500">不正解の問題はありません！素晴らしい結果です。</div>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(r => {
+                const userStr = r.userAns === null ? '未回答' : (r.userAns ? '〇' : '×');
+                const ansStr = r.q.answer ? '〇' : '×';
+                return `
+                <div onclick="openDetailModal('${r.q.id}')" class="py-3.5 px-2 -mx-2 rounded-xl hover:bg-wa-cream/60 transition-colors cursor-pointer flex items-start justify-between gap-3">
+                    <div class="flex items-start space-x-3 min-w-0">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 ${r.isCorrect ? 'bg-emerald-100 text-wa-moss' : 'bg-orange-100 text-wa-rust'}">${r.isCorrect ? '〇' : '×'}</span>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-wa-amber text-white">${SET_LABELS[r.q.setId]}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-wa-dark text-white">問${r.q.number}</span>
+                                <span class="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-600">${CAT_LABELS[r.q.category]}</span>
+                                <span class="text-xs text-stone-500">あなた: <strong>${userStr}</strong> ／ 正解: <strong class="text-wa-dark">${ansStr}</strong></span>
+                            </div>
+                            <p class="text-sm font-medium text-wa-ink leading-snug line-clamp-2">${escapeHtml(r.q.statement)}</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-wa-moss shrink-0 mt-1">解説 →</span>
+                </div>`;
+            }).join('');
+        }
+
+        function retryWrongOnly() {
+            activeSessionSetId = 'custom';
+            currentCourseLabel = '間違い復習';
+            currentQuizMode = 'study';
+            const wrongQs = sessionResults.filter(r => !r.isCorrect).map(r => r.q);
+            beginQuiz(wrongQs);
+        }
+
+        // === 共有・コピー機能（iFrame安全なexecCommandフォールバック付き） ===
+        async function shareQuizResult() {
+            const text = lastShareText || buildShareText(quizList.length, score, quizList.length ? Math.round((score / quizList.length) * 100) : 0, false);
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: '3級造園技能検定 学科試験（正誤30問）クイズ結果',
+                        text
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            execCommandCopy(text);
+        }
+
+        function execCommandCopy(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('結果をクリップボードにコピーしました！');
+            } catch {
+                showToast('コピーに失敗しました。もう一度お試しください。');
+            }
+        }
+
+        // === ホーム画面のクイック検索 ===
+        function matchQuestionsByQuery(rawQuery) {
+            const q = normalize(rawQuery || '');
+            if (!q) return [];
+            return QUESTIONS.filter(item =>
+                normalize(`${SET_LABELS[item.setId]}問${item.number}`).includes(q) ||
+                normalize(item.statement).includes(q) ||
+                normalize(item.subtopic).includes(q) ||
+                normalize(item.explanation).includes(q) ||
+                normalize(item.point).includes(q) ||
+                normalize(CAT_LABELS[item.category]).includes(q)
+            );
+        }
+
+        function renderHomeSearch() {
+            const input = document.getElementById('home-search');
+            const clearBtn = document.getElementById('home-search-clear');
+            const box = document.getElementById('home-search-results');
+            const raw = input.value.trim();
+
+            clearBtn.classList.toggle('hidden', raw.length === 0);
+            if (!raw) {
+                box.innerHTML = '';
+                box.classList.add('hidden');
+                return;
+            }
+
+            const matches = matchQuestionsByQuery(raw);
+            box.classList.remove('hidden');
+
+            if (matches.length === 0) {
+                box.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-stone-500">「${escapeHtml(raw)}」に該当する問題は見つかりませんでした。</div>`;
+                return;
+            }
+
+            box.innerHTML = matches.map(q => `
+                <div class="p-3.5 rounded-xl border border-stone-200 bg-wa-cream/40 flex flex-col justify-between gap-2.5 fade-in">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-wa-amber text-white">${SET_LABELS[q.setId]}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-wa-dark text-white">問${q.number}</span>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-wa-moss/15 text-wa-dark">${CAT_LABELS[q.category]}</span>
+                        </div>
+                        <p class="text-xs font-bold text-wa-ink line-clamp-2 leading-relaxed">${escapeHtml(q.statement)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="startSingleQuestion('${q.id}')" class="flex-1 text-xs font-bold py-1.5 px-2.5 rounded-lg bg-wa-moss hover:bg-wa-dark text-white transition-colors">
+                            この1問を出題
+                        </button>
+                        <button type="button" onclick="openDetailModal('${q.id}')" class="flex-1 text-xs font-medium py-1.5 px-2.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-wa-dark transition-colors">
+                            答え・解説
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearHomeSearch() {
+            const input = document.getElementById('home-search');
+            input.value = '';
+            renderHomeSearch();
+            input.focus();
+        }
+
+        function startSingleQuestion(qId) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (!q) return;
+            closeDetailModal();
+            activeSessionSetId = 'custom';
+            currentQuizMode = 'study';
+            currentCourseLabel = `1問集中（${SET_LABELS[q.setId]} 問${q.number}）`;
+            beginQuiz([q]);
+        }
+
+        // === 問題一覧ビュー ===
+        function setListSetFilter(setId) {
+            listSetFilter = setId;
+            document.querySelectorAll('.list-set-btn').forEach(btn => {
+                btn.className = btn.dataset.set === setId
+                    ? 'list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-wa-amber text-white'
+                    : 'list-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+            });
+            renderQuestionList();
+        }
+
+        function setListFilter(f) {
+            listFilter = f;
+            document.querySelectorAll('.list-btn').forEach(btn => {
+                if (btn.dataset.filter === f) {
+                    if (f === 'weak') btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-rust text-white';
+                    else btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white';
+                } else {
+                    if (btn.dataset.filter === 'weak') btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100';
+                    else btn.className = 'list-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+                }
+            });
+            renderQuestionList();
+        }
+
+        function renderQuestionList() {
+            const rawQ = document.getElementById('list-search').value || '';
+            const h = loadHistory();
+            let list = rawQ.trim() ? matchQuestionsByQuery(rawQ) : [...QUESTIONS];
+
+            if (listSetFilter !== 'all') list = list.filter(q => q.setId === listSetFilter);
+            if (listFilter === 'weak') list = list.filter(q => h[q.id]?.weak);
+            else if (listFilter !== 'all') list = list.filter(q => q.category === listFilter);
+
+            document.getElementById('list-count-label').textContent = `表示中: ${list.length}問`;
+            const tbody = document.getElementById('question-list-body');
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-stone-500 text-sm">該当する問題が見つかりませんでした。</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(q => {
+                const entry = h[q.id];
+                let statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-500">未学習</span>';
+                if (entry?.weak) {
+                    statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-wa-rust">苦手</span>';
+                } else if (entry && entry.correct > 0) {
+                    statusBadge = '<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-wa-moss">正解済</span>';
+                }
+                return `
+                <tr class="hover:bg-wa-cream/50 transition-colors">
+                    <td class="py-3 px-2.5 sm:px-3 text-center whitespace-nowrap">
+                        <div class="inline-flex flex-col sm:flex-row items-center gap-1">
+                            <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-wa-amber text-white">${SET_LABELS[q.setId]}</span>
+                            <span class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-wa-dark text-white">問${q.number}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 sm:px-4">
+                        <div class="text-[11px] font-bold text-wa-moss mb-0.5">${escapeHtml(q.subtopic)}</div>
+                        <div class="text-xs sm:text-sm font-medium text-wa-ink leading-snug line-clamp-2">${escapeHtml(q.statement)}</div>
+                        <div class="text-[11px] text-stone-500 sm:hidden mt-1">${CAT_LABELS[q.category]}</div>
+                    </td>
+                    <td class="py-3 px-3 hidden sm:table-cell text-xs whitespace-nowrap">
+                        <span class="inline-block px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-medium">${CAT_LABELS[q.category]}</span>
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
+                    <td class="py-3 px-3 sm:px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" onclick="startSingleQuestion('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-wa-moss hover:bg-wa-dark text-white text-[11px] font-bold transition-colors">
+                                出題
+                            </button>
+                            <button type="button" onclick="openDetailModal('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-wa-dark text-[11px] font-medium transition-colors">
+                                解説
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        // === 解説集・暗記カードモード ===
+        function setStudySetFilter(setId) {
+            studySetFilter = setId;
+            document.querySelectorAll('.study-set-btn').forEach(btn => {
+                btn.className = btn.dataset.set === setId
+                    ? 'study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-wa-amber text-white'
+                    : 'study-set-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+            });
+            renderStudyCards();
+        }
+
+        function setStudyFilter(f) {
+            studyFilter = f;
+            document.querySelectorAll('.study-btn').forEach(btn => {
+                if (btn.dataset.filter === f) {
+                    if (f === 'weak') btn.className = 'study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-rust text-white';
+                    else btn.className = 'study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-wa-dark text-white';
+                } else {
+                    if (btn.dataset.filter === 'weak') btn.className = 'study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-50 text-wa-rust hover:bg-orange-100';
+                    else btn.className = 'study-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 text-stone-600 hover:bg-stone-200';
+                }
+            });
+            renderStudyCards();
+        }
+
+        function toggleMaskAnswers() {
+            maskAnswers = !maskAnswers;
+            revealedCardIds.clear();
+            const btn = document.getElementById('btn-mask-answers');
+            if (maskAnswers) {
+                btn.textContent = '答えをすべて表示';
+                btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-wa-dark bg-wa-dark text-white hover:bg-wa-moss transition-colors whitespace-nowrap';
+            } else {
+                btn.textContent = '答えを隠す';
+                btn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold border border-wa-moss text-wa-dark bg-wa-cream hover:bg-wa-moss hover:text-white transition-colors whitespace-nowrap';
+            }
+            renderStudyCards();
+        }
+
+        function revealStudyCard(qId, event) {
+            event.stopPropagation();
+            if (revealedCardIds.has(qId)) revealedCardIds.delete(qId);
+            else revealedCardIds.add(qId);
+            renderStudyCards();
+        }
+
+        function renderStudyCards() {
+            const rawQ = document.getElementById('study-search').value || '';
+            const h = loadHistory();
+            let list = rawQ.trim() ? matchQuestionsByQuery(rawQ) : [...QUESTIONS];
+
+            if (studySetFilter !== 'all') list = list.filter(q => q.setId === studySetFilter);
+            if (studyFilter === 'weak') list = list.filter(q => h[q.id]?.weak);
+            else if (studyFilter !== 'all') list = list.filter(q => q.category === studyFilter);
+
+            const grid = document.getElementById('study-grid');
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-500 text-sm">該当する問題が見つかりませんでした。</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(q => {
+                const entry = h[q.id];
+                const statusBadge = entry?.weak
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-wa-rust">苦手</span>'
+                    : entry && entry.correct > 0
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-wa-moss">正解済</span>'
+                    : '';
+
+                const isHidden = maskAnswers && !revealedCardIds.has(q.id);
+                const ansBadge = q.answer
+                    ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-wa-dark">正解：〇（正しい）</span>'
+                    : '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-100 text-wa-rust">正解：×（誤り）</span>';
+
+                return `
+                <article onclick="openDetailModal('${q.id}')" class="wa-card rounded-2xl p-5 flex flex-col justify-between gap-3 cursor-pointer hover:shadow-md transition-shadow">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wa-amber text-white">${SET_LABELS[q.setId]}</span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-wa-dark text-white">問${q.number}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-wa-cream border border-stone-200 text-wa-dark">${CAT_LABELS[q.category]}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-[11px] font-bold text-wa-moss">${escapeHtml(q.subtopic)}</div>
+                        <p class="text-sm font-bold text-wa-ink leading-relaxed">${escapeHtml(q.statement)}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-200/80 space-y-2">
+                        ${isHidden ? `
+                            <button type="button" onclick="revealStudyCard('${q.id}', event)" class="w-full py-2.5 rounded-xl bg-wa-cream hover:bg-stone-200 border border-dashed border-stone-400 text-xs font-bold text-wa-dark transition-colors">
+                                タップして正解・ポイントを表示
+                            </button>
+                        ` : `
+                            <div class="flex items-center justify-between gap-2">
+                                ${ansBadge}
+                                ${maskAnswers ? `<button type="button" onclick="revealStudyCard('${q.id}', event)" class="text-[11px] text-stone-400 hover:text-wa-dark underline">隠す</button>` : ''}
+                            </div>
+                            <p class="text-xs text-stone-600 leading-relaxed bg-wa-cream/60 p-2.5 rounded-lg border border-stone-200/70">
+                                <strong class="text-wa-dark">要点：</strong>${escapeHtml(q.point)}
+                            </p>
+                        `}
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // === 詳細モーダル ===
+        function openDetailModal(qId) {
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (!q) return;
+
+            const h = loadHistory()[q.id];
+            document.getElementById('detail-num').textContent = `${SET_LABELS[q.setId]} 問${q.number}`;
+            document.getElementById('detail-cat').textContent = CAT_LABELS[q.category];
+            document.getElementById('detail-subtopic').textContent = q.subtopic;
+            document.getElementById('detail-statement').textContent = q.statement;
+
+            const badge = document.getElementById('detail-answer-badge');
+            if (q.answer) {
+                badge.className = 'text-sm font-bold px-3.5 py-1 rounded-full bg-emerald-100 text-wa-dark border border-wa-moss/30';
+                badge.textContent = '〇（正しい）';
+            } else {
+                badge.className = 'text-sm font-bold px-3.5 py-1 rounded-full bg-orange-100 text-wa-rust border border-wa-rust/30';
+                badge.textContent = '×（誤り）';
+            }
+
+            document.getElementById('detail-explanation').textContent = q.explanation;
+            document.getElementById('detail-point').textContent = q.point;
+            document.getElementById('detail-stats').textContent = h
+                ? `正解: ${h.correct}回 ／ 不正解: ${h.wrong}回`
+                : 'まだ解答履歴がありません';
+
+            document.getElementById('detail-try-btn').onclick = () => startSingleQuestion(q.id);
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // === カスタム確認モーダル ===
+        function openModal(title, msg, onOk, hideCancel = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-msg').textContent = msg;
+            document.getElementById('modal-cancel').classList.toggle('hidden', hideCancel);
+            const ok = document.getElementById('modal-ok');
+            ok.textContent = hideCancel ? '閉じる' : '実行する';
+            ok.onclick = onOk;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        function confirmResetHistory() {
+            openModal('学習履歴のリセット', '保存された正誤数・苦手フラグ・各セットの最高スコアをすべて消去しますか？', () => {
+                try {
+                    localStorage.removeItem(HISTORY_KEY);
+                    localStorage.removeItem(BEST_SCORE_KEY);
+                    localStorage.removeItem(BEST_BY_SET_KEY);
+                } catch {}
+                updateHomeStats();
+                closeModal();
+                showToast('学習履歴をリセットしました');
+            });
+        }
+
+        // === キーボードショートカット ===
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeDetailModal();
+                closeModal();
+                return;
+            }
+
+            if (!document.getElementById('view-quiz-play').classList.contains('hidden')) {
+                if (!isAnswered) {
+                    const key = e.key.toLowerCase();
+                    if (key === '1' || key === 'o' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        handleAnswer(true);
+                    } else if (key === '2' || key === 'x' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        handleAnswer(false);
+                    }
+                } else if (e.key === 'Enter' && currentQuizMode === 'study' && document.activeElement.id !== 'btn-next') {
+                    e.preventDefault();
+                    nextQuestion();
+                }
+            }
+        });
+
+
+        // === ニックネーム登録・回答記録 ===
+        const RECORD_ENDPOINT = 'https://script.google.com/macros/s/AKfycby3kpwnr7o84_v1x8B97N4AwNKngzue9dTUgYpV3KwTX4_MtCZQVm9KQ4B1_BhhVVY/exec';
+        const USER_NAME_KEY = 'zoen_quiz_user_name_v1';
+        const USER_ID_KEY = 'zoen_quiz_user_id_v1';
+        let quizSessionId = '';
+        let quizStartedAt = '';
+        let resultRecordedFor = '';
+
+        function getUserId() {
+            let id = '';
+            try { id = localStorage.getItem(USER_ID_KEY) || ''; } catch (e) {}
+            if (!id) {
+                id = 'u-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+                try { localStorage.setItem(USER_ID_KEY, id); } catch (e) {}
+            }
+            return id;
+        }
+
+        function getUserName() {
+            try { return (localStorage.getItem(USER_NAME_KEY) || '').trim(); } catch (e) { return ''; }
+        }
+
+        function sendRecord(payload) {
+            const body = JSON.stringify(payload);
+            try {
+                if (navigator.sendBeacon) {
+                    const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+                    if (navigator.sendBeacon(RECORD_ENDPOINT, blob)) return;
+                }
+            } catch (e) {}
+            fetch(RECORD_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                body: body,
+                keepalive: true
+            }).catch(function () {});
+        }
+
+        function registerUser(name) {
+            sendRecord({ type: 'register', name: name, userId: getUserId() });
+        }
+
+        function recordVisit() {
+            sendRecord({
+                type: 'visit',
+                name: getUserName(),
+                userId: getUserId(),
+                visitedAt: new Date().toISOString(),
+                referrer: document.referrer || ''
+            });
+        }
+
+        function refreshUserBar() {
+            const el = document.getElementById('current-user-name');
+            if (el) el.textContent = getUserName();
+        }
+
+        function showNameGate() {
+            const gate = document.getElementById('name-gate');
+            const input = document.getElementById('name-input');
+            input.value = getUserName();
+            gate.classList.remove('hidden');
+            setTimeout(function () { input.focus(); }, 50);
+        }
+
+        function hideNameGate() {
+            document.getElementById('name-gate').classList.add('hidden');
+        }
+
+        function changeUserName() {
+            showNameGate();
+        }
+
+        function initNameGate() {
+            const form = document.getElementById('name-form');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('name-input').value.trim().slice(0, 50);
+                if (!name) {
+                    document.getElementById('name-error').classList.remove('hidden');
+                    return;
+                }
+                document.getElementById('name-error').classList.add('hidden');
+                try { localStorage.setItem(USER_NAME_KEY, name); } catch (err) {}
+                getUserId();
+                registerUser(name);
+                refreshUserBar();
+                hideNameGate();
+            });
+            refreshUserBar();
+            if (getUserName()) {
+                hideNameGate();
+                registerUser(getUserName());
+            } else {
+                showNameGate();
+            }
+        }
+
+        function recordQuizResult(total, acc, wrongs) {
+            if (!quizSessionId || resultRecordedFor === quizSessionId) return;
+            resultRecordedFor = quizSessionId;
+            sendRecord({
+                type: 'result',
+                name: getUserName(),
+                userId: getUserId(),
+                sessionId: quizSessionId,
+                course: '学科試験／' + currentCourseLabel,
+                mode: currentQuizMode === 'exam' ? '本番模擬' : '1問ずつ解説',
+                total: total,
+                correct: score,
+                accuracy: acc,
+                wrongTrees: wrongs.map(function (r) { return SET_LABELS[r.q.setId] + ' 問' + r.q.number + ' ' + r.q.subtopic; }).join('・'),
+                startedAt: quizStartedAt,
+                finishedAt: new Date().toISOString(),
+                answers: sessionResults.map(function (r) {
+                    return {
+                        treeName: SET_LABELS[r.q.setId] + ' 問' + r.q.number + ' ' + r.q.subtopic,
+                        userAns: r.userAns === null || r.userAns === undefined ? '未回答' : (r.userAns ? '〇' : '×'),
+                        isCorrect: !!r.isCorrect,
+                        category: CAT_LABELS[r.q.category] || r.q.category
+                    };
+                })
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHomeStats();
+            recordVisit();
+            initNameGate();
+        });
+    </script>
+</body>
+</html>
