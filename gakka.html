@@ -197,7 +197,7 @@
                         <span class="block text-[11px] sm:text-xs opacity-70 mt-0.5">30問・60分・最後に採点</span>
                     </button>
                 </div>
-                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。</p>
+                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：分野と問題数（10問・30問・全問）を選べます。順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。</p>
                 <!-- 模擬試験セット選択 -->
                 <div>
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
@@ -249,7 +249,7 @@
                 </div>
 
                 <!-- 出題コース選択 -->
-                <div id="course-section" class="hidden pt-4 border-t border-stone-200">
+                <div id="course-section" class="pt-4 border-t border-stone-200">
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
                         <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
                         出題コースを選択
@@ -259,7 +259,7 @@
                             <input type="radio" name="course" value="all" checked class="peer sr-only">
                             <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/5 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-wa-ink" id="label-course-all">第1回 模擬セット（過去問配列コース）</div>
+                                    <div class="font-bold text-wa-ink" id="label-course-all">全分野（選択セットの順序どおり）</div>
                                     <div class="text-xs text-stone-500 mt-0.5">庭園様式→材料・植物→施工・管理→安全・法規の配列で出題</div>
                                 </div>
                                 <span class="text-xs font-bold bg-wa-dark text-white px-2.5 py-1 rounded-full shrink-0" id="cnt-all">30問</span>
@@ -319,9 +319,9 @@
                 </div>
 
                 <!-- 学習モード・出題順序・問題数 -->
-                <div id="practice-options" class="hidden space-y-4 pt-4 border-t border-stone-200">
+                <div id="practice-options" class="space-y-4 pt-4 border-t border-stone-200">
                     <div class="flex flex-wrap items-center justify-between gap-4">
-                        <div class="flex flex-wrap items-center gap-3">
+                        <div class="hidden flex-wrap items-center gap-3">
                             <span class="text-sm font-bold text-wa-dark">解答方式:</span>
                             <div class="inline-flex rounded-lg border border-stone-300 overflow-hidden bg-wa-cream text-xs font-bold">
                                 <label class="cursor-pointer">
@@ -343,22 +343,18 @@
                                     <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">10問</span>
                                 </label>
                                 <label class="cursor-pointer border-l border-stone-300">
-                                    <input type="radio" name="qcount" value="20" class="peer sr-only">
-                                    <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">20問</span>
-                                </label>
-                                <label class="cursor-pointer border-l border-stone-300">
-                                    <input type="radio" name="qcount" value="30" class="peer sr-only">
+                                    <input type="radio" name="qcount" value="30" checked class="peer sr-only">
                                     <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">30問</span>
                                 </label>
                                 <label class="cursor-pointer border-l border-stone-300">
-                                    <input type="radio" name="qcount" value="all" checked class="peer sr-only">
+                                    <input type="radio" name="qcount" value="all" class="peer sr-only">
                                     <span class="block px-3.5 py-2 peer-checked:bg-wa-dark peer-checked:text-white transition-colors">全問</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="hidden items-center justify-between flex-wrap gap-2">
                         <label class="inline-flex items-center space-x-2 cursor-pointer select-none">
                             <input type="checkbox" id="opt-shuffle" class="w-4 h-4 accent-wa-dark rounded">
                             <span class="text-sm font-medium text-wa-ink">シャッフル出題（OFFで過去問と同じ配列順）</span>
@@ -1775,7 +1771,7 @@
             // 選択中セットに応じた各コース問題数更新
             const pool = getQuestionsBySet(selectedSetId);
             const setWeakCount = pool.filter(q => h[q.id]?.weak).length;
-            setText('label-course-all', `${SET_FULL_LABELS[selectedSetId]}（過去問配列コース）`);
+            setText('label-course-all', '全分野（選択セットの順序どおり）');
             setText('cnt-all', `${pool.length}問`);
             setText('cnt-weak', `${setWeakCount}問`);
             setText('cnt-garden', `${pool.filter(q => q.category === 'garden_style').length}問`);
@@ -1801,11 +1797,11 @@
             const inactive = 'rounded-xl border-2 border-stone-200 bg-white text-wa-dark p-4 text-left transition-all';
             studyBtn.className = isExam ? inactive : active;
             examBtn.className = isExam ? active : inactive;
-            document.getElementById('course-section').classList.add('hidden');
-            document.getElementById('practice-options').classList.add('hidden');
+            document.getElementById('course-section').classList.toggle('hidden', isExam);
+            document.getElementById('practice-options').classList.toggle('hidden', isExam);
             document.getElementById('play-mode-note').textContent = isExam
                 ? '模擬試験モード：選択したセットの30問を60分で解き、最後に採点します。途中で解説は表示されません。'
-                : '練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。';
+                : '練習モード：分野と問題数（10問・30問・全問）を選べます。順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。';
             document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
             document.getElementById('random-set-card').classList.toggle('hidden', !isExam);
             [1, 2, 3].forEach(function (i) {
@@ -1822,8 +1818,8 @@
             currentQuizMode = getSelectedQuizMode();
             const isExam = currentQuizMode === 'exam';
             if (selectedSetId === 'all' || (!isExam && selectedSetId === 'random30')) selectedSetId = 'set1';
-            const course = 'all';
-            const qcount = '30';
+            const course = isExam ? 'all' : document.querySelector('input[name="course"]:checked').value;
+            const qcount = isExam ? '30' : document.querySelector('input[name="qcount"]:checked').value;
             const doShuffle = false;
             const h = loadHistory();
 
@@ -1835,7 +1831,7 @@
                 law_safety: '安全衛生・関係法規',
                 weak: '苦手復習'
             };
-            const basePool = getQuestionsBySet(selectedSetId);
+            const basePool = (!isExam && qcount === 'all') ? [...QUESTIONS] : getQuestionsBySet(selectedSetId);
             activeSessionSetId = selectedSetId === 'random30' ? 'custom' : selectedSetId;
             currentCourseLabel = `${SET_FULL_LABELS[selectedSetId]}／${courseNames[course] || '総合'}`;
 
