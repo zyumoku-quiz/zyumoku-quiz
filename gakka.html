@@ -245,6 +245,46 @@
                                 <span class="text-[11px] font-bold bg-wa-moss text-white px-2.5 py-1 rounded-full shrink-0">30問</span>
                             </div>
                         </label>
+                        <label class="cursor-pointer hidden past-set-card">
+                            <input type="radio" name="examset" value="r5a" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">令和5年度前期 模擬</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">過去問形式・全分野から30問</div>
+                                </div>
+                                <span id="badge-best-r5a" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer hidden past-set-card">
+                            <input type="radio" name="examset" value="r5b" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">令和5年度後期 模擬</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">過去問形式・全分野から30問</div>
+                                </div>
+                                <span id="badge-best-r5b" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer hidden past-set-card">
+                            <input type="radio" name="examset" value="r6a" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">令和6年度前期 模擬</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">過去問形式・全分野から30問</div>
+                                </div>
+                                <span id="badge-best-r6a" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer hidden past-set-card">
+                            <input type="radio" name="examset" value="r6b" onchange="handleSetChange()" class="peer sr-only">
+                            <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">令和6年度後期 模擬</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">過去問形式・全分野から30問</div>
+                                </div>
+                                <span id="badge-best-r6b" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
+                            </div>
+                        </label>
                     </div>
                 </div>
 
@@ -733,7 +773,11 @@
             set1: '第1回',
             set2: '第2回',
             set3: '第3回',
-            cat: '分野別'
+            cat: '分野別',
+            r5a: '令和5年度前期',
+            r5b: '令和5年度後期',
+            r6a: '令和6年度前期',
+            r6b: '令和6年度後期'
         };
 
         const SET_FULL_LABELS = {
@@ -741,7 +785,11 @@
             set2: '第2回 模擬セット',
             set3: '第3回 模擬セット',
             all: '全3回 総合（90問）',
-            random30: '全90問からランダム30問 模擬'
+            random30: '全90問からランダム30問 模擬',
+            r5a: '令和5年度前期 模擬',
+            r5b: '令和5年度後期 模擬',
+            r6a: '令和6年度前期 模擬',
+            r6b: '令和6年度後期 模擬'
         };
 
         const QUESTIONS = [
@@ -2152,6 +2200,1450 @@
             }
 ];
 
+        // 過去問形式セット（模擬試験専用。練習・問題一覧・ランダム30問には含めない）
+        const PAST_QUESTIONS = [
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "鹿苑寺（金閣寺）は、室町時代に足利義満が造営した北山殿が起源である。鏡湖池を中心とした庭園もこの時代に作庭された。",
+                        "hint": "足利義満が北山殿を造営した時代を思い出そう。",
+                        "id": "r5a_q01",
+                        "number": 1,
+                        "point": "鹿苑寺（金閣寺）＝室町時代・足利義満と結びつけて覚える。",
+                        "setId": "r5a",
+                        "statement": "金閣寺として知られる鹿苑寺の庭は、室町時代に造られたものである。",
+                        "subtopic": "庭園史"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "縮景は、各地の風景や名所を縮小して庭園内に表現する庭園技法である。園外の景色を取り込む借景とは異なる手法である。",
+                        "hint": "「縮める」という言葉の意味から考えよう。",
+                        "id": "r5a_q02",
+                        "number": 2,
+                        "point": "縮景＝景色を小さく表す、借景＝外の景色を取り込む、と区別する。",
+                        "setId": "r5a",
+                        "statement": "名勝などの景色を小さく表して庭の中に取り入れる手法を、縮景という。",
+                        "subtopic": "庭園手法"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "日比谷公園は本多静六の設計により1903年（明治36年）に開園した、日本人による設計・施工で造られた最初の洋風公園とされる。",
+                        "hint": "設計者の本多静六と、明治時代の公園史を思い出そう。",
+                        "id": "r5a_q03",
+                        "number": 3,
+                        "point": "日比谷公園＝日本人設計による最初の洋風公園、本多静六と覚える。",
+                        "setId": "r5a",
+                        "statement": "日比谷公園は、日本人が設計から施工まで手がけた、我が国で最初の洋風公園である。",
+                        "subtopic": "公園史"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "寄植え花壇は平面花壇ではなく立体花壇に分類される。中心部を高くして草花などを配植し、周囲から眺める形式である。平面花壇（模様花壇）は低い草花で模様を描く形式をいう。",
+                        "hint": "中心を高くして周囲から眺める花壇の形を思い浮かべよう。",
+                        "id": "r5a_q04",
+                        "number": 4,
+                        "point": "寄植え花壇＝立体花壇、模様花壇＝平面花壇と区別する。",
+                        "setId": "r5a",
+                        "statement": "寄植え花壇は、模様花壇とも呼ばれる平面花壇の一種である。",
+                        "subtopic": "花壇"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "四つ目垣は、親柱・間柱に丸太を用い、立子（縦材）と胴縁（横材）に竹を用いて格子状に組むのが一般的である。",
+                        "hint": "四つ目垣の格子状の見た目と、各部材の役割を考えよう。",
+                        "id": "r5a_q05",
+                        "number": 5,
+                        "point": "四つ目垣は柱＝丸太、立子・胴縁＝竹と覚える。",
+                        "setId": "r5a",
+                        "statement": "四つ目垣では、一般に親柱と間柱に丸太を使い、立子と胴縁には竹を使う。",
+                        "subtopic": "竹垣"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "飛石のちりは石と石の間隔ではなく、地盤面から上に現れる石の高さをいう。石の厚さ全体や埋込み深さとも区別される。",
+                        "hint": "石が地面からどれだけ出ているかに注目しよう。",
+                        "id": "r5a_q06",
+                        "number": 6,
+                        "point": "ちり＝地盤から出た石の高さ、と覚える。",
+                        "setId": "r5a",
+                        "statement": "飛石の「ちり」とは、隣り合う石同士の間隔のことである。",
+                        "subtopic": "飛石"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "くり針は、垣根の縄結びの際に縄を引いて締めるなど、結束作業に使用する針状の道具である。",
+                        "hint": "垣根の縄結びで、縄を引っ張る場面を思い浮かべよう。",
+                        "id": "r5a_q07",
+                        "number": 7,
+                        "point": "くり針＝垣根の縄結び用道具と覚える。",
+                        "setId": "r5a",
+                        "statement": "くり針は、竹垣などを縄で結ぶ作業に使う道具である。",
+                        "subtopic": "工具"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "コウライシバの植付け適期は春から梅雨前や秋口などである。猛暑期は乾燥と高温で根付きが悪く、枯れる恐れがあるため適していない。",
+                        "hint": "植えたばかりの芝が水切れしやすい時期を考えよう。",
+                        "id": "r5a_q08",
+                        "number": 8,
+                        "point": "芝の植付けは春〜梅雨前・秋口、猛暑期は避けると覚える。",
+                        "setId": "r5a",
+                        "statement": "コウライシバを植え付ける時期として、真夏の猛暑期が最も適している。",
+                        "subtopic": "芝生"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "追い掘り（追掘）は根を切らないよう先端まで追って掘る方法で、フジやネムノキ、ボタンなど根の切断で活着が難しくなる樹種に用いられる。モウソウチクは地下茎と根鉢を付けて掘り取るのが一般的で、追い掘りは適さない。",
+                        "hint": "追い掘りが向く樹種と、竹の地下茎の性質を考えよう。",
+                        "id": "r5a_q09",
+                        "number": 9,
+                        "point": "追い掘りはフジ・ボタンなど用、竹の移植には使わないと覚える。",
+                        "setId": "r5a",
+                        "statement": "モウソウチクを移植する際は、追い掘りで掘り取るのがよい。",
+                        "subtopic": "移植"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "竹を割る場合は元口側ではなく末口側から割り始めるのが基本である。竹割りナタや竹割り器（菊割り）も末口に当てて割り進める。",
+                        "hint": "竹割りナタや竹割り器を当てるのは、どちらの端か思い出そう。",
+                        "id": "r5a_q10",
+                        "number": 10,
+                        "point": "竹割りは末口から元口へ、と覚える。",
+                        "setId": "r5a",
+                        "statement": "竹を縦に割る場合は、細い末口側からよりも太い元口側から割り始めるとよい。",
+                        "subtopic": "竹材加工"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "垣根用柱の防腐処理には、表面を焼いて炭化させる方法や、防腐剤を塗布・注入する方法などがある。特に地際部分の腐朽防止が重要である。",
+                        "hint": "地中に埋まる柱の根元が腐りやすいことを考えよう。",
+                        "id": "r5a_q11",
+                        "number": 11,
+                        "point": "柱の防腐＝焼く・防腐剤塗布と覚える。",
+                        "setId": "r5a",
+                        "statement": "垣根用柱の腐朽を防ぐ方法には、表面を焼いたり防腐剤を塗ったりする方法がある。",
+                        "subtopic": "垣根"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "飛石を一石ずつ左右交互にずらして打つのは直打ちではなく千鳥打ちである。直打ちは石を直線上に一列に打つ方法をいう。",
+                        "hint": "「直」と「千鳥」、それぞれの並び方を思い浮かべよう。",
+                        "id": "r5a_q12",
+                        "number": 12,
+                        "point": "直打ち＝直線一列、千鳥打ち＝左右交互と区別する。",
+                        "setId": "r5a",
+                        "statement": "直打ちとは、飛石を一石ずつ左右交互にずらして打つ方法である。",
+                        "subtopic": "飛石"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "建仁寺垣は割竹を水平に重ねるのではなく、立子として縦に隙間なく並べ、胴縁・押縁で固定して作る。細竹を水平に積み重ねるのは御簾垣などである。",
+                        "hint": "建仁寺垣の割竹が縦に並ぶ姿を思い浮かべよう。",
+                        "id": "r5a_q13",
+                        "number": 13,
+                        "point": "建仁寺垣＝割竹を縦に隙間なく並べる、と覚える。",
+                        "setId": "r5a",
+                        "statement": "建仁寺垣は、割竹を水平方向に積み重ねて作る垣根である。",
+                        "subtopic": "竹垣"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "サツキツツジの刈込みは秋ではなく、花が終わった直後（初夏）に行うのがよい。秋に刈り込むと、すでに形成された翌春の花芽を切り取ってしまう。",
+                        "hint": "翌春の花芽がいつできるか考えよう。",
+                        "id": "r5a_q14",
+                        "number": 14,
+                        "point": "サツキの刈込みは花後すぐ、秋は花芽を切るので避けると覚える。",
+                        "setId": "r5a",
+                        "statement": "サツキツツジの刈込みは、秋に行うのがよい。",
+                        "subtopic": "刈込み時期"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "お礼肥（れいごえ）は、花が咲き終わった後や果実を収穫した後に、その木の樹勢を回復させるために施肥することをいう。",
+                        "hint": "「お礼」という名前の由来を考えよう。",
+                        "id": "r5a_q15",
+                        "number": 15,
+                        "point": "お礼肥＝開花・収穫後の樹勢回復の施肥と覚える。",
+                        "setId": "r5a",
+                        "statement": "お礼肥とは、開花後や果実の収穫後に、樹勢回復のために施す肥料のことである。",
+                        "subtopic": "肥料"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "施肥量が多すぎると肥料焼けを起こして根を傷め、かえって生育を妨げる。樹種や時期に応じた適量を守ることが大切である。",
+                        "hint": "肥料の与えすぎで根が傷む現象を思い出そう。",
+                        "id": "r5a_q16",
+                        "number": 16,
+                        "point": "肥料は適量が原則、与えすぎは肥料焼けの原因と覚える。",
+                        "setId": "r5a",
+                        "statement": "肥料は、決められた量を超えて多く与えるほど樹木の生育によい。",
+                        "subtopic": "肥料"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "シャクナゲはその年に伸びた枝の先端に花芽を付け、その年のうちに咲くのではなく、翌年の春に開花する。花芽は前年のうちに形成される。",
+                        "hint": "春に咲く花の花芽が、前年のいつできるか考えよう。",
+                        "id": "r5a_q17",
+                        "number": 17,
+                        "point": "シャクナゲは花芽形成の翌春に開花、と覚える。",
+                        "setId": "r5a",
+                        "statement": "シャクナゲは、その年に伸びた枝の先端に花芽を付け、その年のうちに開花する。",
+                        "subtopic": "樹木の花"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "玉掛け作業では、つり荷の鋭角箇所に当て物をすることで、ワイヤーロープの損傷や切断を防ぐことができる。",
+                        "hint": "鋭い角に当たったロープがどうなるか考えよう。",
+                        "id": "r5a_q18",
+                        "number": 18,
+                        "point": "鋭角部には当て物でロープを保護、と覚える。",
+                        "setId": "r5a",
+                        "statement": "玉掛け作業では、つり荷の角の鋭い部分に当て物をしてワイヤーロープを保護するのがよい。",
+                        "subtopic": "玉掛け"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "土を締め固めると土粒子間の空隙が減るため、締固め前と後では土の体積が異なる（体積は減少する）。土量計算ではこの変化率を考慮する。",
+                        "hint": "締固めで土の中の空隙がどうなるか考えよう。",
+                        "id": "r5a_q19",
+                        "number": 19,
+                        "point": "締固めで空隙が減り体積が減る、と覚える。",
+                        "setId": "r5a",
+                        "statement": "土工事では、締固めの前と後で土の体積が変化する。",
+                        "subtopic": "土工"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "鋼製のせき板は耐久性が高く、繰り返し使用できることが利点である。一度きりしか使えないという点が誤りである。",
+                        "hint": "鋼製型枠が木製型枠より優れる点を考えよう。",
+                        "id": "r5a_q20",
+                        "number": 20,
+                        "point": "鋼製せき板＝耐久性があり繰り返し使えると覚える。",
+                        "setId": "r5a",
+                        "statement": "型枠に使う鋼製のせき板は、一度使うと繰り返し使用できない。",
+                        "subtopic": "土木材料"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "シャガ、シバザクラ、オダマキはいずれも宿根草（多年草）で、根や地下部が残り毎年生育する。一・二年草とは区別される。",
+                        "hint": "毎年根が残って芽吹く草花かどうか考えよう。",
+                        "id": "r5a_q21",
+                        "number": 21,
+                        "point": "シャガ・シバザクラ・オダマキ＝宿根草とまとめて覚える。",
+                        "setId": "r5a",
+                        "statement": "シャガ、シバザクラ、オダマキはいずれも宿根草である。",
+                        "subtopic": "草花分類"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "コナラはブナ科の落葉広葉樹で、雑木林を構成する代表的な樹種である。冬には落葉する。",
+                        "hint": "コナラがブナ科の雑木林の代表樹であることを思い出そう。",
+                        "id": "r5a_q22",
+                        "number": 22,
+                        "point": "コナラ＝ブナ科・落葉広葉樹と覚える。",
+                        "setId": "r5a",
+                        "statement": "コナラは、冬に葉を落とす落葉広葉樹である。",
+                        "subtopic": "樹木分類"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "パーライトやバーミキュライトは有機質肥料ではなく、鉱物を原料とする無機質の土壌改良材である。肥料成分はほとんど含まず、通気性や保水性の改善に使われる。",
+                        "hint": "これらが鉱物を原料とする資材であることを思い出そう。",
+                        "id": "r5a_q23",
+                        "number": 23,
+                        "point": "パーライト・バーミキュライト＝無機質の土壌改良材と覚える。",
+                        "setId": "r5a",
+                        "statement": "パーライトやバーミキュライトは、有機質肥料に分類される。",
+                        "subtopic": "土壌改良材"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "バーク堆肥やピートモスは有機質の土壌改良資材で、土壌の保水性・通気性・保肥力を高めるために用いられる。",
+                        "hint": "有機物を原料に土をふかふかにする資材を思い浮かべよう。",
+                        "id": "r5a_q24",
+                        "number": 24,
+                        "point": "バーク堆肥・ピートモス＝有機質の土壌改良資材と覚える。",
+                        "setId": "r5a",
+                        "statement": "土壌改良資材には、バーク堆肥やピートモスなどがある。",
+                        "subtopic": "土壌改良材"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "現寸は、対象物の大きさ（長さ）と同じ大きさ（長さ）で図形を描く場合の尺度で、縮尺1:1をいう。",
+                        "hint": "「現寸＝1対1」と置き換えて考えよう。",
+                        "id": "r5a_q25",
+                        "number": 25,
+                        "point": "現寸＝実物大（1:1）と覚える。",
+                        "setId": "r5a",
+                        "statement": "現寸とは、対象物と全く同じ大きさで図形を描く場合の尺度である。",
+                        "subtopic": "図面・縮尺"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "都市公園法関係法令では、花壇は休養施設ではなく修景施設に含まれる。休養施設は休憩所やベンチなど、休息のための施設をいう。",
+                        "hint": "花壇が景色を美しく見せるための施設かどうか考えよう。",
+                        "id": "r5a_q26",
+                        "number": 26,
+                        "point": "花壇＝修景施設、休憩所・ベンチ＝休養施設と区別する。",
+                        "setId": "r5a",
+                        "statement": "都市公園法関係法令では、花壇は休養施設に分類される。",
+                        "subtopic": "都市公園法"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "都市公園には地方公共団体が設置するもののほか、国が設置する国営公園など、国が設置するものもある。",
+                        "hint": "国営公園の存在を思い出そう。",
+                        "id": "r5a_q27",
+                        "number": 27,
+                        "point": "都市公園には国設置（国営公園）もある、と覚える。",
+                        "setId": "r5a",
+                        "statement": "都市公園法関係法令では、都市公園の中には国が設置するものもある。",
+                        "subtopic": "都市公園法"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "街区公園は、主として街区内に住む人の利用に供する都市公園で、都市公園の種類の一つである。",
+                        "hint": "身近な小規模公園の分類名を思い出そう。",
+                        "id": "r5a_q28",
+                        "number": 28,
+                        "point": "街区公園は都市公園の種類の一つ、と覚える。",
+                        "setId": "r5a",
+                        "statement": "都市公園法関係法令では、街区公園は都市公園の一つに含まれる。",
+                        "subtopic": "都市公園法"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "最大積載量1トン未満の不整地運搬車の運転（道路上を走行させる運転を除く）には、特別教育が不要なのではなく、特別教育を受けることが必要である。1トン以上の場合は技能講習が必要となる。",
+                        "hint": "1トン以上は技能講習、では1トン未満は何が必要か考えよう。",
+                        "id": "r5a_q29",
+                        "number": 29,
+                        "point": "不整地運搬車は1トン未満＝特別教育、1トン以上＝技能講習と覚える。",
+                        "setId": "r5a",
+                        "statement": "労働安全衛生法関係法令では、最大積載量1トン未満の不整地運搬車の運転（道路上を走行させる運転を除く）には、特別教育は不要である。",
+                        "subtopic": "法令"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "ツールボックスミーティングは作業終了後の打合せではなく、作業開始前に現場で短時間行う安全打合せをいう。その日の作業内容や危険箇所を全員で確認する。",
+                        "hint": "工具箱の周りに集まって、その日の危険を確認する場面を思い浮かべよう。",
+                        "id": "r5a_q30",
+                        "number": 30,
+                        "point": "ツールボックスミーティング＝作業開始前の安全打合せと覚える。",
+                        "setId": "r5a",
+                        "statement": "ツールボックスミーティングとは、作業が終わった後に行う打合せのことである。",
+                        "subtopic": "安全作業"
+            },
+            {
+                        "id": "r5b_q01",
+                        "setId": "r5b",
+                        "number": 1,
+                        "category": "garden_style",
+                        "subtopic": "日本庭園の種類",
+                        "statement": "金沢にある兼六園は、池を中心に園内を巡って眺める回遊式の庭園に分類される。",
+                        "answer": true,
+                        "hint": "池のまわりを歩いて景色を楽しむ形式を思い出そう。",
+                        "explanation": "兼六園は池泉回遊式庭園の代表例で、大きな池を中心に園路を巡りながら景色を楽しむ構成です。",
+                        "point": "兼六園＝池泉回遊式庭園と覚える。"
+            },
+            {
+                        "id": "r5b_q02",
+                        "setId": "r5b",
+                        "number": 2,
+                        "category": "garden_style",
+                        "subtopic": "造園技法",
+                        "statement": "借景とは、有名な景色を小さく縮めて庭の中に再現する手法のことである。",
+                        "answer": false,
+                        "hint": "庭の外の景色を取り入れるのか、縮めて作るのかを区別しよう。",
+                        "explanation": "誤りです。名所などを縮小して庭内に取り入れるのは縮景です。借景は、庭の外にある山や海などの景色を、庭の景色の一部として取り入れる手法です。",
+                        "point": "借景＝外の景色を取り込む、縮景＝縮小して再現する。"
+            },
+            {
+                        "id": "r5b_q03",
+                        "setId": "r5b",
+                        "number": 3,
+                        "category": "garden_style",
+                        "subtopic": "日本庭園の歴史",
+                        "statement": "金閣寺として知られる鹿苑寺の庭園が造られたのは室町時代である。",
+                        "answer": true,
+                        "hint": "金閣寺を建てた足利義満の時代を思い出そう。",
+                        "explanation": "鹿苑寺（金閣寺）の庭園は、室町時代に足利義満が造営した北山殿に由来します。",
+                        "point": "金閣寺＝室町時代・足利義満。"
+            },
+            {
+                        "id": "r5b_q04",
+                        "setId": "r5b",
+                        "number": 4,
+                        "category": "construction",
+                        "subtopic": "垣根",
+                        "statement": "四つ目垣では通常、親柱や間柱に丸太を用い、立子と胴縁には竹を用いる。",
+                        "answer": true,
+                        "hint": "柱は太く丈夫な材、格子の部分は竹、と考えよう。",
+                        "explanation": "四つ目垣は、丸太の親柱・間柱に竹の胴縁を通し、竹の立子を格子状に組んだ垣です。",
+                        "point": "四つ目垣：柱＝丸太、立子・胴縁＝竹。"
+            },
+            {
+                        "id": "r5b_q05",
+                        "setId": "r5b",
+                        "number": 5,
+                        "category": "garden_style",
+                        "subtopic": "飛石の用語",
+                        "statement": "飛石における「ちり」とは、隣り合う石同士の距離のことである。",
+                        "answer": false,
+                        "hint": "石の間隔ではなく、並び方のずれに関する言葉です。",
+                        "explanation": "誤りです。「ちり」は、飛石を一直線に並べず、歩行の中心線から左右へ少しずらして置く、そのずれを指します。石と石の間隔ではありません。",
+                        "point": "ちり＝中心線からの左右のずれ。"
+            },
+            {
+                        "id": "r5b_q06",
+                        "setId": "r5b",
+                        "number": 6,
+                        "category": "garden_style",
+                        "subtopic": "花壇",
+                        "statement": "寄植え花壇は、平らな面に草花を植える平面花壇の一種である。",
+                        "answer": false,
+                        "hint": "草丈の違う草花を組み合わせて高低差を出す花壇です。",
+                        "explanation": "誤りです。寄植え花壇は、草丈の異なる草花を組み合わせて立体感を出す立体花壇です。平面花壇には毛氈花壇や帯状花壇などがあります。",
+                        "point": "寄植え花壇＝立体花壇。"
+            },
+            {
+                        "id": "r5b_q07",
+                        "setId": "r5b",
+                        "number": 7,
+                        "category": "construction",
+                        "subtopic": "器工具",
+                        "statement": "こうがい板（かき板）は、地面を平らにならす作業などに使われる道具である。",
+                        "answer": true,
+                        "hint": "板で土の表面をならす道具を思い浮かべよう。",
+                        "explanation": "こうがい板（かき板）は、地ならしや土の表面を整える作業に使用されます。",
+                        "point": "こうがい板＝地ならし用。"
+            },
+            {
+                        "id": "r5b_q08",
+                        "setId": "r5b",
+                        "number": 8,
+                        "category": "construction",
+                        "subtopic": "芝生",
+                        "statement": "コウライシバを植え付けるのに最も適しているのは、真夏の暑さが厳しい時期である。",
+                        "answer": false,
+                        "hint": "芝が生育を始める暖かくなり始めの時期が適期です。",
+                        "explanation": "誤りです。コウライシバの植付け適期は、生育が始まる春から初夏頃です。猛暑時期や真冬は活着しにくいため避けます。",
+                        "point": "コウライシバの植付けは春〜初夏が適期。"
+            },
+            {
+                        "id": "r5b_q09",
+                        "setId": "r5b",
+                        "number": 9,
+                        "category": "construction",
+                        "subtopic": "池の施工",
+                        "statement": "池の水漏れを防ぐ方法として、コンクリートの袋打ち工法は効果がある。",
+                        "answer": true,
+                        "hint": "袋に入れたコンクリートを敷き詰めて防水層を作ります。",
+                        "explanation": "袋打ち工法は、袋に詰めたコンクリートを池底などに敷き並べる工法で、池の漏水防止に有効です。",
+                        "point": "袋打ち工法＝池の漏水防止。"
+            },
+            {
+                        "id": "r5b_q10",
+                        "setId": "r5b",
+                        "number": 10,
+                        "category": "construction",
+                        "subtopic": "垣根",
+                        "statement": "垣根に使う柱の腐れを防ぐ処理として、表面を焼いたり防腐剤を塗ったりする方法がある。",
+                        "answer": true,
+                        "hint": "地中に埋まる柱は腐りやすいので処理が必要です。",
+                        "explanation": "垣根用柱は土に接して腐りやすいため、表面を焼く焼き杭処理や防腐剤の塗布などの防腐処理が行われます。",
+                        "point": "柱の防腐：焼く・防腐剤を塗る。"
+            },
+            {
+                        "id": "r5b_q11",
+                        "setId": "r5b",
+                        "number": 11,
+                        "category": "construction",
+                        "subtopic": "垣根",
+                        "statement": "建仁寺垣は、割った竹を横向きに重ね合わせて作る垣である。",
+                        "answer": false,
+                        "hint": "建仁寺垣の竹の向きは縦か横か、思い出そう。",
+                        "explanation": "誤りです。建仁寺垣は、割竹を縦に並べて作る遮蔽垣です。竹を水平に重ねる作り方ではありません。",
+                        "point": "建仁寺垣：割竹は縦に並べる。"
+            },
+            {
+                        "id": "r5b_q12",
+                        "setId": "r5b",
+                        "number": 12,
+                        "category": "garden_style",
+                        "subtopic": "つくばい",
+                        "statement": "蹲踞には、どのような場合でも必ず筧が取り付けられている。",
+                        "answer": false,
+                        "hint": "「必ず」という言い方に注意しよう。",
+                        "explanation": "誤りです。筧は水を導く竹筒で蹲踞に設けられることが多いものの、すべての蹲踞に必ず設けられるわけではありません。",
+                        "point": "筧は蹲踞の必須要素ではない。"
+            },
+            {
+                        "id": "r5b_q13",
+                        "setId": "r5b",
+                        "number": 13,
+                        "category": "garden_style",
+                        "subtopic": "石組",
+                        "statement": "石を組むときは、色合いがまったく違う石同士を組み合わせないのが基本とされる。",
+                        "answer": true,
+                        "hint": "庭全体の調和を考えよう。",
+                        "explanation": "石組では、色彩の全く異なる石を組み合わせると調和を欠くため、色調のそろった石を用いることが基本です。",
+                        "point": "石組は石の色調をそろえる。"
+            },
+            {
+                        "id": "r5b_q14",
+                        "setId": "r5b",
+                        "number": 14,
+                        "category": "construction",
+                        "subtopic": "維持管理",
+                        "statement": "サツキツツジの刈込みは、秋に行うのがよいとされている。",
+                        "answer": false,
+                        "hint": "花が終わった直後と、翌年の花芽ができる時期を考えよう。",
+                        "explanation": "誤りです。サツキツツジの刈込みは、花が終わった直後の初夏に行います。秋に刈り込むと翌春に咲く花芽を切り落としてしまいます。",
+                        "point": "サツキの刈込みは花後すぐ。秋は花芽を切るので避ける。"
+            },
+            {
+                        "id": "r5b_q15",
+                        "setId": "r5b",
+                        "number": 15,
+                        "category": "materials",
+                        "subtopic": "肥料・施肥",
+                        "statement": "お礼肥とは、花が終わった後や果実を収穫した後に、樹木へ肥料を与えることを指す。",
+                        "answer": true,
+                        "hint": "花や実で消耗した木への「お礼」と考えよう。",
+                        "explanation": "お礼肥は、開花後や結実・収穫後に、消耗した樹勢を回復させるために施す肥料です。",
+                        "point": "お礼肥＝花後・収穫後の施肥。"
+            },
+            {
+                        "id": "r5b_q16",
+                        "setId": "r5b",
+                        "number": 16,
+                        "category": "construction",
+                        "subtopic": "病害虫",
+                        "statement": "チャドクガの幼虫は、ツバキやサザンカなどの葉を食べて被害を与える。",
+                        "answer": true,
+                        "hint": "ツバキ科の植物につく毒のある毛虫を思い出そう。",
+                        "explanation": "チャドクガの幼虫はツバキ、サザンカなどの葉を食害し、毒毛に触れるとかぶれることがあります。",
+                        "point": "チャドクガ＝ツバキ・サザンカを食害。"
+            },
+            {
+                        "id": "r5b_q17",
+                        "setId": "r5b",
+                        "number": 17,
+                        "category": "materials",
+                        "subtopic": "造園樹木",
+                        "statement": "造園工事で使う樹木は、その地域の植生などを考慮して選ぶのがよい。",
+                        "answer": true,
+                        "hint": "その土地の気候や自然に合った木が育ちやすいです。",
+                        "explanation": "地域の植生や気候に合った樹木を選定すると、活着や生育が良好で、周囲の景観とも調和します。",
+                        "point": "樹木選定は地域の植生を考慮する。"
+            },
+            {
+                        "id": "r5b_q18",
+                        "setId": "r5b",
+                        "number": 18,
+                        "category": "construction",
+                        "subtopic": "玉掛け作業",
+                        "statement": "玉掛け作業では、吊り荷の角などに当て物をしておくのがよい。",
+                        "answer": true,
+                        "hint": "ワイヤーロープが角で傷んだり、荷が傷ついたりしないようにします。",
+                        "explanation": "つり荷の角に当て物をすると、ワイヤーロープの損傷や荷の破損を防ぐことができます。",
+                        "point": "玉掛け：荷の角には当て物。"
+            },
+            {
+                        "id": "r5b_q19",
+                        "setId": "r5b",
+                        "number": 19,
+                        "category": "construction",
+                        "subtopic": "土工事",
+                        "statement": "盛土した土の体積は、締め固める前と後とで変化しない。",
+                        "answer": false,
+                        "hint": "締め固めると土の中の空気が抜けます。",
+                        "explanation": "誤りです。盛土を締め固めると土粒子間の空隙が減るため、体積は締固め前より小さくなります。",
+                        "point": "締固めで土の体積は減少する。"
+            },
+            {
+                        "id": "r5b_q20",
+                        "setId": "r5b",
+                        "number": 20,
+                        "category": "construction",
+                        "subtopic": "コンクリート工事",
+                        "statement": "コンクリート工事の型枠に使う鋼製のせき板は、一度使ったら再利用しない。",
+                        "answer": false,
+                        "hint": "鋼製の型枠は丈夫で、何度も使えるのが利点です。",
+                        "explanation": "誤りです。鋼製せき板は耐久性があり、繰り返し使用できることが利点です。",
+                        "point": "鋼製せき板は繰り返し使用できる。"
+            },
+            {
+                        "id": "r5b_q21",
+                        "setId": "r5b",
+                        "number": 21,
+                        "category": "materials",
+                        "subtopic": "土壌",
+                        "statement": "アカマツがよく育つのは、酸性の土壌である。",
+                        "answer": true,
+                        "hint": "マツはやせた酸性土でも育つ樹木です。",
+                        "explanation": "アカマツは酸性土壌を好み、やせ地でも生育できる樹木です。",
+                        "point": "アカマツ＝酸性土壌が適する。"
+            },
+            {
+                        "id": "r5b_q22",
+                        "setId": "r5b",
+                        "number": 22,
+                        "category": "materials",
+                        "subtopic": "肥料・施肥",
+                        "statement": "肥料の三要素のうち、リン酸は葉肥と呼ばれている。",
+                        "answer": false,
+                        "hint": "葉・花・根のどれに効く成分か整理しよう。",
+                        "explanation": "誤りです。葉肥は窒素です。リン酸は花や実に効くため花肥・実肥と呼ばれ、カリは根肥と呼ばれます。",
+                        "point": "窒素＝葉肥、リン酸＝花肥、カリ＝根肥。"
+            },
+            {
+                        "id": "r5b_q23",
+                        "setId": "r5b",
+                        "number": 23,
+                        "category": "materials",
+                        "subtopic": "花卉",
+                        "statement": "カンナやコスモスは、春の花壇に用いる草花である。",
+                        "answer": false,
+                        "hint": "カンナとコスモスが咲く季節を思い出そう。",
+                        "explanation": "誤りです。カンナは夏花壇、コスモスは秋花壇に用いる草花です。春花壇にはパンジーやチューリップなどが用いられます。",
+                        "point": "カンナ＝夏、コスモス＝秋の花壇。"
+            },
+            {
+                        "id": "r5b_q24",
+                        "setId": "r5b",
+                        "number": 24,
+                        "category": "materials",
+                        "subtopic": "造園樹木",
+                        "statement": "シラカシは、背が高くなる常緑の広葉樹である。",
+                        "answer": true,
+                        "hint": "カシの仲間は冬でも葉を落とさない木です。",
+                        "explanation": "シラカシはブナ科の高木で、常緑広葉樹です。生垣や公園樹などに用いられます。",
+                        "point": "シラカシ＝高木・常緑広葉樹。"
+            },
+            {
+                        "id": "r5b_q25",
+                        "setId": "r5b",
+                        "number": 25,
+                        "category": "construction",
+                        "subtopic": "設計図書",
+                        "statement": "縮尺1:50の設計図では、図面上の10mmは実際の長さで5mにあたる。",
+                        "answer": false,
+                        "hint": "10mmに50を掛けて計算してみよう。",
+                        "explanation": "誤りです。10mm×50＝500mmで、実際の長さは0.5mです。5mではありません。",
+                        "point": "縮尺計算：図面の長さ×縮尺の分母。"
+            },
+            {
+                        "id": "r5b_q26",
+                        "setId": "r5b",
+                        "number": 26,
+                        "category": "law_safety",
+                        "subtopic": "都市公園法",
+                        "statement": "都市公園法関係法令では、国定公園は都市公園に含まれるとされている。",
+                        "answer": false,
+                        "hint": "国定公園を定める法律は都市公園法ではありません。",
+                        "explanation": "誤りです。国定公園は自然公園法に基づく自然公園であり、都市公園法の都市公園には含まれません。",
+                        "point": "国定公園＝自然公園法、都市公園ではない。"
+            },
+            {
+                        "id": "r5b_q27",
+                        "setId": "r5b",
+                        "number": 27,
+                        "category": "law_safety",
+                        "subtopic": "自然公園法",
+                        "statement": "自然公園法関係法令の目的には、優れた自然の風景地を守り、その利用を進めることで国民の保健・休養・教化に役立て、生物多様性の確保に寄与することが含まれる。",
+                        "answer": true,
+                        "hint": "保護と利用の両方を目的とする法律です。",
+                        "explanation": "自然公園法は、優れた自然の風景地の保護と利用の増進を図り、国民の保健、休養及び教化に資するとともに、生物の多様性の確保に寄与することを目的としています。",
+                        "point": "自然公園法＝保護＋利用＋生物多様性。"
+            },
+            {
+                        "id": "r5b_q28",
+                        "setId": "r5b",
+                        "number": 28,
+                        "category": "law_safety",
+                        "subtopic": "都市公園法",
+                        "statement": "都市公園法関係法令では、自然生態園は修景施設に分類される。",
+                        "answer": false,
+                        "hint": "自然を学ぶための施設は、どの分類に入るか考えよう。",
+                        "explanation": "誤りです。自然生態園は、植物園や動物園などとともに教養施設に分類されます。修景施設は植栽や花壇、噴水などです。",
+                        "point": "自然生態園＝教養施設。修景施設は植栽・花壇など。"
+            },
+            {
+                        "id": "r5b_q29",
+                        "setId": "r5b",
+                        "number": 29,
+                        "category": "law_safety",
+                        "subtopic": "労働安全衛生",
+                        "statement": "労働安全衛生法関係法令では、高さ2m以上の場所（作業床の端や開口部などを除く）で作業床を設けることが難しい場合、事業者は防網を張ったり労働者に墜落制止用器具を使わせたりするなど、墜落の危険を防ぐ措置を取らなければならない。",
+                        "answer": true,
+                        "hint": "高所作業での墜落防止措置を思い出そう。",
+                        "explanation": "高さ2m以上の箇所で作業床を設けることが困難なときは、防網の設置や墜落制止用器具の使用など、墜落防止措置を講じることが事業者に義務付けられています。",
+                        "point": "2m以上で作業床が困難なら防網・墜落制止用器具など。"
+            },
+            {
+                        "id": "r5b_q30",
+                        "setId": "r5b",
+                        "number": 30,
+                        "category": "law_safety",
+                        "subtopic": "労働安全衛生",
+                        "statement": "労働安全衛生法関係法令では、脚立の脚と水平面との角度は75°以下にすることとされている。",
+                        "answer": true,
+                        "hint": "脚立を開きすぎると不安定になります。",
+                        "explanation": "脚立は、脚と水平面との角度を75°以下に保つことで、安定して安全に使用できます。",
+                        "point": "脚立の角度は75°以下。"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "桂離宮庭園は、大きな池を中心に園路を巡らせ、橋や茶屋などを配して歩きながら鑑賞する池泉回遊式庭園の代表例である。",
+                        "hint": "池を巡る園路と、歩くにつれて変わる眺めを思い浮かべよう。",
+                        "id": "r6a_q01",
+                        "number": 1,
+                        "point": "桂離宮＝池泉回遊式。座って眺める庭ではなく、巡って楽しむ庭と覚える。",
+                        "setId": "r6a",
+                        "statement": "桂離宮の庭は、池の周囲を歩きながら景色の移り変わりを楽しむ池泉回遊式に分類される。",
+                        "subtopic": "日本庭園の様式"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "龍安寺方丈庭園は枯山水の代表例で、白砂を敷き詰めた平庭に石を配し、水を使わずに山水の景色を抽象的に表現している。",
+                        "hint": "白砂と石組だけの、あの有名な石庭を思い出そう。",
+                        "id": "r6a_q02",
+                        "number": 2,
+                        "point": "龍安寺石庭＝枯山水。池や流れがないことが決め手。",
+                        "setId": "r6a",
+                        "statement": "龍安寺の方丈庭園は、水を用いずに石や白砂で自然の景色を象徴的に表した庭である。",
+                        "subtopic": "日本庭園の様式"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "誤りは様式の取り違えである。フランス式庭園は平坦な土地に幾何学的な模様を描く平面幾何学式庭園で、斜面にテラス（段）を重ねるテラス式庭園はイタリア式庭園である。",
+                        "hint": "ヴェルサイユ宮殿の庭は平らか、斜面か。テラス式はどこの国か考えよう。",
+                        "id": "r6a_q03",
+                        "number": 3,
+                        "point": "フランス＝平面幾何学、イタリア＝テラス式（丘陵地）。国と地形をセットで覚える。",
+                        "setId": "r6a",
+                        "statement": "フランス式庭園は別名テラス式庭園とも呼ばれ、丘陵の斜面を利用して段状に造られるのが特徴である。",
+                        "subtopic": "西洋庭園の様式"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "誤りは役木の名称である。石灯籠の火口にかかるように手前に植える木は灯障りの木という。正真木は庭の景の中心となる主木で、マツやモッコクなどの常緑高木が用いられる。",
+                        "hint": "正真木は庭のどこに植える主役の木だったか思い出そう。",
+                        "id": "r6a_q04",
+                        "number": 4,
+                        "point": "正真木＝庭の中心の主木。灯籠の手前は灯障りの木、脇や後ろは燈籠控えの木。",
+                        "setId": "r6a",
+                        "statement": "石灯籠の前面に植えて景色に趣を添える役木のことを、正真木と呼ぶ。",
+                        "subtopic": "役木"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "飛石のちり（ちり高）は、地盤面から石の天端までの、地上に現れている高さをいう。地中に埋まった部分や石全体の厚さとは区別する。",
+                        "hint": "石全体の厚さではなく、見えている部分に注目しよう。",
+                        "id": "r6a_q05",
+                        "number": 5,
+                        "point": "ちり＝地盤から上に出た高さ。敷石は約3cm、縁石・ごろた石は約5cmが目安。",
+                        "setId": "r6a",
+                        "statement": "飛石でいう「ちり」とは、石が地面からどれだけ顔を出しているか、その高さのことである。",
+                        "subtopic": "石工事・飛石"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "誤りは「同じ」という点である。蹲踞の役石は前石・手燭石・湯桶石の3つであるのに対し、縁先手水鉢の役石は蟄石（かがみいし）・水汲み石・清浄石・水揚げ石などであり、組み合わせが異なる。",
+                        "hint": "蹲踞はかがんで、縁先手水鉢は立って使う。添える石の役割も違うはず。",
+                        "id": "r6a_q06",
+                        "number": 6,
+                        "point": "蹲踞＝前石・手燭石・湯桶石。縁先手水鉢とは役石が別物。",
+                        "setId": "r6a",
+                        "statement": "蹲踞に添える役石と、縁先手水鉢に添える役石は、同じ組み合わせである。",
+                        "subtopic": "蹲踞と手水鉢"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤りは材料である。シュロ縄はシュロ（棕櫚）の葉鞘の繊維をより合わせて作る。スギ皮を編んだものは杉皮縄などと呼ばれ、別の縄である。",
+                        "hint": "名前のとおり、材料はシュロの何か。スギ皮の縄には別の名前がある。",
+                        "id": "r6a_q07",
+                        "number": 7,
+                        "point": "シュロ縄＝シュロの繊維。水に強く、根巻きや支柱の結束に使われる。",
+                        "setId": "r6a",
+                        "statement": "造園で使われるシュロ縄は、スギの樹皮をより合わせて作った縄である。",
+                        "subtopic": "造園材料・縄"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "誤りは高さをそろえる点である。手燭石は湯桶石よりも高く据えるのが約束で、湯桶石は前石よりやや高く、手燭石より低くする。役石ごとに高さに段差をつける。",
+                        "hint": "手燭（明かり）と湯桶、どちらを高く置くと使いやすいか考えよう。",
+                        "id": "r6a_q08",
+                        "number": 8,
+                        "point": "役石の高さは手燭石＞湯桶石＞前石の順。同じ高さにはしない。",
+                        "setId": "r6a",
+                        "statement": "蹲踞を据え付けるとき、手燭石と湯桶石は天端の高さをそろえて設置するのがよい。",
+                        "subtopic": "蹲踞の役石"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "ノシバは暖地型の芝で、春先に萌芽して生育が始まるため、この時期に植付けると活着しやすい。真夏や休眠期の冬は避けるのが一般的である。",
+                        "hint": "暖地型芝草が芽吹く季節はいつか考えよう。",
+                        "id": "r6a_q09",
+                        "number": 9,
+                        "point": "ノシバの植付け適期は春先。生育開始に合わせると根付きがよい。",
+                        "setId": "r6a",
+                        "statement": "ノシバを張る作業は、一般に生育が始まる春先に行うのが適している。",
+                        "subtopic": "芝生の植付け"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "振るいは根鉢の土を落として植え込む方法、追い掘り（たぐり掘り）は太い根を切らずに先端までたぐって掘る方法、揚げ巻きは掘り上げた根鉢を縄で巻き締める作業で、いずれも樹木の掘り取りに関わる方法である。",
+                        "hint": "根鉢の扱い方による掘り取り方法の分類を思い出そう。",
+                        "id": "r6a_q10",
+                        "number": 10,
+                        "point": "掘り取りは根巻き（土付け）・振るい・追い掘り・凍土法などが基本。揚げ巻きは根鉢の巻き締め。",
+                        "setId": "r6a",
+                        "statement": "揚げ巻き、振るい、追い掘りは、いずれも樹木を掘り取る際の方法やその関連作業である。",
+                        "subtopic": "樹木の掘り取り"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "植栽土壌では、透水性と保水性、通気性などの物理性がまず重要である。肥料分は多すぎると根を傷めることもあり、必要に応じて後から補うことができる。",
+                        "hint": "根が呼吸し、水分を吸える環境かどうかが先決。",
+                        "id": "r6a_q11",
+                        "number": 11,
+                        "point": "土づくりは物理性（透水・保水・通気）が優先。肥料は後から足せる。",
+                        "setId": "r6a",
+                        "statement": "植栽に使う土は、肥料分がたっぷり含まれていることよりも、水はけと水持ちのバランスがよいことが大切である。",
+                        "subtopic": "植栽と土壌"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤りは割る方向である。竹は末口側から割るのが原則で、元口側から割ると割れ目が偏りやすい。木は元から、竹は末から割るという「木元竹末」が目安になる。",
+                        "hint": "「木元竹末（きもとたけうら）」という言葉を思い出そう。",
+                        "id": "r6a_q12",
+                        "number": 12,
+                        "point": "竹割りは末口から。竹割り器も末口に当てて押し下げる。",
+                        "setId": "r6a",
+                        "statement": "丸竹を縦に割るときは、末口側からよりも元口（根元）側から割り始めるほうがよい。",
+                        "subtopic": "竹材の加工"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "樹高は樹冠の頂端から地際までの垂直高であり、一部突出した枝（徒長枝など）やその先端は含めないと定められている。枝張でも同様に突出した枝は除く。",
+                        "hint": "徒長枝のような例外的な枝で規格が決まってよいか考えよう。",
+                        "id": "r6a_q13",
+                        "number": 13,
+                        "point": "樹高＝樹冠頂端から地際まで。突出枝は含めない。",
+                        "setId": "r6a",
+                        "statement": "樹高を測るときは、樹冠から一本だけ飛び出している枝は高さに含めない。",
+                        "subtopic": "樹木の規格寸法"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤りは薬剤の種類である。アブラムシは害虫なので、駆除には殺虫剤を用いる。殺菌剤は病気の原因である菌類を防除するための薬剤である。",
+                        "hint": "アブラムシは菌ではなく虫。薬剤の種類を取り違えていないか。",
+                        "id": "r6a_q14",
+                        "number": 14,
+                        "point": "虫には殺虫剤、病気（菌）には殺菌剤。対象と薬剤を対応させる。",
+                        "setId": "r6a",
+                        "statement": "アブラムシ類を退治するには、殺菌剤を散布するのがよい。",
+                        "subtopic": "病害虫の防除"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "切詰剪定は枝の途中で切り詰める方法で、外芽の先で切れば、その外芽から外向きに枝が伸び、樹形が自然に広がる。内芽で切ると枝が内側へ向かい、込み合いの原因になる。",
+                        "hint": "切り口の先にある芽が、次に伸びる枝の方向を決める。",
+                        "id": "r6a_q15",
+                        "number": 15,
+                        "point": "切詰剪定は外芽の先で切る。芽の向き＝次に伸びる枝の向き。",
+                        "setId": "r6a",
+                        "statement": "切詰剪定では、一般に外向きの芽のすぐ先で切ると、枝を自然な方向へ伸ばしやすい。",
+                        "subtopic": "剪定の方法"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤りは発生回数である。アメリカシロヒトリは一般に年2回（地域により3回）発生し、初夏と晩夏ごろに幼虫が巣網を作って葉を食害する。",
+                        "hint": "初夏と夏の終わりごろ、巣網を見かける時期は一度だけか思い出そう。",
+                        "id": "r6a_q16",
+                        "number": 16,
+                        "point": "アメリカシロヒトリは年2回発生。巣網のうちに枝ごと切り取るのが防除の基本。",
+                        "setId": "r6a",
+                        "statement": "アメリカシロヒトリは、一般に年に1回だけ発生する害虫である。",
+                        "subtopic": "害虫の発生"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤りは剪定時期である。春に開花する灌木は前年の夏から秋に花芽を形成するため、秋に剪定すると花芽を切り落としてしまう。剪定は花が終わった直後（春から初夏）に行うのが適している。",
+                        "hint": "春咲きの木の花芽はいつできるか。秋に切ると何を落としてしまうか。",
+                        "id": "r6a_q17",
+                        "number": 17,
+                        "point": "春咲き灌木の剪定は花後すぐ。秋剪定は花芽を落とすので避ける。",
+                        "setId": "r6a",
+                        "statement": "春に花を咲かせる灌木類は、秋に剪定するのが最も適している。",
+                        "subtopic": "剪定の時期"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤りは使用を認める点である。キンクしたワイヤロープは強度が大きく低下し、荷の重さにかかわらず玉掛け用具として使用してはならない。点検で異常があれば直ちに交換する。",
+                        "hint": "ワイヤロープの使用禁止基準に、キンクは含まれていたか思い出そう。",
+                        "id": "r6a_q18",
+                        "number": 18,
+                        "point": "キンクしたワイヤロープは使用禁止。荷が軽くても例外はない。",
+                        "setId": "r6a",
+                        "statement": "キンク（よじれ）が生じた玉掛け用ワイヤロープでも、つる荷が軽ければそのまま使ってよい。",
+                        "subtopic": "玉掛け・ワイヤロープ"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "盛土は自重や雨などで沈下・締固まるため、仕上がり高さが計画どおりになるよう、あらかじめ余分に高く盛っておくことを余盛りという。",
+                        "hint": "盛った土は時間とともに締まって下がる。その分を先に見込む。",
+                        "id": "r6a_q19",
+                        "number": 19,
+                        "point": "余盛り＝沈下分を見込んで計画高より余分に盛ること。",
+                        "setId": "r6a",
+                        "statement": "余盛りとは、盛土をするときに、沈下などを見込んで計画の高さより余分に土を盛っておくことをいう。",
+                        "subtopic": "土工事・盛土"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤りは乾燥させる点である。コンクリートはセメントと水の水和反応で硬化するため、急激に乾燥するとひび割れや強度不足の原因になる。夏季は散水やシートで湿潤に保つ養生が特に重要である。",
+                        "hint": "コンクリートは水と反応して固まる。水分が抜けるとどうなるか。",
+                        "id": "r6a_q20",
+                        "number": 20,
+                        "point": "コンクリートは乾燥厳禁。打設後は湿潤養生で水分を保つ。",
+                        "setId": "r6a",
+                        "statement": "夏場にコンクリートを打設した場合は、早く固まるよう急激に乾燥させるほうがよい。",
+                        "subtopic": "コンクリート施工"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤りは季節である。サルビアやケイトウは夏から秋に開花する一年草で、夏花壇に用いられる。春花壇の代表はパンジー、チューリップ、デージーなどである。",
+                        "hint": "サルビアやケイトウが花壇で見頃になる季節を思い出そう。",
+                        "id": "r6a_q21",
+                        "number": 21,
+                        "point": "サルビア・ケイトウ＝夏花壇。春花壇はパンジーやチューリップ。",
+                        "setId": "r6a",
+                        "statement": "サルビアやケイトウは、春花壇に用いられる草花である。",
+                        "subtopic": "花壇の草花"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "シャガ、シバザクラ、オダマキはいずれも宿根草（多年草）で、地上部が枯れても根や地下茎が残り、翌年再び芽を出して生育・開花する。",
+                        "hint": "一年で枯れて終わる一年草か、根が残って翌年も出るか考えよう。",
+                        "id": "r6a_q22",
+                        "number": 22,
+                        "point": "宿根草は毎年芽吹く多年草。シャガ・シバザクラ・オダマキはその例。",
+                        "setId": "r6a",
+                        "statement": "シャガ、シバザクラ、オダマキは、いずれも毎年芽を出して育つ宿根草である。",
+                        "subtopic": "宿根草"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤りは葉の色である。シラカンバは秋に葉が黄色く色づく黄葉樹であり、赤く紅葉する樹木ではない。紅葉の代表はモミジやドウダンツツジなどである。",
+                        "hint": "白い幹と、秋の葉の色の組み合わせを思い浮かべよう。",
+                        "id": "r6a_q23",
+                        "number": 23,
+                        "point": "シラカンバは黄葉。赤い紅葉と黄葉を取り違えない。",
+                        "setId": "r6a",
+                        "statement": "シラカンバの葉は、秋になると赤く色づく。",
+                        "subtopic": "樹木の紅葉"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤りは砂利を含む点である。モルタルはセメントと砂と水を練り混ぜたもので、砂利（粗骨材）は含まない。セメント・砂・砂利・水を混ぜたものはコンクリートである。",
+                        "hint": "砂利が入るのはモルタルか、コンクリートか。",
+                        "id": "r6a_q24",
+                        "number": 24,
+                        "point": "モルタル＝セメント＋砂＋水。砂利が入るとコンクリート。",
+                        "setId": "r6a",
+                        "statement": "モルタルは、セメントと砂と砂利を練り混ぜて作る材料である。",
+                        "subtopic": "モルタルとコンクリート"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "縮尺1：100は実寸を100分の1に縮めた図面なので、図面上の10mmは10mm×100＝1000mm、すなわち実際の1mに当たる。",
+                        "hint": "10mmを100倍すると何mmになるか計算してみよう。",
+                        "id": "r6a_q25",
+                        "number": 25,
+                        "point": "実寸＝図面寸法×縮尺の分母。1：100では10mm＝1m。",
+                        "setId": "r6a",
+                        "statement": "縮尺1：100の設計図では、図面上の10mmは実際の1mに当たる。",
+                        "subtopic": "設計図の縮尺"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤りは根拠法である。国立公園・国定公園は自然公園法に基づいて指定される自然公園であり、都市公園法は都市公園の設置・管理に関する法律である。",
+                        "hint": "国立公園を管轄する法律は、都市公園法とは別にある。",
+                        "id": "r6a_q26",
+                        "number": 26,
+                        "point": "国立・国定公園＝自然公園法。都市公園＝都市公園法。",
+                        "setId": "r6a",
+                        "statement": "国立公園や国定公園は、都市公園法に基づいて設置された自然公園である。",
+                        "subtopic": "公園に関する法規"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "都市公園の公園施設は、園路・広場、修景施設、休養施設、遊戯施設、運動施設、教養施設などに分類され、動物園・植物園は教養施設に含まれる。",
+                        "hint": "公園施設の分類で、学びや観賞に関わる施設は何と呼ばれたか。",
+                        "id": "r6a_q27",
+                        "number": 27,
+                        "point": "動物園・植物園＝教養施設。公園施設の分類を押さえる。",
+                        "setId": "r6a",
+                        "statement": "都市公園法関係法令では、動物園や植物園は教養施設に分類される。",
+                        "subtopic": "都市公園の施設"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "国営公園には、広域のレクリエーション需要に応えるもののほか、我が国固有の優れた文化的資産の保存及び活用を図るために設置されるものもあり、法令に定められている。",
+                        "hint": "国営公園の設置目的は一つではなく、複数定められている。",
+                        "id": "r6a_q28",
+                        "number": 28,
+                        "point": "国営公園の目的には文化的資産の保存・活用も含まれる。",
+                        "setId": "r6a",
+                        "statement": "都市公園法関係法令では、国営公園の中には、日本固有の優れた文化的資産の保存と活用を目的に設置されるものもある。",
+                        "subtopic": "国営公園"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "最大積載量1トン未満の不整地運搬車の運転業務（道路上を走行させる運転を除く）は、労働安全衛生法関係法令で特別教育の対象とされている。1トン以上では技能講習が必要になる。",
+                        "hint": "小型の建設機械でも、運転には教育や資格が要るものが多い。",
+                        "id": "r6a_q29",
+                        "number": 29,
+                        "point": "不整地運搬車は1トン未満＝特別教育、1トン以上＝技能講習。",
+                        "setId": "r6a",
+                        "statement": "労働安全衛生法関係法令では、最大積載量1トン未満の不整地運搬車の運転（道路上を走行させる場合を除く）には、特別教育が必要である。",
+                        "subtopic": "労働安全衛生・特別教育"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "脚立の天板に乗ると重心が高くなり、転倒・墜落の危険が大きいため、天板に乗って作業してはならない。作業は天板より下の踏み面に乗り、体を脚立の内側に保つ。",
+                        "hint": "天板に立つと、脚立はバランスを崩しやすく転倒の危険が高い。",
+                        "id": "r6a_q30",
+                        "number": 30,
+                        "point": "脚立の天板乗りは禁止。墜落防止の基本ルール。",
+                        "setId": "r6a",
+                        "statement": "脚立を使うときは、最上部の天板の上に乗って作業してはならない。",
+                        "subtopic": "脚立の安全使用"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。3本の樹木を不等辺三角形に配置する「三本植え」は配植の基本形で、木同士が重なって見えにくく、自然なバランスが得られます。",
+                        "hint": "3本の木をどう置くと自然に見えるか考えてみましょう。",
+                        "id": "r6b_q01",
+                        "number": 1,
+                        "point": "三本植えは不等辺三角形が基本。",
+                        "setId": "r6b",
+                        "statement": "樹木を3本植えるとき、それぞれの間隔が異なる三角形になるよう配置するのは、配植の基本的な形のひとつである。",
+                        "subtopic": "配植"
+            },
+            {
+                        "answer": false,
+                        "category": "garden_style",
+                        "explanation": "誤り。借景は庭園の外にある山や海などの景色を庭の一部として取り込む技法、縮景は各地の名所や風景を縮小して庭の中に再現する技法で、両者は異なる技法です。",
+                        "hint": "「借りる景色」と「縮めた景色」、それぞれ何をする技法でしょう。",
+                        "id": "r6b_q02",
+                        "number": 2,
+                        "point": "借景＝外の景色を取り込む、縮景＝名所を縮小して再現する。",
+                        "setId": "r6b",
+                        "statement": "借景と縮景は、どちらも同じ造園の技法を表す言葉である。",
+                        "subtopic": "庭園手法"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。枯山水は水を使わず、石組みや砂紋などで山水の景色を象徴的に表現する日本庭園の様式です。",
+                        "hint": "龍安寺の石庭を思い浮かべてみましょう。",
+                        "id": "r6b_q03",
+                        "number": 3,
+                        "point": "枯山水＝水なしで石・砂により山水を表現。",
+                        "setId": "r6b",
+                        "statement": "水を用いず、石や砂などによって山や水の風景を表す庭園の様式を枯山水という。",
+                        "subtopic": "庭園様式"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。境栽花壇（ボーダー花壇）は、通路や塀、建物などの境界に沿って細長く造られる花壇です。",
+                        "hint": "「境」に「栽」える花壇です。",
+                        "id": "r6b_q04",
+                        "number": 4,
+                        "point": "境栽花壇＝通路・塀沿いの細長い花壇。",
+                        "setId": "r6b",
+                        "statement": "境栽花壇とは、園路や塀などに沿って細長く造られる花壇のことである。",
+                        "subtopic": "花壇"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。毛せん花壇や沈床花壇は、幾何学的な形を基本とする整形式（フォーマル）の花壇に分類されます。",
+                        "hint": "幾何学的な形や左右対称が特徴の花壇形式です。",
+                        "id": "r6b_q05",
+                        "number": 5,
+                        "point": "毛せん花壇・沈床花壇＝整形式の花壇。",
+                        "setId": "r6b",
+                        "statement": "毛せん花壇や沈床花壇は、一般に整形式の花壇に分類される。",
+                        "subtopic": "花壇"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。蹲踞（つくばい）は手水鉢を中心に、前石、湯桶石、手燭石などを配して構成される茶庭の施設です。",
+                        "hint": "茶庭で手を清めるための石の組み合わせです。",
+                        "id": "r6b_q06",
+                        "number": 6,
+                        "point": "蹲踞＝手水鉢＋前石・湯桶石・手燭石。",
+                        "setId": "r6b",
+                        "statement": "蹲踞は、手水鉢を中心として前石・湯桶石・手燭石などを組み合わせて構成される。",
+                        "subtopic": "蹲踞"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。ヘッジトリマーは往復する刃で生垣や刈込み物の表面を刈りそろえるための機械です。",
+                        "hint": "「ヘッジ」は英語で生垣のことです。",
+                        "id": "r6b_q07",
+                        "number": 7,
+                        "point": "ヘッジトリマー＝生垣の刈込み用機械。",
+                        "setId": "r6b",
+                        "statement": "ヘッジトリマーは、生垣などを刈り込むために使う機械である。",
+                        "subtopic": "道具・機械"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤り。四つ目垣は一般に細い丸竹を縦横に組んで格子状に作ります。割竹を密に並べて作るのは建仁寺垣などです。",
+                        "hint": "四つ目垣の格子は、細い竹をそのまま使っています。",
+                        "id": "r6b_q08",
+                        "number": 8,
+                        "point": "四つ目垣＝丸竹の格子。割竹を使うのは建仁寺垣など。",
+                        "setId": "r6b",
+                        "statement": "四つ目垣は、一般に竹を割ったものを組んで作られる。",
+                        "subtopic": "竹垣"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤り。ノシバの植付け適期は春から初夏頃で、真夏は高温と乾燥で活着が悪くなるため避けます。",
+                        "hint": "植えたばかりの芝は乾燥に弱いことを考えましょう。",
+                        "id": "r6b_q09",
+                        "number": 9,
+                        "point": "ノシバの植付けは春〜初夏が適期、真夏は避ける。",
+                        "setId": "r6b",
+                        "statement": "ノシバを植え付ける時期としては、真夏が適している。",
+                        "subtopic": "芝生"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "正しい。りん酸は開花や結実を促すため、花肥・実肥と呼ばれます。窒素は葉肥、カリは根肥と呼ばれます。",
+                        "hint": "窒素は葉肥、カリは根肥。ではりん酸は？",
+                        "id": "r6b_q10",
+                        "number": 10,
+                        "point": "りん酸＝花肥・実肥、窒素＝葉肥、カリ＝根肥。",
+                        "setId": "r6b",
+                        "statement": "りん酸を含む肥料は、花や実の付きをよくすることから「花肥」「実肥」とも呼ばれる。",
+                        "subtopic": "肥料"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤り。布掛け支柱は、街路樹など狭い場所や支柱を広く立てられない場所で主に使われます。広い場所の独立樹には鳥居型支柱や八掛け支柱などが使われます。",
+                        "hint": "支柱を広げて立てる余裕がない場所で使う方法です。",
+                        "id": "r6b_q11",
+                        "number": 11,
+                        "point": "布掛け支柱＝狭い場所・街路樹向き。",
+                        "setId": "r6b",
+                        "statement": "布掛け支柱は、主に広々とした場所に植えられた独立樹を支えるために使われる。",
+                        "subtopic": "支柱"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。竹を割る場合は末口（細い先端側）から割ると、割れ目がまっすぐ進みやすく、きれいに割れます。",
+                        "hint": "竹の繊維の向きと、割れ目の進み方を考えましょう。",
+                        "id": "r6b_q12",
+                        "number": 12,
+                        "point": "竹は末口側から割る。",
+                        "setId": "r6b",
+                        "statement": "竹を縦に割るときは、太い元口側からよりも細い末口側から割る方がよい。",
+                        "subtopic": "竹の加工"
+            },
+            {
+                        "answer": true,
+                        "category": "garden_style",
+                        "explanation": "正しい。踏分石は飛石が分岐する地点に据える、やや大きめの石で、進む方向を踏み分けるための石です。",
+                        "hint": "「踏み分ける」＝進む方向を選ぶ場所の石です。",
+                        "id": "r6b_q13",
+                        "number": 13,
+                        "point": "踏分石＝飛石の分岐点の石。",
+                        "setId": "r6b",
+                        "statement": "踏分石とは、飛石の道が分かれる地点に据えられる石のことである。",
+                        "subtopic": "飛石"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。カイガラムシ類は成虫になると殻に覆われて薬剤が効きにくいため、孵化直後の幼虫の時期に駆除するのが効果的です。",
+                        "hint": "成虫は硬い殻に覆われていて薬が効きにくくなります。",
+                        "id": "r6b_q14",
+                        "number": 14,
+                        "point": "カイガラムシ駆除は孵化直後の幼虫期が適期。",
+                        "setId": "r6b",
+                        "statement": "カイガラムシ類を駆除するには、卵から孵化して間もない時期に行うのがよい。",
+                        "subtopic": "病害虫防除"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤り。ドウダンツツジは前年に伸びた枝に花芽を付け、翌年の春に開花します。その年に伸びた枝に花芽を付けてその年に咲くのは、夏に開花する樹木などに見られる性質です。",
+                        "hint": "ドウダンツツジの花が咲く季節を思い出しましょう。",
+                        "id": "r6b_q15",
+                        "number": 15,
+                        "point": "ドウダンツツジ＝前年枝に花芽、翌春に開花。",
+                        "setId": "r6b",
+                        "statement": "ドウダンツツジは、その年に伸びた枝の先に花芽を付け、その年のうちに花を咲かせる。",
+                        "subtopic": "樹木の花芽"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤り。夏季剪定は徒長枝を除いたり樹形を軽く整えたりする弱い剪定です。枝を大きく切り取る強い剪定は、休眠期の冬季剪定で行います。",
+                        "hint": "生長中の夏に強い剪定をすると木が弱ります。",
+                        "id": "r6b_q16",
+                        "number": 16,
+                        "point": "夏季剪定＝軽い剪定、強い剪定は冬季に行う。",
+                        "setId": "r6b",
+                        "statement": "夏季剪定とは、枝を大きく切り取って樹形を大きく変える強い剪定のことである。",
+                        "subtopic": "剪定"
+            },
+            {
+                        "answer": false,
+                        "category": "construction",
+                        "explanation": "誤り。お礼肥は開花後に、消耗した樹勢を回復させるために与える肥料です。寒肥は冬季の休眠期に与える元肥で、お礼肥とは別のものです。",
+                        "hint": "「お礼」は花を咲かせた後、「寒」は冬のことです。",
+                        "id": "r6b_q17",
+                        "number": 17,
+                        "point": "お礼肥＝開花後、寒肥＝冬季の元肥。",
+                        "setId": "r6b",
+                        "statement": "お礼肥は寒肥とも呼ばれ、花が咲く前に与える肥料である。",
+                        "subtopic": "施肥"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "正しい。吊り角度が大きいほどワイヤロープにかかる張力が増すため、安全に吊れる荷重（安全荷重）は小さくなります。",
+                        "hint": "ロープを開いて吊るほど、ロープにかかる力はどうなるでしょう。",
+                        "id": "r6b_q18",
+                        "number": 18,
+                        "point": "吊り角度が大きいほど安全荷重は小さくなる。",
+                        "setId": "r6b",
+                        "statement": "玉掛けに使うワイヤロープで安全に吊れる荷重は、吊り角度の大きさによって変わる。",
+                        "subtopic": "玉掛け"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。段切りは傾斜地に盛土をする際、地山の斜面を階段状に切り取り、盛土とのなじみをよくして滑りを防ぐ方法です。",
+                        "hint": "盛土が斜面を滑り落ちないようにする工夫です。",
+                        "id": "r6b_q19",
+                        "number": 19,
+                        "point": "段切り＝盛土前に斜面を階段状に切る。",
+                        "setId": "r6b",
+                        "statement": "段切りとは、傾斜地に盛土をするとき、その斜面を階段状に切り取ることをいう。",
+                        "subtopic": "土工"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。造園工事における附帯工事には、コンクリート工事のほか、配管工事や電気工事などが含まれます。",
+                        "hint": "植栽や石組み以外に、園路の基礎などで行う工事です。",
+                        "id": "r6b_q20",
+                        "number": 20,
+                        "point": "附帯工事＝コンクリート・配管・電気工事など。",
+                        "setId": "r6b",
+                        "statement": "造園工事の附帯工事には、コンクリート工事も含まれる。",
+                        "subtopic": "附帯工事"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤り。キンセンカは秋まきの一年草で、冬から春にかけて花壇で用いられます。夏花壇にはサルビアやマリーゴールドなどが使われます。",
+                        "hint": "キンセンカは秋に種をまき、寒い時期に花を咲かせます。",
+                        "id": "r6b_q21",
+                        "number": 21,
+                        "point": "キンセンカ＝冬〜春の花壇草花。",
+                        "setId": "r6b",
+                        "statement": "キンセンカは、夏の花壇に用いられる草花である。",
+                        "subtopic": "花壇草花"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "正しい。ジャーマンアイリス、キキョウ、キクはいずれも根や地下茎が残って毎年芽を出す宿根草（多年草）です。",
+                        "hint": "毎年根が残って芽を出す草花かどうかを考えましょう。",
+                        "id": "r6b_q22",
+                        "number": 22,
+                        "point": "ジャーマンアイリス・キキョウ・キク＝宿根草。",
+                        "setId": "r6b",
+                        "statement": "ジャーマンアイリス、キキョウ、キクはいずれも宿根草である。",
+                        "subtopic": "宿根草"
+            },
+            {
+                        "answer": false,
+                        "category": "materials",
+                        "explanation": "誤り。pH7が中性で、7より小さいと酸性、大きいとアルカリ性です。pH3の土壌は強い酸性の土壌です。",
+                        "hint": "pH7が中性で、数値が小さいほどどうなるでしょう。",
+                        "id": "r6b_q23",
+                        "number": 23,
+                        "point": "pH7未満＝酸性、pH7＝中性、pH7超＝アルカリ性。",
+                        "setId": "r6b",
+                        "statement": "pH値が3の土壌は、アルカリ性の土壌である。",
+                        "subtopic": "土壌"
+            },
+            {
+                        "answer": true,
+                        "category": "materials",
+                        "explanation": "正しい。稲田御影、三州御影、伊勢御影はいずれも花崗岩で、産地名を冠して「○○御影」と呼ばれます。",
+                        "hint": "「御影石」という呼び名の由来を考えましょう。",
+                        "id": "r6b_q24",
+                        "number": 24,
+                        "point": "○○御影＝花崗岩の石材名。",
+                        "setId": "r6b",
+                        "statement": "稲田御影、三州御影、伊勢御影はいずれも花崗岩の一種である。",
+                        "subtopic": "石材"
+            },
+            {
+                        "answer": true,
+                        "category": "construction",
+                        "explanation": "正しい。植栽図において低木の形状寸法は樹高と葉張りで示されます。高木の場合は幹周、樹高、葉張りで示されます。",
+                        "hint": "高木では幹周も示しますが、低木ではどうでしょう。",
+                        "id": "r6b_q25",
+                        "number": 25,
+                        "point": "低木＝樹高＋葉張り、高木＝幹周＋樹高＋葉張り。",
+                        "setId": "r6b",
+                        "statement": "植栽図では、低木の大きさは一般に樹高と葉張りによって示される。",
+                        "subtopic": "植栽図"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤り。自然公園法は、優れた自然の風景地を保護するとともに、その利用の増進を図ることも目的としています。",
+                        "hint": "国立公園は「守る」だけでなく、人に親しんでもらう場でもあります。",
+                        "id": "r6b_q26",
+                        "number": 26,
+                        "point": "自然公園法の目的＝保護と利用の増進の両方。",
+                        "setId": "r6b",
+                        "statement": "自然公園法関係法令の目的は優れた自然の風景地を守ることであり、その利用を進めることは目的に含まれない。",
+                        "subtopic": "自然公園法"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤り。休憩所は休養施設に分類されます。修景施設は花壇、噴水、彫像など、景観を美しくするための施設です。",
+                        "hint": "休憩所は「景色を飾る」施設か「休む」施設か考えましょう。",
+                        "id": "r6b_q27",
+                        "number": 27,
+                        "point": "休憩所＝休養施設、修景施設＝花壇・噴水・彫像など。",
+                        "setId": "r6b",
+                        "statement": "都市公園法関係法令では、都市公園の中の休憩所は修景施設に分類される。",
+                        "subtopic": "都市公園法"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤り。街区公園は住区基幹公園に分類されます。都市基幹公園に含まれるのは総合公園と運動公園です。",
+                        "hint": "街区公園は身近な小さい公園。基幹公園には「住区」と「都市」の2種類があります。",
+                        "id": "r6b_q28",
+                        "number": 28,
+                        "point": "街区公園＝住区基幹公園、都市基幹公園＝総合公園・運動公園。",
+                        "setId": "r6b",
+                        "statement": "都市公園法関係法令では、街区公園は都市基幹公園に分類される。",
+                        "subtopic": "都市公園法"
+            },
+            {
+                        "answer": true,
+                        "category": "law_safety",
+                        "explanation": "正しい。被災者の顔が紅潮しているときは頭を少し上げて寝かせ、顔が蒼白なときは頭を低くして寝かせるのが一般的な救護処置です。",
+                        "hint": "顔が蒼白なときとは逆の体位にします。",
+                        "id": "r6b_q29",
+                        "number": 29,
+                        "point": "顔が紅潮＝頭を少し高く、顔が蒼白＝頭を低く。",
+                        "setId": "r6b",
+                        "statement": "作業現場の事故で被災者を救護するとき、顔が赤くほてっている場合は一般に頭を少し高くして寝かせる。",
+                        "subtopic": "救護処置"
+            },
+            {
+                        "answer": false,
+                        "category": "law_safety",
+                        "explanation": "誤り。チェーンソーを用いて行う立木の伐木の業務には、労働安全衛生法関係法令により特別教育の修了が必要です。",
+                        "hint": "チェーンソーは危険な機械のため、教育が義務付けられています。",
+                        "id": "r6b_q30",
+                        "number": 30,
+                        "point": "チェーンソーによる伐木＝特別教育が必要。",
+                        "setId": "r6b",
+                        "statement": "労働安全衛生法関係法令では、チェーンソーを使って立木を伐る業務に特別教育は必要ない。",
+                        "subtopic": "労働安全衛生法"
+            }
+];
+
         const CAT_LABELS = {
             garden_style: '庭園様式・庭園史',
             materials: '造園材料・植物・土壌',
@@ -2281,7 +3773,7 @@
         function saveBestScoreIfFullExam(correctCount, totalCount) {
             if (currentQuizMode !== 'exam') return;
             if (totalCount !== 30) return;
-            if (!['set1', 'set2', 'set3'].includes(activeSessionSetId)) return;
+            if (!['set1', 'set2', 'set3', 'r5a', 'r5b', 'r6a', 'r6b'].includes(activeSessionSetId)) return;
             try {
                 const map = loadBestBySet();
                 const prev = map[activeSessionSetId];
@@ -2294,6 +3786,7 @@
 
         function getQuestionsBySet(setId) {
             if (!setId || setId === 'all' || setId === 'random30') return [...QUESTIONS];
+            if (['r5a', 'r5b', 'r6a', 'r6b'].includes(setId)) return PAST_QUESTIONS.filter(q => q.setId === setId);
             return QUESTIONS.filter(q => q.setId === setId);
         }
 
@@ -2418,7 +3911,7 @@
             setText('stat-weak', weakTotal);
 
             // 各セットのバッジ更新
-            ['set1', 'set2', 'set3'].forEach(sid => {
+            ['set1', 'set2', 'set3', 'r5a', 'r5b', 'r6a', 'r6b'].forEach(sid => {
                 const el = document.getElementById(`badge-best-${sid}`);
                 if (!el) return;
                 const b = bestMap[sid];
@@ -2447,7 +3940,7 @@
 
             // 選択中セットに応じた各コース問題数更新
             const pool = getQuestionsBySet(selectedSetId);
-            const setWeakCount = [...QUESTIONS, ...CATEGORY_QUESTIONS].filter(q => h[q.id]?.weak).length;
+            const setWeakCount = [...QUESTIONS, ...CATEGORY_QUESTIONS, ...PAST_QUESTIONS].filter(q => h[q.id]?.weak).length;
             setText('label-course-all', '全分野（選択セットの順序どおり）');
             setText('cnt-all', `${pool.length}問`);
             setText('cnt-weak', `${setWeakCount}問`);
@@ -2481,10 +3974,11 @@
                 : '練習モード：分野と問題数（10問・30問・全問）を選べます。順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。';
             document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
             document.getElementById('random-set-card').classList.toggle('hidden', !isExam);
+            document.querySelectorAll('.past-set-card').forEach(function (el) { el.classList.toggle('hidden', !isExam); });
             [1, 2, 3].forEach(function (i) {
                 document.getElementById('set-title-' + i).textContent = isExam ? `第${i}回 模擬セット` : `第${i}回 セット`;
             });
-            if (getSelectedSetId() === 'all' || (!isExam && getSelectedSetId() === 'random30')) {
+            if (getSelectedSetId() === 'all' || (!isExam && ['random30', 'r5a', 'r5b', 'r6a', 'r6b'].includes(getSelectedSetId()))) {
                 document.querySelector('input[name="examset"][value="set1"]').checked = true;
                 handleSetChange();
             }
@@ -2494,7 +3988,7 @@
             selectedSetId = getSelectedSetId();
             currentQuizMode = getSelectedQuizMode();
             const isExam = currentQuizMode === 'exam';
-            if (selectedSetId === 'all' || (!isExam && selectedSetId === 'random30')) selectedSetId = 'set1';
+            if (selectedSetId === 'all' || (!isExam && ['random30', 'r5a', 'r5b', 'r6a', 'r6b'].includes(selectedSetId))) selectedSetId = 'set1';
             const course = isExam ? 'all' : document.querySelector('input[name="course"]:checked').value;
             const qcount = isExam ? '30' : document.querySelector('input[name="qcount"]:checked').value;
             const doShuffle = false;
@@ -2509,7 +4003,7 @@
                 weak: '間違えた問題の復習'
             };
             const isCategoryCourse = !isExam && ['garden_style','materials','construction','law_safety'].includes(course);
-            const basePool = isCategoryCourse ? [...CATEGORY_QUESTIONS] : ((!isExam && course === 'weak') ? [...QUESTIONS, ...CATEGORY_QUESTIONS] : ((!isExam && qcount === 'all') ? [...QUESTIONS] : getQuestionsBySet(selectedSetId)));
+            const basePool = isCategoryCourse ? [...CATEGORY_QUESTIONS] : ((!isExam && course === 'weak') ? [...QUESTIONS, ...CATEGORY_QUESTIONS, ...PAST_QUESTIONS] : ((!isExam && qcount === 'all') ? [...QUESTIONS] : getQuestionsBySet(selectedSetId)));
             activeSessionSetId = (selectedSetId === 'random30' || isCategoryCourse || course === 'weak') ? 'custom' : selectedSetId;
             currentCourseLabel = isCategoryCourse ? `分野別／${courseNames[course]}` : `${SET_FULL_LABELS[selectedSetId]}／${courseNames[course] || '総合'}`;
 
@@ -2539,6 +4033,7 @@
         const FLIPPED_STATEMENTS = {"q01": "石組みと白砂で構成される枯山水は、禅宗の寺院にはほとんど造られなかった。", "q02": "江戸時代の京都の回遊式庭園は、桂離宮など皇室・公家が中心だった。", "q03": "桂離宮は、回遊式庭園ではなく一か所から眺めるだけの庭園である。", "q04": "借景と縮景は異なる手法で、借景は園外の景を取り込み、縮景は景を縮小して表す。", "q05": "枯山水とは、池や流れの水そのものを中心に使って水の景色を表した庭園である。", "q06": "毛せん花壇とは、絨毯のように模様を描く平面花壇のことである。", "q07": "オウバイとレンギョウは、いずれも白い花を咲かせる。", "q08": "イチョウ、ドウダンツツジ、プラタナスは落葉樹だが、カナメモチは常緑樹である。", "q09": "サンゴジュ、サワラ、マサキは、いずれも生垣には適さない樹種である。", "q10": "シラカシは常緑広葉樹で、コナラは落葉広葉樹である。", "q11": "キンセンカは秋まきで、春の花壇に使われる草花である。", "q12": "肥料の三要素のうち、葉肥と呼ばれるのはカリである。", "q13": "モルタルはセメントと砂で作られ、砂利は加えない。", "q14": "トリマーは、樹木の刈込みには使わない機械である。", "q15": "太い枝の剪定にはノコギリなどを用い、細い枝の剪定には剪定ばさみを使う。", "q16": "硬く締まった地面を掘り起こす場合には、ツルハシは使わない方がよい。", "q17": "移植直後の樹木は根が傷んでいるため、根元への施肥は避ける。", "q18": "樹木の根回しは、細根の発生を抑えるために行う。", "q19": "大枝を切るときの2段切りは、樹皮の裂傷を防ぐ効果はない方法である。", "q20": "サツキツツジの刈込みは、花が終わった直後が適期である。", "q21": "ツツジの刈込みは、花芽ができた後の秋に行うのがよい。", "q22": "建仁寺垣は、立子を縦に並べて製作する。", "q23": "盛土をする際、計画高さより低く土を盛ることを余盛りという。", "q24": "高枝剪定バサミは、高い位置にある枝を切るために使用する道具である。", "q25": "都市公園法では、植栽は管理施設に分類される。", "q26": "公園の便所は、便益施設に分類される。", "q27": "都市公園に運動施設を設ける場合、その総面積は原則として公園面積の100分の50以下でなければならない。", "q28": "玉掛け用ワイヤロープの安全係数は、6未満でもよい。", "q29": "高さ3mの場所で剪定作業を行うときは、安全帯や保護帽を着用する必要はない。", "q30": "ツールボックスミーティングとは、作業前に行う安全打合せのことである。", "s2_q01": "京都の桂離宮と岡山の後楽園は、どちらも回遊式ではなく、室内から眺めるだけの鑑賞式庭園に分類される。", "s2_q02": "寝殿造りの庭園は、平安時代に発達した様式である。", "s2_q03": "築山とは、もともとあった自然の山をそのまま庭園に取り入れたものである。", "s2_q04": "庭の外にある山や川などの景色を、庭園の要素として取り込む手法を借景という。", "s2_q05": "街区公園は、都市公園には含まれない公園である。", "s2_q06": "寄植え花壇は、平面に模様を描く平面花壇（模様花壇）とは別の、立体的な植栽の花壇である。", "s2_q07": "樹木を刈り込んで動物などの形に仕立てたものをエスパリエと呼ぶ。", "s2_q08": "クロマツとスギは常緑針葉樹で、メタセコイヤは落葉針葉樹である。", "s2_q09": "スズカケノキ（プラタナス）は常緑広葉樹で、成長が遅い樹種である。", "s2_q10": "ソメイヨシノやイロハモミジは、クロマツやスギに比べて一般に根が浅く張る浅根性である。", "s2_q11": "ジャーマンアイリス、キキョウ、キクはいずれも、一年で枯れる一年草である。", "s2_q12": "ダリヤは1年草であり、パンジーは球根植物に分類される。", "s2_q13": "パーライトとバーミキュライトは、肥料ではなく無機質の土壌改良材である。", "s2_q14": "くり針は、垣根をつくる際に竹に穴をあける作業に使う道具である。", "s2_q15": "細い竹に穴をあけるときは、三つ目きりよりも四つ目きりを使うほうが適している。", "s2_q16": "直角を出すために使う大矩（おおがね）は、各辺の長さの比が1対1対1になるようにつくられている。", "s2_q17": "酸性の土壌に強い樹種としてアカマツが挙げられ、アカマツはアルカリ性土壌を好む樹種ではない。", "s2_q18": "布掛け支柱は、単独で植えられた樹木だけに用いられ、列植の樹木には用いられない。", "s2_q19": "カイガラ虫の防除は、幼虫の孵化期や冬期にマシン油などを用いて行うのがよい。", "s2_q20": "切詰剪定では内側を向いた芽の上で切ることで、枝を外向きに伸ばすことができる。", "s2_q21": "樹木の上部や南側など、成長が旺盛な部分は強めに剪定して抑えるのがよい。", "s2_q22": "垣根の柱を地中に埋める部分は、防腐処理をせずそのまま埋めるのがよい。", "s2_q23": "コウライシバの植付けは、暖かくなる春から初夏に行うほうが適している。", "s2_q24": "縮尺1/100の設計図では、図面上の10cmの長さは実際の10mに相当する。", "s2_q25": "玉掛けに使うワイヤロープが切断に至る荷重は、吊り角度にかかわらず常に一定である。", "s2_q26": "吊り荷は、重心ができるだけ低くなるような吊り方をするのがよい。", "s2_q27": "吊り荷の鋭く尖った箇所には、当て物をせずロープを直接かけるのがよい。", "s2_q28": "つり上げ荷重1トン以上の玉掛け作業は、玉掛け技能講習を修了した者でなければ行ってはならない。", "s2_q29": "チェンソーやトリマーなどの電動工具を持って移動する際は、スイッチを入れたまま移動してよい。", "s2_q30": "公園施設のうち、砂場は遊戯施設に分類される。", "s3_q01": "龍安寺の方丈庭園は、池の水を中心に景色をつくる池泉庭園の代表例である。", "s3_q02": "寝殿造りの庭園は池泉を中心とする形式で、枯山水庭園とは異なる。", "s3_q03": "日比谷公園は、外国人が設計から施工まで担った、我が国で最初の洋風公園である。", "s3_q04": "総合公園は、都市基幹公園の一つに数えられる。", "s3_q05": "自然公園には、国立公園と国定公園のほか、都道府県立自然公園も含まれる。", "s3_q06": "境栽花壇とは、広場の中央に円形に造られる花壇のことである。", "s3_q07": "接木やさし木は、種子を用いる有性繁殖の方法である。", "s3_q08": "イヌマキ、アカマツ、ケヤキは高木であるが、ツツジは低木に分類される。", "s3_q09": "サンゴジュ、アオキ、クスノキ、サツキツツジは、いずれも落葉樹である。", "s3_q10": "母樹の特性をそのまま正確に受け継がせる繁殖法は、接木やさし木などの無性繁殖である。", "s3_q11": "シャガ、シバザクラ、オダマキは、一度開花すると枯れる一年草である。", "s3_q12": "造園で使うシュロ縄とは、シュロの繊維をなって作った縄のことである。", "s3_q13": "鉄線は、番手の数字が大きくなるほど細くなる。", "s3_q14": "移植の際に根を切り返すことは、樹木の活着を妨げるため避けるべき方法である。", "s3_q15": "肌焼けや乾燥を防ぐ幹巻をテープで行う場合は、下から上へ巻き進めるのがよい。", "s3_q16": "八つ掛けと二脚鳥居は、いずれも竹垣の形式である。", "s3_q17": "チャドクガの幼虫は、ツバキやサザンカなどの葉を食害することはない。", "s3_q18": "ツゲやキャラなどの刈り込みでは、冬期の強剪定を避け、春先など適した時期に行うのがよい。", "s3_q19": "ツツジは、その年に新しく伸びた枝に花を付ける。", "s3_q20": "花木の剪定は、樹種ごとの開花時期に合わせて行う時期を決めるのがよい。", "s3_q21": "四つ目垣では、立子と胴縁に丸太を用い、親柱と間柱には竹を用いる。", "s3_q22": "ノシバの植付けは、高温で乾燥しやすい真夏を避けて行うのがよい。", "s3_q23": "図面で中心線を表すときは、一般に破線を用いる。", "s3_q24": "正面図、側面図、背面図は、いずれも立面図に分類され、見取図とは異なる。", "s3_q25": "長い棒状の材料などを吊る際には、ロープを材料に囲い巻くあだ巻き法は危険なため避けるべきである。", "s3_q26": "石組工事の玉掛け作業では、合図を行う人を一人に決めるほうが安全である。", "s3_q27": "庭石を吊る場合はワイヤロープの玉掛け用具を使い、樹木を吊る場合は幹を傷めにくい繊維ロープの玉掛け用具を使うのが基本である。", "s3_q28": "庭木の手入れで脚立を使う場合、脚と水平面との角度は75度より大きくして使用する。", "s3_q29": "自然公園法では、国立公園の区域に特別地域と特別保護地区のほか、普通地域も指定される。", "s3_q30": "農薬を散布する際は、ラベルを読まず、経験だけで濃度や使用法を決めて行うのがよい。"};
 
         Object.assign(FLIPPED_STATEMENTS, {"cat_g01": "金沢の兼六園は、水を使わず石と白砂で表す枯山水庭園である。", "cat_g02": "桂離宮は、八条宮家（皇族）の別荘として造られた庭園である。", "cat_g03": "ベルサイユ宮殿の庭園は、自然の風景を模した風景式庭園の代表例である。", "cat_g04": "正真木とは、庭の主木となる木のことである。", "cat_g05": "三本の樹木を正三角形になるよう配置するのは、日本庭園における基本的な植栽形式の一つである。", "cat_g06": "千鳥打ち、二三連打ち、三四連打ちは、いずれも延段の敷き方である。", "cat_g07": "真・行・草の格付けは、造園の延段にもみられる。", "cat_g08": "飛石を一直線に等間隔で並べる打ち方を、千鳥打ちという。", "cat_g09": "飛石の「チリ」とは、地盤面から石が出ている高さのことである。", "cat_g10": "延段とは、石を敷き並べて造る園路のことである。", "cat_g11": "延段は、竹を編んで敷き並べて造るものである。", "cat_g12": "石灯籠は本来、水をためて手を洗うための施設である。", "cat_g13": "つくばいには、かけひ（筧）を設けない形式もある。", "cat_g14": "つくばいは、立ったまま使う手水鉢である。", "cat_m01": "コニファーとは、針葉樹類を指す言葉である。", "cat_m02": "シラカンバは秋に黄葉し、ナナカマドとマユミは紅葉する。", "cat_m03": "マンリョウ、ツツジ、ジンチョウゲは、いずれも高木に分類される。", "cat_m04": "クマザサ、フッキソウ、クローバ、リュウノヒゲは、いずれも高木である。", "cat_m05": "コスモスとヒマワリは、秋に種をまいて育てる秋まき草花である。", "cat_m06": "バーミキュライト、バーク、ピートモスは、いずれも化学肥料である。", "cat_m07": "窒素は葉肥、リン酸は花肥や実肥、カリは根肥と呼ばれている。", "cat_m08": "硫安は窒素肥料であり、葉や茎の生長を助けるのに効果がある。", "cat_m09": "殺虫剤は一般に、害虫が卵の段階にあるときに散布すると最も効果が高い。", "cat_m10": "庭石の「見付き」とは、その石の背面のことを指す。", "cat_m11": "コンクリート配合1：3：6では、砂が6、砂利が3の割合になる。", "cat_m12": "コンクリート配合1：3：6では、砂が3、砂利が6の割合になる。", "cat_m13": "モルタルはセメントと砂で作られ、砂利は含まれない。", "cat_c01": "マダケを切断するときは、刃の目の細かいノコギリを使うのが適している。", "cat_c02": "四つ目垣はくり針を使わず、男結びで製作する。", "cat_c03": "ターンバックルは、ワイヤロープなどの張り具合を調整できない金具である。", "cat_c04": "植栽に使う土は、透水性や保水性よりも肥料分が豊富なことが最優先である。", "cat_c05": "根巻法、ふるい法、追い堀り法のうち、樹木の掘り取り方法は一つもない。", "cat_c06": "樹木の掘り取りに、根巻き掘やふるい掘りという方法はない。", "cat_c07": "根回しとは、移植に先立って根を切り、細根の発生を促す準備作業である。", "cat_c08": "モウソウチクを移植するときは、追い堀りは避けるのがよい。", "cat_c09": "八つ掛け支柱は、布掛け支柱とは別の独立した支柱の形式である。", "cat_c10": "造園工事に使う樹木は、地域性を考えずに全国一律の形に剪定するのがよい。", "cat_c11": "比較的長く伸びた芝生の刈り込みには、ロータリー式モアよりもリール式モアが適している。", "cat_c12": "竹を割るときは、元のほうから割るのがよく、末から割ってはならない。", "cat_c13": "鉄砲垣は、竹を割った割竹だけを使って作る。", "cat_c14": "四つ目垣は一般に、立子、胴縁、間柱、親柱の順序で施工する。", "cat_c15": "つくばいと縁先手水鉢は、石組みの組み方が異なる。", "cat_c16": "急傾斜地に盛土をする場合は、段切りをせず斜面にそのまま土を盛るのがよい。", "cat_c17": "普通れんがは、組積する前に十分に乾燥させておくのがよい。", "cat_c18": "設計図書は、工事の前に作成し施工の基準となる書類である。", "cat_c19": "JISの建築製図通則では、平面図や配置図は原則として南を上方に置くこととしている。", "cat_l01": "アウトリガーを張り出してその方向に荷を吊ったとき、クレーン車が転倒する際の支点となるのはアウトリガーの接地点である。", "cat_l02": "バックホウのバケットなどを使って吊り荷を上げ下げする方法は、原則として禁止された危険な作業である。", "cat_l03": "玉掛け用ワイヤロープの端末処理の方法は、差し止めだけである。", "cat_l04": "玉掛け作業では、合図は決められた一人の合図者が行うのがよい。", "cat_l05": "1トンの荷物を2本のロープで吊るとき、ロープを斜めに開いて2本吊りした場合の1本にかかる力は、ロープを垂直に2本吊りした場合よりも小さい。", "cat_l06": "横に倒した樹木を水平のまま吊り上げるには、一点吊りにするのがよい。", "cat_l07": "最大積載量1トン未満の不整地運搬車は、特別教育を受けなくても誰でも運転してよい。", "cat_l08": "つり上げ荷重1.5トンの移動式クレーンによる玉掛け作業は、玉掛け技能講習を修了した者でなければ行ってはならない。", "cat_l09": "ワイヤロープなどクレーンの玉掛け用具は、その日の作業開始前に異常の有無を確認しなければならない。", "cat_l10": "ヘッジトリマーを持ったまま刈り込み場所を移動するときは、電源スイッチを入れたままでよい。"});
+        Object.assign(FLIPPED_STATEMENTS, {"r5a_q01": "金閣寺として知られる鹿苑寺の庭は、江戸時代に造られたものである。", "r5a_q02": "名勝などの景色を小さく表して庭の中に取り入れる手法を、借景という。", "r5a_q03": "日比谷公園は、外国人が設計から施工まで手がけた、我が国で最初の洋風公園である。", "r5a_q04": "寄植え花壇は、中心部を高くする立体花壇の一種である。", "r5a_q05": "四つ目垣では、一般に親柱と間柱に竹を使い、立子と胴縁には丸太を使う。", "r5a_q06": "飛石の「ちり」とは、地盤面から上に現れる石の高さのことである。", "r5a_q07": "くり針は、竹垣などを縄で結ぶ作業には使わない道具である。", "r5a_q08": "コウライシバを植え付ける時期として、真夏の猛暑期は避けた方がよい。", "r5a_q09": "モウソウチクを移植する際は、追い掘りではなく地下茎と根鉢を付けて掘り取るのがよい。", "r5a_q10": "竹を縦に割る場合は、太い元口側からよりも細い末口側から割り始めるとよい。", "r5a_q11": "垣根用柱の腐朽を防ぐ方法として、表面を焼いたり防腐剤を塗ったりする方法はない。", "r5a_q12": "直打ちとは、飛石を直線上に一列に打つ方法である。", "r5a_q13": "建仁寺垣は、割竹を縦方向に隙間なく並べて作る垣根である。", "r5a_q14": "サツキツツジの刈込みは、花が終わった直後に行うのがよい。", "r5a_q15": "お礼肥とは、開花前や果実の収穫前にだけ施す肥料のことである。", "r5a_q16": "肥料は、決められた量を超えて多く与えると樹木の生育を妨げることがある。", "r5a_q17": "シャクナゲは、その年に伸びた枝の先端に花芽を付け、翌年の春に開花する。", "r5a_q18": "玉掛け作業では、つり荷の角の鋭い部分に当て物をする必要はない。", "r5a_q19": "土工事では、締固めの前と後で土の体積は変化しない。", "r5a_q20": "型枠に使う鋼製のせき板は、耐久性があり繰り返し使用できる。", "r5a_q21": "シャガ、シバザクラ、オダマキはいずれも一・二年草である。", "r5a_q22": "コナラは、一年中葉を付ける常緑広葉樹である。", "r5a_q23": "パーライトやバーミキュライトは、無機質の土壌改良材に分類される。", "r5a_q24": "土壌改良資材には、バーク堆肥やピートモスは含まれない。", "r5a_q25": "現寸とは、対象物を縮小して図形を描く場合の尺度である。", "r5a_q26": "都市公園法関係法令では、花壇は修景施設に分類される。", "r5a_q27": "都市公園法関係法令では、都市公園は地方公共団体だけが設置するものである。", "r5a_q28": "都市公園法関係法令では、街区公園は都市公園には含まれない。", "r5a_q29": "労働安全衛生法関係法令では、最大積載量1トン未満の不整地運搬車の運転（道路上を走行させる運転を除く）には、特別教育が必要である。", "r5a_q30": "ツールボックスミーティングとは、作業を始める前に行う安全打合せのことである。", "r5b_q01": "金沢にある兼六園は、池を使わず白砂と石だけで構成する枯山水庭園に分類される。", "r5b_q02": "借景とは、庭の外にある山などの景色を庭の眺めの一部として取り入れる手法のことである。", "r5b_q03": "金閣寺として知られる鹿苑寺の庭園が造られたのは江戸時代である。", "r5b_q04": "四つ目垣では通常、親柱や間柱に竹を用い、立子と胴縁には丸太を用いる。", "r5b_q05": "飛石における「ちり」とは、石を中心線から左右へ少しずらして置くずれのことである。", "r5b_q06": "寄植え花壇は、草丈の違う草花を組み合わせて立体感を出す立体花壇の一種である。", "r5b_q07": "こうがい板（かき板）は、樹木の枝を切り落とす作業に使われる道具である。", "r5b_q08": "コウライシバを植え付けるのに最も適しているのは、春から初夏にかけての時期である。", "r5b_q09": "池の水漏れを防ぐ方法として、コンクリートの袋打ち工法は効果がない。", "r5b_q10": "垣根に使う柱は腐ることがないため、防腐のための処理は一切行われない。", "r5b_q11": "建仁寺垣は、割った竹を縦に並べて作る垣である。", "r5b_q12": "蹲踞には筧が設けられることが多いが、必ず設けられるわけではない。", "r5b_q13": "石を組むときは、色合いがまったく違う石同士を組み合わせるのが基本とされる。", "r5b_q14": "サツキツツジの刈込みは、花が終わった直後の初夏に行うのがよいとされている。", "r5b_q15": "お礼肥とは、花が咲く前や果実が実る前にだけ施す肥料のことを指す。", "r5b_q16": "チャドクガの幼虫は、ツバキやサザンカの葉を食べることはない。", "r5b_q17": "造園工事で使う樹木は、その地域の植生を考慮せずに選ぶのがよい。", "r5b_q18": "玉掛け作業では、吊り荷の角などに当て物をしてはならない。", "r5b_q19": "盛土した土の体積は、締め固めることで前よりも小さくなる。", "r5b_q20": "コンクリート工事の型枠に使う鋼製のせき板は、繰り返し使用することができる。", "r5b_q21": "アカマツがよく育つのは、強いアルカリ性の土壌である。", "r5b_q22": "肥料の三要素のうち、窒素は葉肥と呼ばれている。", "r5b_q23": "カンナは夏の花壇に、コスモスは秋の花壇に用いる草花である。", "r5b_q24": "シラカシは、冬に葉を落とす落葉低木である。", "r5b_q25": "縮尺1:50の設計図では、図面上の10mmは実際の長さで0.5mにあたる。", "r5b_q26": "都市公園法関係法令では、国定公園は都市公園に含まれないとされている。", "r5b_q27": "自然公園法関係法令の目的は、自然の風景地の利用を全面的に禁止することだけである。", "r5b_q28": "都市公園法関係法令では、自然生態園は教養施設に分類される。", "r5b_q29": "労働安全衛生法関係法令では、高さ2m以上の場所で作業床を設けることが難しい場合でも、事業者は墜落の危険を防ぐ措置を取る必要はない。", "r5b_q30": "労働安全衛生法関係法令では、脚立の脚と水平面との角度は75°を超えるようにすることとされている。", "r6a_q01": "桂離宮の庭は、水を使わず石と砂で山水を表す枯山水に分類される。", "r6a_q02": "龍安寺の方丈庭園は、池の周囲を巡って鑑賞する池泉回遊式の庭である。", "r6a_q03": "イタリア式庭園は別名テラス式庭園とも呼ばれ、丘陵の斜面を利用して段状に造られるのが特徴である。", "r6a_q04": "庭の景の中心となる主木として植える役木のことを、正真木と呼ぶ。", "r6a_q05": "飛石でいう「ちり」とは、石が地中に埋まっている部分の深さのことである。", "r6a_q06": "蹲踞に添える役石と、縁先手水鉢に添える役石は、組み合わせが異なっている。", "r6a_q07": "造園で使われるシュロ縄は、シュロの葉鞘の繊維をより合わせて作った縄である。", "r6a_q08": "蹲踞を据え付けるとき、手燭石は湯桶石よりも高く設置するのがよい。", "r6a_q09": "ノシバを張る作業は、一般に休眠期である真冬に行うのが適している。", "r6a_q10": "揚げ巻き、振るい、追い掘りは、いずれも樹木の剪定の方法である。", "r6a_q11": "植栽に使う土は、水はけや水持ちよりも、肥料分が多量に含まれていることが何より大切である。", "r6a_q12": "丸竹を縦に割るときは、元口側からよりも末口側から割り始めるほうがよい。", "r6a_q13": "樹高を測るときは、樹冠から一本だけ飛び出している枝の先端までを高さに含める。", "r6a_q14": "アブラムシ類を退治するには、殺虫剤を散布するのがよい。", "r6a_q15": "切詰剪定では、一般に内向きの芽のすぐ先で切ると、枝を自然な方向へ伸ばしやすい。", "r6a_q16": "アメリカシロヒトリは、一般に年に2回発生する害虫である。", "r6a_q17": "春に花を咲かせる灌木類は、花が終わった直後に剪定するのが最も適している。", "r6a_q18": "キンク（よじれ）が生じた玉掛け用ワイヤロープは、つる荷の重さにかかわらず使用してはならない。", "r6a_q19": "余盛りとは、盛土をするときに、計画の高さよりも低く土を盛っておくことをいう。", "r6a_q20": "夏場にコンクリートを打設した場合は、ひび割れを防ぐため湿潤に保って養生するほうがよい。", "r6a_q21": "サルビアやケイトウは、夏花壇に用いられる草花である。", "r6a_q22": "シャガ、シバザクラ、オダマキは、いずれも一年で枯れてしまう一年草である。", "r6a_q23": "シラカンバの葉は、秋になると黄色く色づく。", "r6a_q24": "コンクリートは、セメントと砂と砂利を練り混ぜて作る材料である。", "r6a_q25": "縮尺1：100の設計図では、図面上の10mmは実際の10mに当たる。", "r6a_q26": "国立公園や国定公園は、自然公園法に基づいて指定された自然公園である。", "r6a_q27": "都市公園法関係法令では、動物園や植物園は運動施設に分類される。", "r6a_q28": "都市公園法関係法令では、国営公園は広域レクリエーションを目的とするものだけに限られている。", "r6a_q29": "労働安全衛生法関係法令では、最大積載量1トン未満の不整地運搬車の運転には、教育や資格は一切必要ない。", "r6a_q30": "脚立を使うときは、高さが足りなければ最上部の天板の上に乗って作業してもよい。", "r6b_q01": "樹木を3本植えるときは、正三角形にそろえて配置するのが配植の基本形である。", "r6b_q02": "借景と縮景は、それぞれ異なる造園の技法を表す言葉である。", "r6b_q03": "池や流れの水を使って山水の風景を表す庭園の様式を枯山水という。", "r6b_q04": "境栽花壇とは、広場の中央に円形に造られる花壇のことである。", "r6b_q05": "毛せん花壇や沈床花壇は、一般に自然風形式の花壇に分類される。", "r6b_q06": "蹲踞は、灯籠を中心として前石・湯桶石・手燭石などを組み合わせて構成される。", "r6b_q07": "ヘッジトリマーは、芝生の根を切って更新するために使う機械である。", "r6b_q08": "四つ目垣は、一般に丸竹を縦横に組んで作られる。", "r6b_q09": "ノシバを植え付ける時期としては、春から初夏頃が適している。", "r6b_q10": "りん酸を含む肥料は、葉の生長を促すことから「葉肥」とも呼ばれる。", "r6b_q11": "布掛け支柱は、主に街路樹など狭い場所に植えられた樹木を支えるために使われる。", "r6b_q12": "竹を縦に割るときは、細い末口側からよりも太い元口側から割る方がよい。", "r6b_q13": "踏分石とは、飛石の出発点に据えられる石のことである。", "r6b_q14": "カイガラムシ類を駆除するには、殻に覆われた成虫の時期に行うのがよい。", "r6b_q15": "ドウダンツツジは、前年に伸びた枝に花芽を付け、翌年の春に花を咲かせる。", "r6b_q16": "夏季剪定とは、徒長枝を除くなど樹形を軽く整える弱い剪定のことである。", "r6b_q17": "お礼肥は、花が咲き終わった後に樹勢を回復させるために与える肥料である。", "r6b_q18": "玉掛けに使うワイヤロープで安全に吊れる荷重は、吊り角度の大きさにかかわらず一定である。", "r6b_q19": "段切りとは、傾斜地に盛土をするとき、その斜面を平らにならしてから盛ることをいう。", "r6b_q20": "造園工事の附帯工事には、コンクリート工事は含まれない。", "r6b_q21": "キンセンカは、冬から春にかけての花壇に用いられる草花である。", "r6b_q22": "ジャーマンアイリス、キキョウ、キクはいずれも一年草である。", "r6b_q23": "pH値が3の土壌は、強い酸性の土壌である。", "r6b_q24": "稲田御影、三州御影、伊勢御影はいずれも安山岩の一種である。", "r6b_q25": "植栽図では、低木の大きさは一般に幹周と樹高によって示される。", "r6b_q26": "自然公園法関係法令の目的には、優れた自然の風景地を守ることと、その利用を進めることの両方が含まれる。", "r6b_q27": "都市公園法関係法令では、都市公園の中の休憩所は休養施設に分類される。", "r6b_q28": "都市公園法関係法令では、街区公園は住区基幹公園に分類される。", "r6b_q29": "作業現場の事故で被災者を救護するとき、顔が赤くほてっている場合は一般に頭を低くして寝かせる。", "r6b_q30": "労働安全衛生法関係法令では、チェーンソーを使って立木を伐る業務には特別教育が必要である。"});
 
         function variantQuestion(q) {
             const flipped = FLIPPED_STATEMENTS[q.id];
@@ -2953,7 +4448,7 @@
         }
 
         function startSingleQuestion(qId) {
-            const q = [...QUESTIONS, ...CATEGORY_QUESTIONS].find(item => item.id === qId);
+            const q = [...QUESTIONS, ...CATEGORY_QUESTIONS, ...PAST_QUESTIONS].find(item => item.id === qId);
             if (!q) return;
             closeDetailModal();
             activeSessionSetId = 'custom';
@@ -3153,7 +4648,7 @@
 
         // === 詳細モーダル ===
         function openDetailModal(qId) {
-            const q = [...QUESTIONS, ...CATEGORY_QUESTIONS].find(item => item.id === qId);
+            const q = [...QUESTIONS, ...CATEGORY_QUESTIONS, ...PAST_QUESTIONS].find(item => item.id === qId);
             if (!q) return;
 
             const h = loadHistory()[q.id];
