@@ -197,7 +197,7 @@
                         <span class="block text-[11px] sm:text-xs opacity-70 mt-0.5">30問・60分・最後に採点</span>
                     </button>
                 </div>
-                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。模擬試験の最高点にはカウントされません。</p>
+                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。</p>
                 <!-- 模擬試験セット選択 -->
                 <div>
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
@@ -209,7 +209,7 @@
                             <input type="radio" name="examset" value="set1" checked onchange="handleSetChange()" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第1回 模擬セット</div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark" id="set-title-1">第1回 セット</div>
                                     <div class="text-[11px] text-stone-500 mt-0.5">基礎〜標準・超頻出（30問）</div>
                                 </div>
                                 <span id="badge-best-set1" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
@@ -219,7 +219,7 @@
                             <input type="radio" name="examset" value="set2" onchange="handleSetChange()" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第2回 模擬セット</div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark" id="set-title-2">第2回 セット</div>
                                     <div class="text-[11px] text-stone-500 mt-0.5">庭園構成・土壌・病害虫・安全（30問）</div>
                                 </div>
                                 <span id="badge-best-set2" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
@@ -229,7 +229,7 @@
                             <input type="radio" name="examset" value="set3" onchange="handleSetChange()" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-dark peer-checked:bg-wa-cream/80 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-sm sm:text-base text-wa-dark">第3回 模擬セット</div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark" id="set-title-3">第3回 セット</div>
                                     <div class="text-[11px] text-stone-500 mt-0.5">実務・勾配/等高線・法規応用（30問）</div>
                                 </div>
                                 <span id="badge-best-set3" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
@@ -1805,9 +1805,12 @@
             document.getElementById('practice-options').classList.add('hidden');
             document.getElementById('play-mode-note').textContent = isExam
                 ? '模擬試験モード：選択したセットの30問を60分で解き、最後に採点します。途中で解説は表示されません。'
-                : '練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。模擬試験の最高点にはカウントされません。';
+                : '練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。';
             document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
             document.getElementById('random-set-card').classList.toggle('hidden', !isExam);
+            [1, 2, 3].forEach(function (i) {
+                document.getElementById('set-title-' + i).textContent = isExam ? `第${i}回 模擬セット` : `第${i}回 セット`;
+            });
             if (getSelectedSetId() === 'all' || (!isExam && getSelectedSetId() === 'random30')) {
                 document.querySelector('input[name="examset"][value="set1"]').checked = true;
                 handleSetChange();
