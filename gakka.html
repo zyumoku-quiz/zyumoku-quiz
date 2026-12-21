@@ -190,14 +190,14 @@
                 <div class="grid grid-cols-2 gap-3">
                     <button type="button" id="play-mode-study" onclick="setPlayMode('study')" class="rounded-xl border-2 border-wa-dark bg-wa-dark text-white p-4 text-left transition-all">
                         <span class="block font-bold text-base sm:text-lg">練習</span>
-                        <span class="block text-[11px] sm:text-xs opacity-80 mt-0.5">1問ずつ解説・分野別・苦手復習</span>
+                        <span class="block text-[11px] sm:text-xs opacity-80 mt-0.5">30問・順序固定・1問ずつ解説</span>
                     </button>
                     <button type="button" id="play-mode-exam" onclick="setPlayMode('exam')" class="rounded-xl border-2 border-stone-200 bg-white text-wa-dark p-4 text-left transition-all">
                         <span class="block font-bold text-base sm:text-lg">模擬試験</span>
                         <span class="block text-[11px] sm:text-xs opacity-70 mt-0.5">30問・60分・最後に採点</span>
                     </button>
                 </div>
-                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：答えるたびに正誤と解説が表示されます。分野・問題数・シャッフルを選べます。</p>
+                <p id="play-mode-note" class="text-xs sm:text-sm text-stone-500 -mt-2">練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。模擬試験の最高点にはカウントされません。</p>
                 <!-- 模擬試験セット選択 -->
                 <div>
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
@@ -249,7 +249,7 @@
                 </div>
 
                 <!-- 出題コース選択 -->
-                <div id="course-section" class="pt-4 border-t border-stone-200">
+                <div id="course-section" class="hidden pt-4 border-t border-stone-200">
                     <h3 class="font-bold text-lg text-wa-dark mb-3 flex items-center">
                         <span class="w-1.5 h-5 bg-wa-moss rounded-full mr-2.5"></span>
                         出題コースを選択
@@ -319,7 +319,7 @@
                 </div>
 
                 <!-- 学習モード・出題順序・問題数 -->
-                <div id="practice-options" class="space-y-4 pt-4 border-t border-stone-200">
+                <div id="practice-options" class="hidden space-y-4 pt-4 border-t border-stone-200">
                     <div class="flex flex-wrap items-center justify-between gap-4">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="text-sm font-bold text-wa-dark">解答方式:</span>
@@ -1605,6 +1605,7 @@
         }
 
         function saveBestScoreIfFullExam(correctCount, totalCount) {
+            if (currentQuizMode !== 'exam') return;
             if (totalCount !== 30) return;
             if (!['set1', 'set2', 'set3'].includes(activeSessionSetId)) return;
             try {
@@ -1799,13 +1800,13 @@
             const inactive = 'rounded-xl border-2 border-stone-200 bg-white text-wa-dark p-4 text-left transition-all';
             studyBtn.className = isExam ? inactive : active;
             examBtn.className = isExam ? active : inactive;
-            document.getElementById('course-section').classList.toggle('hidden', isExam);
-            document.getElementById('practice-options').classList.toggle('hidden', isExam);
+            document.getElementById('course-section').classList.add('hidden');
+            document.getElementById('practice-options').classList.add('hidden');
             document.getElementById('play-mode-note').textContent = isExam
                 ? '模擬試験モード：選択したセットの30問を60分で解き、最後に採点します。途中で解説は表示されません。'
-                : '練習モード：答えるたびに正誤と解説が表示されます。分野・問題数・シャッフルを選べます。';
+                : '練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。模擬試験の最高点にはカウントされません。';
             document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
-            if (isExam && getSelectedSetId() === 'all') {
+            if (getSelectedSetId() === 'all') {
                 document.querySelector('input[name="examset"][value="set1"]').checked = true;
                 handleSetChange();
             }
@@ -1815,10 +1816,10 @@
             selectedSetId = getSelectedSetId();
             currentQuizMode = getSelectedQuizMode();
             const isExam = currentQuizMode === 'exam';
-            if (isExam && selectedSetId === 'all') selectedSetId = 'set1';
-            const course = isExam ? 'all' : document.querySelector('input[name="course"]:checked').value;
-            const qcount = isExam ? '30' : document.querySelector('input[name="qcount"]:checked').value;
-            const doShuffle = isExam ? false : document.getElementById('opt-shuffle').checked;
+            if (selectedSetId === 'all') selectedSetId = 'set1';
+            const course = 'all';
+            const qcount = '30';
+            const doShuffle = false;
             const h = loadHistory();
 
             const courseNames = {
