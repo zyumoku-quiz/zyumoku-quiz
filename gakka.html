@@ -309,8 +309,8 @@
                             <input type="radio" name="course" value="weak" class="peer sr-only">
                             <div class="p-4 rounded-xl border-2 border-stone-200 peer-checked:border-wa-rust peer-checked:bg-wa-rust/5 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-wa-rust">苦手復習（間違えた問題のみ）</div>
-                                    <div class="text-xs text-stone-500 mt-0.5">選択中セットで不正解だった問題を集中特訓</div>
+                                    <div class="font-bold text-wa-rust">間違えた問題の復習</div>
+                                    <div class="text-xs text-stone-500 mt-0.5">今までに間違えた問題だけを復習</div>
                                 </div>
                                 <span class="text-xs font-bold bg-orange-50 text-wa-rust px-2.5 py-1 rounded-full shrink-0" id="cnt-weak">0問</span>
                             </div>
@@ -1770,7 +1770,7 @@
 
             // 選択中セットに応じた各コース問題数更新
             const pool = getQuestionsBySet(selectedSetId);
-            const setWeakCount = pool.filter(q => h[q.id]?.weak).length;
+            const setWeakCount = QUESTIONS.filter(q => h[q.id]?.weak).length;
             setText('label-course-all', '全分野（選択セットの順序どおり）');
             setText('cnt-all', `${pool.length}問`);
             setText('cnt-weak', `${setWeakCount}問`);
@@ -1829,9 +1829,9 @@
                 materials: '造園材料・植物・土壌',
                 construction: '造園施工・維持管理・測量',
                 law_safety: '安全衛生・関係法規',
-                weak: '苦手復習'
+                weak: '間違えた問題の復習'
             };
-            const basePool = (!isExam && qcount === 'all') ? [...QUESTIONS] : getQuestionsBySet(selectedSetId);
+            const basePool = (!isExam && (qcount === 'all' || course === 'weak')) ? [...QUESTIONS] : getQuestionsBySet(selectedSetId);
             activeSessionSetId = selectedSetId === 'random30' ? 'custom' : selectedSetId;
             currentCourseLabel = `${SET_FULL_LABELS[selectedSetId]}／${courseNames[course] || '総合'}`;
 
