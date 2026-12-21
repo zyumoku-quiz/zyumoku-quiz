@@ -235,14 +235,14 @@
                                 <span id="badge-best-set3" class="text-[11px] font-bold bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full shrink-0">未受験</span>
                             </div>
                         </label>
-                        <label class="cursor-pointer">
-                            <input type="radio" name="examset" value="all" onchange="handleSetChange()" class="peer sr-only">
+                        <label class="cursor-pointer hidden" id="random-set-card">
+                            <input type="radio" name="examset" value="random30" onchange="handleSetChange()" class="peer sr-only">
                             <div class="p-3.5 rounded-xl border-2 border-stone-200 peer-checked:border-wa-moss peer-checked:bg-wa-moss/10 transition-all flex items-center justify-between gap-2">
                                 <div>
-                                    <div class="font-bold text-sm sm:text-base text-wa-dark">全3回 総合（全90問）</div>
-                                    <div class="text-[11px] text-stone-500 mt-0.5">第1〜3回を横断して演習・苦手克服</div>
+                                    <div class="font-bold text-sm sm:text-base text-wa-dark">全90問からランダム30問 模擬</div>
+                                    <div class="text-[11px] text-stone-500 mt-0.5">第1〜3回の全問からランダムに30問・順序はそのまま</div>
                                 </div>
-                                <span class="text-[11px] font-bold bg-wa-moss text-white px-2.5 py-1 rounded-full shrink-0">90問</span>
+                                <span class="text-[11px] font-bold bg-wa-moss text-white px-2.5 py-1 rounded-full shrink-0">30問</span>
                             </div>
                         </label>
                     </div>
@@ -743,7 +743,8 @@
             set1: '第1回 模擬セット',
             set2: '第2回 模擬セット',
             set3: '第3回 模擬セット',
-            all: '全3回 総合（90問）'
+            all: '全3回 総合（90問）',
+            random30: '全90問からランダム30問 模擬'
         };
 
         const QUESTIONS = [
@@ -1619,7 +1620,7 @@
         }
 
         function getQuestionsBySet(setId) {
-            if (!setId || setId === 'all') return [...QUESTIONS];
+            if (!setId || setId === 'all' || setId === 'random30') return [...QUESTIONS];
             return QUESTIONS.filter(q => q.setId === setId);
         }
 
@@ -1761,7 +1762,7 @@
             });
 
             // 選択中セットの最高点表示
-            if (selectedSetId === 'all') {
+            if (selectedSetId === 'all' || selectedSetId === 'random30') {
                 const vals = ['set1', 'set2', 'set3'].map(s => bestMap[s]).filter(v => v !== undefined);
                 setText('stat-best-label', '30問最高点（全回）');
                 setText('stat-best', vals.length > 0 ? `${Math.max(...vals)}/30` : '-');
@@ -1806,7 +1807,8 @@
                 ? '模擬試験モード：選択したセットの30問を60分で解き、最後に採点します。途中で解説は表示されません。'
                 : '練習モード：選択したセットの30問を順序どおり出題し、答えるたびに正誤と解説が表示されます。問題文の正誤はランダムに反転します。模擬試験の最高点にはカウントされません。';
             document.getElementById('btn-start-quiz').textContent = isExam ? '模擬試験を開始する →' : '練習を開始する →';
-            if (getSelectedSetId() === 'all') {
+            document.getElementById('random-set-card').classList.toggle('hidden', !isExam);
+            if (getSelectedSetId() === 'all' || (!isExam && getSelectedSetId() === 'random30')) {
                 document.querySelector('input[name="examset"][value="set1"]').checked = true;
                 handleSetChange();
             }
@@ -1816,7 +1818,7 @@
             selectedSetId = getSelectedSetId();
             currentQuizMode = getSelectedQuizMode();
             const isExam = currentQuizMode === 'exam';
-            if (selectedSetId === 'all') selectedSetId = 'set1';
+            if (selectedSetId === 'all' || (!isExam && selectedSetId === 'random30')) selectedSetId = 'set1';
             const course = 'all';
             const qcount = '30';
             const doShuffle = false;
@@ -1831,7 +1833,7 @@
                 weak: '苦手復習'
             };
             const basePool = getQuestionsBySet(selectedSetId);
-            activeSessionSetId = (course === 'all' && (qcount === 'all' || qcount === '30')) ? selectedSetId : 'custom';
+            activeSessionSetId = selectedSetId === 'random30' ? 'custom' : selectedSetId;
             currentCourseLabel = `${SET_FULL_LABELS[selectedSetId]}／${courseNames[course] || '総合'}`;
 
             let pool = [];
@@ -1843,8 +1845,14 @@
                 openModal('お知らせ', '選択中のセットに苦手復習の対象問題はありません。全3回総合を選ぶか、まずは通常コースに挑戦してみてください。', closeModal, true);
                 return;
             }
-            if (doShuffle) pool = shuffle(pool);
-            if (qcount !== 'all') pool = pool.slice(0, parseInt(qcount, 10));
+            if (selectedSetId === 'random30') {
+                // 全90問からランダムに30問を選び、元の順序のまま出題する
+                const picked = new Set();
+                while (picked.size < 30) picked.add(Math.floor(Math.random() * pool.length));
+                pool = pool.filter((q, i) => picked.has(i));
+            } else if (qcount !== 'all') {
+                pool = pool.slice(0, parseInt(qcount, 10));
+            }
 
             beginQuiz(pool);
         }
